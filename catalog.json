@@ -1,0 +1,406 @@
+{
+ "site": {
+  "name": "명경과 역사 영상",
+  "subtitle": "시간의 흐름을 따라, 역사의 현장 속으로",
+  "credits": [
+   {
+    "role": "제작자",
+    "name": "명경과"
+   },
+   {
+    "role": "협력자",
+    "name": "행랑채 전자노비들"
+   }
+  ],
+  "notice": "수업용 교육 영상입니다. 인물·복식·전투 장면은 교육용 재구성을 포함합니다."
+ },
+ "taxonomy": {
+  "note": "시대·문화권 분류 목록. 순서대로 화면에 나온다. 항목을 추가·이름변경해도 화면 코드는 고치지 않는다. id는 작품 메타데이터가 참조하므로 바꾸지 말고, 바꿔야 하면 참조하는 작품도 함께 고친다.",
+  "eras": [
+   {
+    "id": "prehistoric",
+    "name": "선사",
+    "hint": "문자 이전"
+   },
+   {
+    "id": "ancient",
+    "name": "고대",
+    "hint": "~ 6·7세기 무렵"
+   },
+   {
+    "id": "medieval",
+    "name": "중세",
+    "hint": "~ 15세기 무렵"
+   },
+   {
+    "id": "early-modern",
+    "name": "근세",
+    "hint": "16 ~ 18세기 무렵"
+   },
+   {
+    "id": "modern",
+    "name": "근대",
+    "hint": "19세기 ~ 20세기 전반"
+   },
+   {
+    "id": "contemporary",
+    "name": "현대",
+    "hint": "20세기 후반 ~"
+   }
+  ],
+  "cultures": [
+   {
+    "id": "korea",
+    "name": "한국",
+    "color": "#b5452f"
+   },
+   {
+    "id": "china",
+    "name": "중국",
+    "color": "#c08a2b"
+   },
+   {
+    "id": "japan",
+    "name": "일본",
+    "color": "#8a5a8c"
+   },
+   {
+    "id": "inner-asia",
+    "name": "북방·내륙 아시아",
+    "color": "#6f7f3b"
+   },
+   {
+    "id": "south-asia",
+    "name": "남아시아",
+    "color": "#c46a3c"
+   },
+   {
+    "id": "southeast-asia",
+    "name": "동남아시아",
+    "color": "#3f8a6e"
+   },
+   {
+    "id": "west-asia",
+    "name": "서아시아·이슬람",
+    "color": "#2f7d8a"
+   },
+   {
+    "id": "europe",
+    "name": "유럽",
+    "color": "#3c5f9a"
+   },
+   {
+    "id": "africa",
+    "name": "아프리카",
+    "color": "#9a6b3c"
+   },
+   {
+    "id": "americas",
+    "name": "아메리카",
+    "color": "#4e7a4a"
+   }
+  ]
+ },
+ "preview": false,
+ "works": [
+  {
+   "id": "abraham-universe",
+   "title": "아브라함 유니버스",
+   "subtitle": "유대교·크리스트교·이슬람교의 갈래",
+   "description": "아브라함을 신앙의 조상으로 기억하는 세 종교가 어떻게 갈라지고 퍼져 나갔는지 계통도와 지도로 정리합니다. 교과서 밖 내용은 「보충」으로 표시했습니다.",
+   "eras": [
+    "ancient",
+    "medieval"
+   ],
+   "cultures": [
+    "west-asia",
+    "europe"
+   ],
+   "topics": [
+    "유대교",
+    "크리스트교",
+    "이슬람교",
+    "칼리프",
+    "종교 개혁",
+    "세계 종교"
+   ],
+   "years": {
+    "from": -2000,
+    "to": 1600
+   },
+   "durationSec": 350,
+   "version": "v1.6",
+   "player": "/v/abraham-universe/v1.6/",
+   "watch": "/w/abraham-universe/",
+   "thumbnail": "/v/abraham-universe/thumb.jpg"
+  },
+  {
+   "id": "seorabeol-400",
+   "title": "400년, 서라벌로 향한 고구려군",
+   "subtitle": "광개토 대왕의 신라 구원",
+   "description": "400년 신라를 침입한 왜를 물리치기 위해 고구려군이 남쪽으로 내려온 과정을 지도와 2.5D 장면으로 따라갑니다.",
+   "eras": [
+    "ancient"
+   ],
+   "cultures": [
+    "korea",
+    "japan"
+   ],
+   "topics": [
+    "고구려",
+    "신라",
+    "가야",
+    "왜",
+    "광개토 대왕",
+    "호우명그릇"
+   ],
+   "years": {
+    "from": 400,
+    "to": 400
+   },
+   "durationSec": 130,
+   "version": "v1.3",
+   "player": "/v/seorabeol-400/v1.3/",
+   "watch": "/w/seorabeol-400/",
+   "thumbnail": "/v/seorabeol-400/thumb.jpg"
+  },
+  {
+   "id": "ansiseong",
+   "title": "안시성 싸움",
+   "subtitle": "무너진 토산 위의 승부",
+   "description": "645년 당군이 안시성 동남쪽에 쌓은 토산이 무너지자 고구려군이 성벽 틈으로 나가 토산을 차지하고, 사흘 동안 막아 낸 끝에 당군이 추위와 군량 부족 속에 물러나는 과정을 보여 줍니다.",
+   "eras": [
+    "ancient"
+   ],
+   "cultures": [
+    "korea",
+    "china"
+   ],
+   "topics": [
+    "고구려",
+    "당",
+    "안시성",
+    "당 태종",
+    "토산",
+    "공성전"
+   ],
+   "years": {
+    "from": 645,
+    "to": 645
+   },
+   "durationSec": 86,
+   "version": "v1.0",
+   "player": "/v/ansiseong/v1.0/",
+   "watch": "/w/ansiseong/",
+   "thumbnail": "/v/ansiseong/thumb.jpg"
+  },
+  {
+   "id": "jupilsan",
+   "title": "주필산 전투",
+   "subtitle": "안시성을 구하러 온 고구려군",
+   "description": "645년 당 태종의 침입 때 안시성을 구원하러 온 고구려군이 주필산에서 벌인 야전과 그 뒤의 안시성 방어를 구분해 보여 줍니다.",
+   "eras": [
+    "ancient"
+   ],
+   "cultures": [
+    "korea",
+    "china"
+   ],
+   "topics": [
+    "고구려",
+    "당",
+    "안시성",
+    "당 태종",
+    "기병"
+   ],
+   "years": {
+    "from": 645,
+    "to": 645
+   },
+   "durationSec": 60,
+   "version": "v2.2",
+   "player": "/v/jupilsan/v2.2/",
+   "watch": "/w/jupilsan/",
+   "thumbnail": "/v/jupilsan/thumb.jpg"
+  },
+  {
+   "id": "feudalism",
+   "title": "봉건제: 장원에서 왕국까지",
+   "subtitle": "주군과 봉신, 장원의 하루",
+   "description": "서유럽 중세의 장원과 주종 관계를 한 장원에서 왕국 지도까지 차례로 넓혀 가며 보여 줍니다.",
+   "eras": [
+    "medieval"
+   ],
+   "cultures": [
+    "europe"
+   ],
+   "topics": [
+    "봉건제",
+    "장원",
+    "영주",
+    "기사",
+    "주종 관계"
+   ],
+   "years": {
+    "from": 800,
+    "to": 1300
+   },
+   "durationSec": 370,
+   "version": "v1.2",
+   "player": "/v/feudalism/v1.2/",
+   "watch": "/w/feudalism/",
+   "thumbnail": "/v/feudalism/thumb.jpg"
+  },
+  {
+   "id": "gwiju",
+   "title": "귀주대첩",
+   "subtitle": "검차와 별동 기병의 가상 전술 연출",
+   "description": "1019년 귀주대첩을 소재로, 검차 방어선과 별동 기병의 후방 돌격이 거란군 대형을 무너뜨리는 과정을 가상 전술로 연출했습니다. 실제 전술·병력·지형을 고증한 것은 아닙니다.",
+   "eras": [
+    "medieval"
+   ],
+   "cultures": [
+    "korea",
+    "inner-asia"
+   ],
+   "topics": [
+    "고려",
+    "거란",
+    "강감찬",
+    "귀주 대첩",
+    "검차",
+    "기병"
+   ],
+   "years": {
+    "from": 1019,
+    "to": 1019
+   },
+   "durationSec": 60,
+   "version": "v1.0",
+   "player": "/v/gwiju/v1.0/",
+   "watch": "/w/gwiju/",
+   "thumbnail": "/v/gwiju/thumb.jpg"
+  },
+  {
+   "id": "silver",
+   "title": "은 한 덩이가 세계를 도는 법",
+   "subtitle": "1600년 무렵, 은을 따라가 본 세계",
+   "description": "안데스 포토시에서 캔 은이 파나마와 대서양, 세비야와 리스본을 지나 명나라까지 흘러간 길을 따라갑니다. 17~18세기 대서양에서 강제로 끌려간 사람들의 길, 태평양 마닐라 항로와도 나란히 비교합니다.",
+   "eras": [
+    "early-modern"
+   ],
+   "cultures": [
+    "americas",
+    "europe",
+    "china",
+    "africa",
+    "southeast-asia"
+   ],
+   "topics": [
+    "은",
+    "포토시",
+    "미타",
+    "대항해 시대",
+    "명",
+    "마카오",
+    "대서양 노예무역",
+    "마닐라 갈레온"
+   ],
+   "years": {
+    "from": 1597,
+    "to": 1800
+   },
+   "durationSec": 142,
+   "version": "v1.0",
+   "player": "/v/silver/v1.0/",
+   "watch": "/w/silver/",
+   "thumbnail": "/v/silver/thumb.jpg"
+  },
+  {
+   "id": "samjeondo",
+   "title": "남한산성의 끝, 삼전도의 굴욕",
+   "subtitle": "병자호란과 인조의 출성",
+   "description": "1637년 남한산성에서 나온 인조가 삼전도에서 청 태종에게 항복 의례를 치르기까지를 상징적으로 재구성했습니다.",
+   "eras": [
+    "early-modern"
+   ],
+   "cultures": [
+    "korea",
+    "china"
+   ],
+   "topics": [
+    "조선",
+    "청",
+    "병자호란",
+    "인조",
+    "남한산성",
+    "삼전도"
+   ],
+   "years": {
+    "from": 1637,
+    "to": 1637
+   },
+   "durationSec": 60,
+   "version": "v1.1",
+   "player": "/v/samjeondo/v1.1/",
+   "watch": "/w/samjeondo/",
+   "thumbnail": "/v/samjeondo/thumb.jpg"
+  },
+  {
+   "id": "sedo-politics",
+   "title": "세도정치",
+   "subtitle": "왕은 어좌에 있었으나",
+   "description": "소수 가문이 권력을 쥐자 관직이 거래되고, 그 부담이 백성에게 돌아가는 흐름을 35초로 보여 줍니다.",
+   "eras": [
+    "early-modern"
+   ],
+   "cultures": [
+    "korea"
+   ],
+   "topics": [
+    "조선",
+    "세도 정치",
+    "매관매직",
+    "삼정의 문란"
+   ],
+   "years": {
+    "from": 1800,
+    "to": 1863
+   },
+   "durationSec": 35,
+   "version": "v1.1",
+   "player": "/v/sedo-politics/v1.1/",
+   "watch": "/w/sedo-politics/",
+   "thumbnail": "/v/sedo-politics/thumb.jpg"
+  },
+  {
+   "id": "industrial-revolution",
+   "title": "산업혁명 — 어느 방직공장 노동자의 하루",
+   "subtitle": "1830년대 영국 랭커셔, 가상의 직조공 앨리스를 따라",
+   "description": "새벽에 공장 문을 들어선 가상의 직조공 앨리스를 따라 증기 동력직기가 늘어선 면직 공장의 하루를 봅니다. 기계가 천을 짜는 속도와 노동자가 견뎌야 했던 위험한 환경·낮은 임금·긴 노동 시간을 함께 생각해 봅니다.",
+   "eras": [
+    "modern"
+   ],
+   "cultures": [
+    "europe"
+   ],
+   "topics": [
+    "산업 혁명",
+    "면직물 공업",
+    "동력직기",
+    "증기 기관",
+    "공장제 기계 공업",
+    "노동 문제"
+   ],
+   "years": {
+    "from": 1830,
+    "to": 1839
+   },
+   "durationSec": 40,
+   "version": "v0.1",
+   "player": "/v/industrial-revolution/v0.1/",
+   "watch": "/w/industrial-revolution/",
+   "thumbnail": "/v/industrial-revolution/thumb.jpg"
+  }
+ ]
+}

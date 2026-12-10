@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명경과 역사 영상</title>
+<meta name="description" content="시간의 흐름을 따라, 역사의 현장 속으로">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="banner"></div>
+<header class="masthead"><div class="wrap">
+  <h1><a href="/" id="site-name">명경과 역사 영상</a></h1>
+  <p id="site-sub">시간의 흐름을 따라, 역사의 현장 속으로</p>
+</div></header>
+<nav class="controls" aria-label="찾아보기"><div class="wrap">
+  <div class="row">
+    <div class="tabs" role="group" aria-label="보는 방식">
+      <button type="button" data-view="era">시대별</button>
+      <button type="button" data-view="culture">문화권별</button>
+      <button type="button" data-view="all">전체 목록</button>
+    </div>
+    <input class="search" id="q" type="search" placeholder="제목·주제 검색 (예: 고구려, 조선, 종교)" aria-label="검색">
+  </div>
+  <div class="row"><span class="label" id="lab-era">시대</span><div class="chips" id="era-chips" role="group" aria-labelledby="lab-era"></div></div>
+  <div class="row"><span class="label" id="lab-cul">문화권</span><div class="chips" id="culture-chips" role="group" aria-labelledby="lab-cul"></div></div>
+</div></nav>
+<main class="wrap">
+  <p class="status" id="status" aria-live="polite">불러오는 중…</p>
+  <div id="list"></div>
+</main>
+<footer class="wrap"><div class="credits" id="credits"></div><p id="notice"></p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
