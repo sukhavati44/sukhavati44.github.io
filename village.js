@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=1f9ed52f2969'
+import {footstep} from './sound.js?v=294f1c548865'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=1f9ed52f2969'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=1f9ed52f2969'
-import {atmosphere} from './weather.js?v=1f9ed52f2969'
-import {lady,title,switchGuest} from './guides.js?v=1f9ed52f2969'
-import {youngLady,villagers} from './residents.js?v=1f9ed52f2969'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=294f1c548865'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=294f1c548865'
+import {atmosphere} from './weather.js?v=294f1c548865'
+import {lady,title,switchGuest} from './guides.js?v=294f1c548865'
+import {youngLady,villagers} from './residents.js?v=294f1c548865'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -152,7 +152,7 @@ export function start(canvas,labels,open,fail){
  if(w<700)taken.push([0,62,w,150])
  if(view.zoom>1.24){
  for(const a of npcs.people){
- const p=a.route[a.i===5?0:1].clone().project(camera)
+ const p=a.route[a.route.length===1?0:1].clone().project(camera)
  const x=(p.x+1)*w/2,y=(1-p.y)*h/2
  taken.push([x-35,y-2.3*h/(half*2),x+35,y+5])
  }
@@ -342,7 +342,7 @@ export function start(canvas,labels,open,fail){
  window.addEventListener('blur',reset)
  window.addEventListener('keydown',e=>{
  if(canvas.parentNode.hidden||document.querySelector('dialog[open]')||e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey)return
- if(e.code==='KeyE'&&!e.repeat){reset();if(near===4)open(4);else npcs.chatNearby()}
+ if(e.code==='KeyE'&&!e.repeat){reset();npcs.chatNearby()}
  if(/^(Key[WASD]|Arrow(Up|Left|Right|Down))$/.test(e.code)){e.preventDefault();keys.add(e.code)}
  })
  window.addEventListener('keyup',e=>keys.delete(e.code))
@@ -399,7 +399,7 @@ export function start(canvas,labels,open,fail){
  const r=canvas.getBoundingClientRect()
  if(npcs.tap(e.clientX-r.left,e.clientY-r.top,w,h,camera,e.pointerType==="touch"))return
  ray.setFromCamera({x:2*(e.clientX-r.left)/w-1,y:1-2*(e.clientY-r.top)/h},camera)
- const hit=ray.intersectObjects(houses,true)[0];if(hit){const i=hit.object.parent.userData.zone;if(i===4)open(i);else npcs.talk(i)}
+ const hit=ray.intersectObjects(houses,true)[0];if(hit)npcs.talk(hit.object.parent.userData.zone)
  }
  requestAnimationFrame(frame)
  return {resize}

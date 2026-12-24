@@ -60,6 +60,16 @@
   },
   {
     "zone": 3,
+    "title": "교과서 속 유물·유적 전시관",
+    "desc": "고창 고인돌부터 로마 콜로세움까지, 한국사 10점과 세계사 14점을 돌려 보고 크기도 비교해 보세요.",
+    "era": "전시대",
+    "type": "3D 전시",
+    "schoolProject": "교과서 속 역사",
+    "url": "https://history-gallery.student-entry.workers.dev/",
+    "status": "연결가능"
+  },
+  {
+    "zone": 3,
     "title": "한산도 1592: 화망과 도선",
     "desc": "한산도 앞바다에서 함선을 지휘합니다.",
     "era": "조선",

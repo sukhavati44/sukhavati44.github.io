@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=1f9ed52f2969'
-import {portraitRig} from './portrait.js?v=1f9ed52f2969'
+import {cue} from './sound.js?v=294f1c548865'
+import {portraitRig} from './portrait.js?v=294f1c548865'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=1f9ed52f2969'
-import {guides} from './guides.js?v=1f9ed52f2969'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=294f1c548865'
+import {guides} from './guides.js?v=294f1c548865'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -138,7 +138,7 @@ function dochaebi(){
  const shadow=new T.Mesh(new T.CircleGeometry(.59,24),new T.MeshBasicMaterial({color:0x382819,transparent:true,opacity:.22,depthWrite:false}))
  shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;root.add(shadow)
  root.scale.set(1.065,.95,1.065)
- return {root,body,arms,legs,head}
+ return {root,body,arms,legs,head,cover}
 }
 
 function carrier(torso){
@@ -174,7 +174,7 @@ function carrier(torso){
 function person(i){
  if(i===0)return dochaebi()
  const root=new T.Group(),body=group(root,0,.74,0),legs=[],arms=[]
- const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#bba187','#485f62','#72503c'],['#a2b0a0','#59566a','#465f59'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#fff0ab','#aa3041','#297771']][i]
+ const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#bba187','#485f62','#72503c'],['#a2b0a0','#59566a','#465f59'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#fff0ab','#aa3041','#297771'],['#526989','#323e53','#d7bc84']][i]
  const female=i===1||i===2||i===6,smith=i===5,skin=female?'#f4c9a6':'#dba377'
  for(const s of [-1,1]){
  if(i===6)continue
@@ -239,6 +239,18 @@ function person(i){
  oval(portrait,0,1.157,-.356,.091,.059,.042,trim)
  for(const s of [-1,1])oval(portrait,s*.063,1.091,-.352,.046,.109,.028,trim).rotation.z=s*.52
  if(i===4)box(portrait,-.28,1.07,-.225,.134,.414,.085,trim).rotation.z=-.34
+ }
+ if(i===7){
+ const bronze='#69492c'
+ for(const s of [-1,1]){
+ const rim=new T.Mesh(new T.TorusGeometry(.106,.012,6,28),new T.MeshLambertMaterial({color:bronze}))
+ rim.position.set(s*.128,.97,.338);portrait.add(rim)
+ rod(portrait,[s*.229,.982,.335],[s*.322,.984,.026],.009,bronze)
+ oval(portrait,s*.285,1.05,.127,.036,.082,.04,'#8a8073')
+ }
+ rod(portrait,[-.024,.983,.338],[.024,.983,.338],.011,bronze)
+ cloth(torso,[[.445,-.42],[.451,-.39],[.38,-.08],[.35,.103]],shirt,.88)
+ drum(torso,0,-.38,0,.449,.451,.023,trim,24).scale.z=.88
  }
  if(i===4)box(torso,-.35,.16,.28,.145,.48,.33,'#cfab72').rotation.z=.13
  if(smith){
@@ -352,6 +364,20 @@ function person(i){
  }
  }
  arms.forEach(arm=>batch(arm,true))
+ let cover
+ if(i===7){
+ const book=group(body,0,.277,.536)
+ book.rotation.x=.32
+ cover=group(book)
+ for(const [part,s] of [[book,1],[cover,-1]]){
+ box(part,s*.16,0,0,.321,.031,.418,'#693829')
+ box(part,s*.16,.037,0,.303,.047,.396,'#ffebbd')
+ for(let j=0;j<5;j++)box(part,s*(.067+j*.045),.062,0,.009,.004,.265,'#8b7652')
+ }
+ box(cover,-.24,-.017,0,.076,.005,.278,'#ead6a1')
+ for(let j=-2;j<=2;j++)box(cover,-.24,-.021,j*.042,.04,.003,.023,ink)
+ batch(cover,true)
+ }
  if(glass)arms[1].add(glass)
  const shadow=new T.Mesh(new T.CircleGeometry(.49,16),new T.MeshBasicMaterial({color:0x382819,transparent:true,opacity:.21,depthWrite:false}))
  shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;root.add(shadow)
@@ -370,23 +396,24 @@ function person(i){
 export function villagers(scene,player,houses,blocked,enter){
  const speech=document.querySelector('#speech'),name=speech.querySelector('strong'),words=speech.querySelector('span')
  const answer=document.querySelector('#answer')
- const doors=['이야기 극장','주머니요괴','지도 작업실','체험 마당']
+ const doors=['이야기 극장','주머니요괴','지도 작업실','체험 마당','유물전시관']
  const pick=new T.Vector3()
  const locals=[
  [[-1.25,3.34],[.1,3.24],[1.81,3.47]],
  [[-1.42,2.74],[.2,2.72],[1.31,2.87]],
  [[-1.39,3.16],[-.22,3.13],[1.35,3.24]],
  [[-1.75,3.56],[.08,3.31],[1.55,3.44]],
+ [[-1.47,3.61],[0,3.47],[1.45,3.61]],
  [[-1.79,-1.5],[.1,-2.1],[1.75,-1.4]],
  [[-1.968,2.268]]]
  const people=locals.map((path,i)=>{
- const a=person(i===0?1:i===1?0:i),house=i===4?null:houses[i===5?3:i]
+ const a=person([1,0,2,3,7,4,5][i]),house=i===5?null:houses[i===6?3:i]
  const route=path.map(([x,z])=>{
- const p=new T.Vector3(x,i===5?sites[3][2]:.078,z)
+ const p=new T.Vector3(x,i===6?sites[3][2]:.078,z)
  if(house)p.applyAxisAngle(new T.Vector3(0,1,0),house.rotation.y).add(house.position)
  return p
  })
- a.root.name=guides[i].name;scene.add(a.root);a.root.position.copy(route[i===5?0:i%2?2:0])
+ a.root.name=guides[i].name;scene.add(a.root);a.root.position.copy(route[i===6?0:i%2?2:0])
  return {...a,i,route,index:1,dir:i%2?-1:1,phase:0,rest:i*.31,inside:false,bowStart:-Infinity,until:-1,last:-20,click:0}
  })
  const strike=new T.Vector3(-.92,1.696,1.88).applyAxisAngle(new T.Vector3(0,1,0),-.37).add(houses[3].position)
@@ -395,21 +422,21 @@ export function villagers(scene,player,houses,blocked,enter){
  let time=0,current=null,begin=0,duration=0,acc=0,wasPaused=false,first=true
  function talk(i){
  const a=people[i]
- if(i<4&&near(a)<=3.3&&current===a&&speech.dataset.manual==='yes'){enter(i);return}
+ if(i<doors.length&&near(a)<=3.3&&current===a&&speech.dataset.manual==='yes'){enter(i);return}
  speak(a,true)
  }
  function speak(a,manual=false){
- if(!manual&&a.i<4)cue('chime')
+ if(!manual&&a.i<doors.length)cue('chime')
  current=a;begin=time;duration=manual?5.7:7.6
  if(time>=a.bowStart+bowTime)a.bowStart=time+faceTime
  a.last=time;a.until=time+duration;a.inside=true
  name.textContent=guides[a.i].name
  words.textContent=manual?[guides[a.i].intro,guides[a.i].hint,guides[a.i].greeting][a.click++%3]:guides[a.i].greeting
- answer.hidden=a.i>=4||near(a)>3.3
- if(manual&&a.i<4)words.textContent=guides[a.i].intro
- if(a.i<4)answer.textContent=manual?doors[a.i]+' 들어가기':'대화하기'
+ answer.hidden=a.i>=doors.length||near(a)>3.3
+ if(manual&&a.i<doors.length)words.textContent=guides[a.i].intro
+ if(a.i<doors.length)answer.textContent=manual?doors[a.i]+' 들어가기':'대화하기'
  answer.onclick=()=>talk(a.i)
- if(manual&&a.i<4&&near(a)>3.3)words.textContent='건물 앞에 오시면 안으로 모시겠습니다.'
+ if(manual&&a.i<doors.length&&near(a)>3.3)words.textContent='건물 앞에 오시면 안으로 모시겠습니다.'
  speech.hidden=false;speech.dataset.who=a.i;speech.dataset.manual=manual?'yes':'no'
  }
  function near(a){
@@ -417,7 +444,7 @@ export function villagers(scene,player,houses,blocked,enter){
  return Math.hypot(p.x-player.x,p.z-player.z)
  }
  function pose(a,dt,paused){
- const p=a.root.position,smithing=a.i===5
+ const p=a.root.position,smithing=a.i===6
  // Finish each bow independently, even when the next guide starts speaking.
  const greeting=!paused&&time<a.bowStart+bowTime
  const locked=greeting&&time>=a.bowStart
@@ -430,7 +457,7 @@ export function villagers(scene,player,houses,blocked,enter){
  else{
  const goal=a.route[a.index],dx=goal.x-p.x,dz=goal.z-p.z,d=Math.hypot(dx,dz)
  heading=Math.atan2(dx,dz)
- const step=Math.min(dt*(a.i===4?.75:.93),d)
+ const step=Math.min(dt*(a.i>=4?.75:.93),d)
  const nx=p.x+dx*step/(d||1),nz=p.z+dz*step/(d||1)
  if(d<.045||blocked(nx,nz)){
  if(a.index===0||a.index===2||blocked(nx,nz)){a.dir*=-1;a.rest=1.2+a.i*.31}
@@ -452,6 +479,14 @@ export function villagers(scene,player,houses,blocked,enter){
  a.arms[j].rotation.x=-a.legs[j].rotation.x*.68-(chatting?.36:0)
  }
  if(a.i===0||a.i===2)a.arms[1].rotation.x=-1.08+walk*.11-(chatting?.23:0)
+ if(a.cover){
+ const angle=chatting?-2.77:0
+ a.cover.rotation.z+= (angle-a.cover.rotation.z)*(paused?1:1-Math.exp(-dt*12))
+ for(let j=0;j<2;j++){
+ a.arms[j].rotation.x=-1.01+.04*walk
+ a.arms[j].rotation.z=(j?-1:1)*.23
+ }
+ }
  if(smithing){
  const cycle=(time%1.54)/1.54
  const raise=cycle<.6?T.MathUtils.smoothstep(cycle,0,.6):1-T.MathUtils.smoothstep(cycle,.6,.79)
@@ -466,19 +501,19 @@ export function villagers(scene,player,houses,blocked,enter){
  }
  return {
  people,talk,
- chatNearby(){const a=people.slice(0,4).filter(a=>near(a)<=3.3).sort((a,b)=>near(a)-near(b))[0];if(a)talk(a.i)},
- greet(){speak(people.slice(0,5).filter(a=>near(a)<3.3).sort((a,b)=>near(a)-near(b))[0]||people[4])},
+ chatNearby(){const a=people.slice(0,doors.length).filter(a=>near(a)<=3.3).sort((a,b)=>near(a)-near(b))[0];if(a)talk(a.i)},
+ greet(){speak(people.slice(0,6).filter(a=>near(a)<3.3).sort((a,b)=>near(a)-near(b))[0]||people[5])},
  tick(dt,paused){
  if(document.querySelector('dialog[open]'))return false
  acc+=dt
  if(acc<.052&&!first)return false
  dt=acc;acc=0;time+=dt
  const changed=paused!==wasPaused;wasPaused=paused
- if(current&&current.i<4)answer.hidden=near(current)>3.3
+ if(current&&current.i<doors.length)answer.hidden=near(current)>3.3
  if(current&&time-begin>duration){current=null;speech.hidden=true}
  if(current&&speech.dataset.manual==='no'&&time-begin>2.55&&words.textContent!==guides[current.i].intro)words.textContent=guides[current.i].intro
  for(const a of people)if(near(a)>4.3)a.inside=false
- const next=people.slice(0,5).filter(a=>!a.inside&&near(a)<(a.i===4?2.55:3.05)&&time-a.last>10).sort((a,b)=>near(a)-near(b))[0]
+ const next=people.slice(0,6).filter(a=>!a.inside&&near(a)<(a.i===5?2.55:3.05)&&time-a.last>10).sort((a,b)=>near(a)-near(b))[0]
  if(next&&(!current||time-begin>1.25&&near(current)>3.3))speak(next)
  if(!paused||first||changed)for(const a of people)pose(a,paused?0:dt,paused)
  first=false
