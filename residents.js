@@ -1,7 +1,7 @@
-import {portraitRig} from './portrait.js?v=938e2df1e233'
+import {portraitRig} from './portrait.js?v=47609743562f'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=938e2df1e233'
-import {guides} from './guides.js?v=938e2df1e233'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=47609743562f'
+import {guides} from './guides.js?v=47609743562f'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
