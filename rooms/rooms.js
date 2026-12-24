@@ -1,5 +1,5 @@
-import {guides,title,mapStudio} from '../guides.js?v=6b54cac5f158'
-import {paper,landscape} from '../painting.js?v=6b54cac5f158'
+import {guides,title,mapStudio} from '../guides.js?v=0539771766d5'
+import {paper,landscape} from '../painting.js?v=0539771766d5'
 const $=s=>document.querySelector(s)
 if(document.createElement('canvas').getContext('2d')){
  paper();document.body.style.setProperty('--sky',landscape())
@@ -13,12 +13,55 @@ document.title=room+' · 역사마을-명경과'
 $('#heading').textContent=room
 $('#speaker').textContent=guide.name
 $('#line').textContent='“'+title+', '+guide.intro.replace(/^(나으리|아씨),\s*/,'')+'”'
-const [all,tax]=await Promise.all(['../village-catalog.json?v=6b54cac5f158','taxonomy.json?v=6b54cac5f158'].map(url=>fetch(url).then(r=>r.json())))
+if(i===0)setupTheatre()
+const [all,tax]=await Promise.all(['../village-catalog.json?v=0539771766d5','taxonomy.json?v=0539771766d5'].map(url=>fetch(url).then(r=>r.json())))
 const data=all.filter(d=>d.zone===i)
 function node(tag,cls,text){
  const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a
 }
 function link(a,url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+
+function setupTheatre(){
+ const programs=[
+ ['역사채널e','역사 속 사건과 인물을 짧은 영상으로 만나요.','https://home.ebs.co.kr/historye/main'],
+ ['문화유산코리아','우리 문화유산에 담긴 이야기를 살펴봐요.','https://home.ebs.co.kr/culturekorea/main'],
+ ['지식채널e','사회와 문화, 일상의 질문을 영상으로 탐구해요.','https://jisike.ebs.co.kr/jisike/index']
+ ]
+ const bar=node('div','theatre-tabs'),panels=[$('#collection'),$('#ebs')]
+ const welcome=$('#line').textContent
+ bar.setAttribute('role','tablist');bar.setAttribute('aria-label','이야기 극장 자료')
+ const tabs=panels.map((panel,k)=>{
+ const tab=node('button','',k?'외부 링크':'영상 목록')
+ tab.id=panel.id+'-tab';tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panel.id)
+ panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id)
+ tab.onclick=()=>select(k)
+ tab.onkeydown=e=>{
+ const next={ArrowLeft:1-k,ArrowRight:1-k,Home:0,End:1}[e.key]
+ if(next===undefined)return
+ e.preventDefault();select(next);tabs[next].focus()
+ }
+ bar.append(tab);return tab
+ })
+ $('#extra').append(bar)
+ const grid=node('div','grid')
+ for(const [name,desc,url] of programs){
+ const a=link(node('a','card'),url),body=node('div','body')
+ body.append(node('h3','',name),node('div','meta',desc),node('div','open','새 탭에서 열기 ↗'))
+ a.append(body);grid.append(a)
+ }
+ panels[1].append(node('h2','','EBS 프로그램'),grid)
+ function select(k){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-selected',String(j===k));tab.tabIndex=j===k?0:-1;panels[j].hidden=j!==k
+ })
+ $('#line').textContent=k?'“'+title+', EBS에서 더 많은 이야기를 만나 보세요.”':welcome
+ const url=new URL(location.href)
+ if(k)url.searchParams.set('tab','external')
+ else url.searchParams.delete('tab')
+ if(url.href!==location.href)history.replaceState(history.state,'',url)
+ }
+ select(params.get('tab')==='external'?1:0)
+}
 
 if(i===3){
  const a=node('a','external','학생 작품으로 바로 가기 ↓');a.href='#student'

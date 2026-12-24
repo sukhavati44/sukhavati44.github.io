@@ -21,3 +21,15 @@ dialog{max-width:92%;background:#faf3df;border:1px solid var(--line);color:var(-
 #speaker{flex:none;white-space:nowrap;background:#923524;color:#fff4d9;border-radius:2px;padding:0 .5rem;font:1.08rem/1.6 var(--serif)}
 #line{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 @media(max-width:600px){#welcome{gap:.5rem;font-size:.94rem}#speaker{font-size:1rem;padding:0 .38rem}}
+
+.theatre-tabs{display:flex;gap:6px}
+.theatre-tabs button{min-height:44px;padding:6px 20px;border:1px solid var(--line);background:var(--card);font:1.24rem var(--serif)}
+.theatre-tabs [aria-selected=true]{background:#20483c;color:#fff9ed;border-color:#20483c}
+.theatre-tabs button:focus-visible,#ebs a:focus-visible{outline:3px solid #a53922;outline-offset:2px}
+#ebs{border-top:1px solid var(--line);padding-block:1rem 2rem}
+#ebs h2{font:1.55rem var(--serif);margin:0}
+#ebs .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#ebs .body{flex:1;padding:1.2rem;gap:.6rem;word-break:keep-all}
+#ebs .meta{font-size:1rem;padding-bottom:.4rem}
+#ebs .open{margin-top:auto}
+@media(max-width:760px){#ebs .grid{grid-template-columns:1fr}.theatre-tabs button{flex:1}}
