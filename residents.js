@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=294f1c548865'
-import {portraitRig} from './portrait.js?v=294f1c548865'
+import {cue} from './sound.js?v=b8ffb4e78fd8'
+import {portraitRig} from './portrait.js?v=b8ffb4e78fd8'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=294f1c548865'
-import {guides} from './guides.js?v=294f1c548865'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=b8ffb4e78fd8'
+import {guides} from './guides.js?v=b8ffb4e78fd8'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -138,7 +138,7 @@ function dochaebi(){
  const shadow=new T.Mesh(new T.CircleGeometry(.59,24),new T.MeshBasicMaterial({color:0x382819,transparent:true,opacity:.22,depthWrite:false}))
  shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;root.add(shadow)
  root.scale.set(1.065,.95,1.065)
- return {root,body,arms,legs,head,cover}
+ return {root,body,arms,legs,head}
 }
 
 function carrier(torso){
@@ -391,7 +391,7 @@ function person(i){
  return rig
  }
  batch(portrait,true)
- return {root,body,arms,legs,head}
+ return {root,body,arms,legs,head,cover}
 }
 export function villagers(scene,player,houses,blocked,enter){
  const speech=document.querySelector('#speech'),name=speech.querySelector('strong'),words=speech.querySelector('span')
