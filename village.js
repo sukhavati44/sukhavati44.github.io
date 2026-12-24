@@ -1,9 +1,10 @@
+import {footstep} from './sound.js?v=7dc3c9bdb1af'
 import * as T from 'three'
-import {build,sites,scholar,stones,sx,sz} from './world.js?v=0539771766d5'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=0539771766d5'
-import {atmosphere} from './weather.js?v=0539771766d5'
-import {lady,title,switchGuest} from './guides.js?v=0539771766d5'
-import {youngLady,villagers} from './residents.js?v=0539771766d5'
+import {build,sites,scholar,stones,sx,sz} from './world.js?v=7dc3c9bdb1af'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=7dc3c9bdb1af'
+import {atmosphere} from './weather.js?v=7dc3c9bdb1af'
+import {lady,title,switchGuest} from './guides.js?v=7dc3c9bdb1af'
+import {youngLady,villagers} from './residents.js?v=7dc3c9bdb1af'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -265,7 +266,7 @@ export function start(canvas,labels,open,fail){
  if(t>=crossingDuration)crossing=null
  dirty=true
  }
- let vx=0,vz=0,stride=0,turn=0,breath=0
+ let walked=0,vx=0,vz=0,stride=0,turn=0,breath=0
  function tick(t){
  if(stopped)return
  const dt=Math.min(.06,(t-last)/1000);last=t
@@ -297,6 +298,8 @@ export function start(canvas,labels,open,fail){
  const diff=Math.atan2(pos.x-x,pos.z-z)-ch.root.rotation.y
  delta=Math.atan2(Math.sin(diff),Math.cos(diff))
  ch.root.rotation.y+=delta*(animate?1-Math.exp(-dt*13):1)
+ walked+=dist
+ if(walked>1.5){walked-=1.5;footstep()}
  phase=(phase+dist*Math.PI/(ch.root.scale.x*(lady ? .70 : .77)))%(Math.PI*2)
  }
  stride+=(Math.min(1,speed*2)-stride)*(1-Math.exp(-dt*19))

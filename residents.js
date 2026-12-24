@@ -1,7 +1,8 @@
-import {portraitRig} from './portrait.js?v=0539771766d5'
+import {cue} from './sound.js?v=7dc3c9bdb1af'
+import {portraitRig} from './portrait.js?v=7dc3c9bdb1af'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=0539771766d5'
-import {guides} from './guides.js?v=0539771766d5'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=7dc3c9bdb1af'
+import {guides} from './guides.js?v=7dc3c9bdb1af'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -398,6 +399,7 @@ export function villagers(scene,player,houses,blocked,enter){
  speak(a,true)
  }
  function speak(a,manual=false){
+ if(!manual&&a.i<4)cue('chime')
  current=a;begin=time;duration=manual?5.7:7.6
  if(time>=a.bowStart+bowTime)a.bowStart=time+faceTime
  a.last=time;a.until=time+duration;a.inside=true

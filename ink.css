@@ -150,3 +150,20 @@ button,summary{touch-action:manipulation}
 article .waiting{margin-top:12px}
 @media(max-width:480px){#skip{font-size:13px}.waiting{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){#intro[open]{animation:unroll .32s ease-out}@keyframes unroll{from{opacity:0;transform:scale(.9)}}}
+
+#soundBar{display:flex;align-items:center;position:relative;isolation:isolate}
+#soundBar:before{content:"";position:absolute;inset:7px 0;background:#fcf4e2ef;border:1px solid #977f5e99;border-radius:3px;z-index:-1}
+#soundBar button{background:transparent;color:#203f3c;padding:0;width:36px;min-height:44px}
+#soundBar button:hover{color:#9e361d}
+#soundBar svg{height:18px;width:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#volume svg{border-left:1px solid #987c5859}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#sound[aria-pressed=true] svg{color:#fff8e9;background:#1d4b40;border-radius:3px;height:29px;padding:5px}
+#sound[aria-busy=true] svg{opacity:.55}
+#mixer{position:fixed;inset:auto 3.5% auto auto;margin:0;background:#fcf4e2;color:#243a31;border:1px solid #998869;border-radius:5px;box-shadow:0 4px 14px #33220d35;padding:8px 12px}
+#mixer label{width:240px;display:grid;grid-template-columns:auto 1fr 42px;gap:9px;align-items:center;background:none;border:0;font:14px SerifKR,serif;padding:0}
+#mixer label:before{content:none}
+#mixer input{accent-color:#1d4b40;min-width:0;cursor:pointer}
+#mixer output{text-align:right}
+@media(max-width:850px){#mixer{right:12px}#soundBar:before{inset:9px 0}#soundBar button{width:32px}#sound[aria-pressed=true] svg{height:26px}#mixer:popover-open~#speech{visibility:hidden}}
+@media(max-width:418px){#map summary span{display:none}#map details{padding:9px 6px;left:6px}#map summary{font-size:12px}#corner{right:6px;gap:2px}#soundBar button{width:32px}}
