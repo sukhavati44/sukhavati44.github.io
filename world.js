@@ -1,7 +1,7 @@
-import {portraitRig} from './portrait.js?v=c0424e6672a4'
+import {portraitRig} from './portrait.js?v=206830bc411e'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/geometry-utils.js'
-import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=c0424e6672a4'
+import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=206830bc411e'
 export const sx=1.39,sz=1.32
 // Use the same curves as the painted paving. Include the winter border and a small margin.
 const paving=routes.flatMap(path=>Array.from({length:(path.length-1)/3},(_,j)=>j).flatMap(j=>Array.from({length:241},(_,k)=>roadPoint(path,j,k/240))))

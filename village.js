@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=c0424e6672a4'
+import {footstep} from './sound.js?v=206830bc411e'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=c0424e6672a4'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=c0424e6672a4'
-import {atmosphere} from './weather.js?v=c0424e6672a4'
-import {lady,title,switchGuest} from './guides.js?v=c0424e6672a4'
-import {youngLady,villagers} from './residents.js?v=c0424e6672a4'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=206830bc411e'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=206830bc411e'
+import {atmosphere} from './weather.js?v=206830bc411e'
+import {lady,title,switchGuest} from './guides.js?v=206830bc411e'
+import {youngLady,villagers} from './residents.js?v=206830bc411e'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -102,13 +102,14 @@ export function start(canvas,labels,open,fail){
  const pad=document.querySelector('#pad'),views=[...document.querySelector('#views').children]
  const keys=new Set(),points=new Map(),reduce=matchMedia('(prefers-reduced-motion:reduce)')
  const yawLimit=50,pitchLimit=20
- const pan=new T.Vector3(),homeEl=()=>canvas.clientWidth<700?54:41
- const pitchCenter=()=>goal.lens?30:homeEl()
+ const pan=new T.Vector3(),homeEl=()=>canvas.clientWidth<700?46:32
+ const overviewEl=()=>canvas.clientWidth<700?64:51
+ const pitchCenter=()=>goal.lens?30:overviewEl()-10
  const goal={az:0,el:homeEl(),zoom:1,lens:0},view={...goal},clamp=T.MathUtils.clamp
  let follow=false,near=-1,phase=0,w,h,dirty=true,last=0,stopped=false,stickX=0,stickZ=0,startPoint,moved=false
  function resize(){
  w=canvas.clientWidth;h=canvas.clientHeight
- if(!goal.lens&&(goal.el===41||goal.el===54))goal.el=homeEl()
+ if(!goal.lens&&(goal.el===32||goal.el===46))goal.el=homeEl()
  goal.el=clamp(goal.el,pitchCenter()-pitchLimit,pitchCenter()+pitchLimit)
  if(w&&h){renderer.setSize(w,h,false);weather.resize(w,h)}
  dirty=true
@@ -117,7 +118,7 @@ export function start(canvas,labels,open,fail){
  document.fonts.ready.then(resize);resize();window.addEventListener('resize',resize)
  function preset(i){
  follow=i===1;pan.set(0,0,0)
- Object.assign(goal,{az:0,el:[homeEl()+10,24,homeEl()][i],zoom:[.89,1.65,1][i],lens:follow?1:0})
+ Object.assign(goal,{az:0,el:[overviewEl(),24,homeEl()][i],zoom:[.89,1.65,1][i],lens:follow?1:0})
  views.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
  dirty=true
  }
