@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=d002eef54a92'
+import {footstep} from './sound.js?v=1f9ed52f2969'
 import * as T from 'three'
-import {build,sites,angles,scholar,stones,sx,sz} from './world.js?v=d002eef54a92'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=d002eef54a92'
-import {atmosphere} from './weather.js?v=d002eef54a92'
-import {lady,title,switchGuest} from './guides.js?v=d002eef54a92'
-import {youngLady,villagers} from './residents.js?v=d002eef54a92'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=1f9ed52f2969'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=1f9ed52f2969'
+import {atmosphere} from './weather.js?v=1f9ed52f2969'
+import {lady,title,switchGuest} from './guides.js?v=1f9ed52f2969'
+import {youngLady,villagers} from './residents.js?v=1f9ed52f2969'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -161,7 +161,7 @@ export function start(canvas,labels,open,fail){
  const crown=pos.clone();crown.y+=lady?2.44:2.86;crown.project(camera)
  taken.push([px-22,Math.min(py-2.1*h/(2*half),(1-crown.y)*h/2)-9,px+22,py+10])
  sites.forEach(([x,z,y],i)=>{
- const b=labels[i],v=new T.Vector3(x,[5.35,5,4.68,5.48,5][i]+y,z).project(camera)
+ const b=labels[i],v=new T.Vector3(x,[5.35,5*hutScale,4.68,5.48,5][i]+y,z).project(camera)
  const packed=w<700&&(view.zoom>1.32||Math.abs(pan.x)>3.8||Math.abs(pan.z)>3.8)
  if(goal.lens&&w<700){
  const row=i===4?0:1+(i>>1),col=i%2
@@ -198,9 +198,9 @@ export function start(canvas,labels,open,fail){
  renderer.clear(true,true,true);renderer.render(scene,camera)
  }
  const edge=(x,z,i)=>{
- const [a,b]=sites[i],theta=angles[i]
+ const [a,b]=sites[i],theta=angles[i],scale=i===1?hutScale:1
  const u=(x-a)*Math.cos(theta)-(z-b)*Math.sin(theta),v=(x-a)*Math.sin(theta)+(z-b)*Math.cos(theta)
- return Math.hypot(Math.max(0,Math.abs(u)-[2.63,2.42,2.73,2.77,3.34][i]),Math.max(0,Math.abs(v-.22)-[2.35,2.22,2.32,2.28,2.22][i]))
+ return Math.hypot(Math.max(0,Math.abs(u)-[2.63,2.42,2.73,2.77,3.34][i]*scale),Math.max(0,Math.abs(v-.22*scale)-[2.35,2.22,2.32,2.28,2.22][i]*scale))
  }
  const bridgeZ=u=>1.25-clamp(u+11.94,-2.38,2.38)*Math.tan(bridgeAngle)
  const bridge=(x,z)=>Math.abs(z/sz-bridgeZ(x/sx))<.79&&Math.abs(x/sx+11.94)<2.38

@@ -1,15 +1,16 @@
-import {portraitRig} from './portrait.js?v=d002eef54a92'
+import {portraitRig} from './portrait.js?v=1f9ed52f2969'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/geometry-utils.js'
-import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=d002eef54a92'
+import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=1f9ed52f2969'
 export const sx=1.39,sz=1.32
 // Use the same curves as the painted paving. Include the winter border and a small margin.
 const paving=routes.flatMap(path=>Array.from({length:(path.length-1)/3},(_,j)=>j).flatMap(j=>Array.from({length:241},(_,k)=>roadPoint(path,j,k/240))))
 const onRoad=(x,z,radius)=>paving.some(([u,v])=>(x-u)**2+(z-v)**2<(1.07+radius)**2)
-const originalSites=[[-7.25,-3.5,.24],[10.35,-6.75,.34],[-5.45,7.4,.12],[7.6,3.45,.27],[2.8,-8.8,.78]]
+const originalSites=[[-7.25,-3.5,.24],[10.35,-6.75,.34],[-5.45,7.4,.12],[7.6,3.45,.27],[1.48,-8.8,.78]]
+export const hutScale=.8
 export const angles=[.29,-.54,.24,-.37,-.2]
 export const sites=originalSites.map(([x,z,y])=>[x*sx,z*sz,y])
-const trees=[[-10.7,-4,4.8],[-9,-6.4,4],[-6,-8,4.2],[-3,-7,3.6],[-1.3,-10,5.6],[6.6,-10,4.8],[8.05,-10.3,3.3],[12.2,-10.7,5.3],[15.25,-5.3,4.2],[10.5,1.5,4.8],[14.5,4.97,3.8],[11.39,8.7,3.8],[6.1,9,2.9],[-9,6,3],[-8,4.5,4.2],[-10,2.7,3.2],[-15,-3,5.8],[-17,-6,4],[-16,-.52,5.5],[-16.6,7.6,4],[-12,9.5,6.8],[-10.8,13.6,4.6],[-5.1,15.6,3.4],[15,9.2,6.1],[17,11,5.5],[16,-1,6],[15.6,-5.3,4.3],[2.2,10.1,3.3],[.5,7.6,2.9],[5.4,-2.27,3.55]]
+const trees=[[-10.7,-4,4.8],[-9,-6.4,4],[-6,-8,4.2],[-3,-7,3.6],[-2.8,-10,5.6],[6.6,-10,4.8],[8.05,-10.3,3.3],[12.2,-10.7,5.3],[15.25,-5.3,4.2],[10.5,1.5,4.8],[14.5,4.97,3.8],[11.39,8.7,3.8],[6.1,9,2.9],[-9,6,3],[-8,4.5,4.2],[-10,2.7,3.2],[-15,-3,5.8],[-17,-6,4],[-16,-.52,5.5],[-16.6,7.6,4],[-12,9.5,6.8],[-10.8,13.6,4.6],[-5.1,15.6,3.4],[15,9.2,6.1],[17,11,5.5],[16,-1,6],[15.6,-5.3,4.3],[2.2,10.1,3.3],[.5,7.6,2.9],[5.4,-2.27,3.55]]
 const ink='#2b3330',wood='#743f2d',bone='#f3e4bf',red='#a3412c',jade='#41665b'
 export {box,drum,group,batch,rod}
 const materials=new Map()
@@ -364,7 +365,7 @@ export function build(scene){
  }
  batch(props);materials.get(snowColor).visible=false;props.scale.set(sx,1,sz)
  return sites.map(([x,z,y],i)=>{
- const g=group(scene,x,0,z);g.rotation.y=angles[i]
+ const g=group(scene,x,0,z);g.rotation.y=angles[i];if(i===1)g.scale.setScalar(hutScale)
  const base=drum(g,0,y/2,0,i===0?2.6:3.36,i===0?2.97:3.77,y,'#afa58b',13);base.scale.z=.76
  house(group(g,0,y,0),i);batch(g);g.userData.zone=i;return g
  })
@@ -578,8 +579,8 @@ function walls(g){
  const r=random(112)
  const curves=[
  [[-10.4,-1.3],[-10.2,-4.75],[-8,-6.46],[-5.5,-6.63],[-4.1,-5.83]],
- [[-.9,-9.9],[-.66,-7.5],[.41,-5.91],[1.4,-5.62]],
- [[6.25,-7.8],[6.56,-8.78],[6.32,-9.62]],
+ [[-2.22,-9.9],[-1.98,-7.5],[-.91,-5.91],[.08,-5.62]],
+ [[4.93,-7.8],[5.24,-8.78],[5,-9.62]],
  [[-9.75,3.55],[-7.41,3.13],[-5.35,3.63],[-4.35,4.16]],
  [[-2.1,6.14],[-1.28,7.57],[-1.72,9.22],[-3,10.36]],
  [[4.88,1],[6.48,.06],[8.22,-.12],[9.68,.56],[10.52,1.72]],

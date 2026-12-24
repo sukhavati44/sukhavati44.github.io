@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=d002eef54a92'
-import {portraitRig} from './portrait.js?v=d002eef54a92'
+import {cue} from './sound.js?v=1f9ed52f2969'
+import {portraitRig} from './portrait.js?v=1f9ed52f2969'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=d002eef54a92'
-import {guides} from './guides.js?v=d002eef54a92'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=1f9ed52f2969'
+import {guides} from './guides.js?v=1f9ed52f2969'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -374,7 +374,7 @@ export function villagers(scene,player,houses,blocked,enter){
  const pick=new T.Vector3()
  const locals=[
  [[-1.25,3.34],[.1,3.24],[1.81,3.47]],
- [[-1.63,3.19],[.24,3.19],[1.51,3.42]],
+ [[-1.42,2.74],[.2,2.72],[1.31,2.87]],
  [[-1.39,3.16],[-.22,3.13],[1.35,3.24]],
  [[-1.75,3.56],[.08,3.31],[1.55,3.44]],
  [[-1.79,-1.5],[.1,-2.1],[1.75,-1.4]],
