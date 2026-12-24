@@ -1,38 +1,21 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>명경과 자료실</title>
-<meta name="description" content="시간의 흐름을 따라, 역사의 현장 속으로">
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<div id="banner"></div>
-<header class="masthead"><div class="wrap">
-  <h1><a href="/" id="site-name">명경과 자료실</a></h1>
-  <p id="site-sub">시간의 흐름을 따라, 역사의 현장 속으로</p>
-</div></header>
-<nav class="controls" aria-label="찾아보기"><div class="wrap">
-  <div class="row">
-    <div class="tabs" role="group" aria-label="보는 방식">
-      <button type="button" data-view="era">시대별</button>
-      <button type="button" data-view="culture">문화권별</button>
-      <button type="button" data-view="all">전체 목록</button>
-      <button type="button" data-view="student">학생제작</button>
-      <a href="https://history-map-studio-20261107.dfmask44.chatgpt.site/">역사지도 작업실</a>
-      <a href="https://drive.google.com/drive/folders/17BuIk7EdUm-PqSrUsep53Copj-cIaIKd">캐릭터</a>
-    </div>
-    <input class="search" id="q" type="search" placeholder="제목·주제 검색 (예: 고구려, 조선, 종교)" aria-label="검색">
-  </div>
-  <div class="row"><span class="label" id="lab-era">시대</span><div class="chips" id="era-chips" role="group" aria-labelledby="lab-era"></div></div>
-  <div class="row"><span class="label" id="lab-cul">문화권</span><div class="chips" id="culture-chips" role="group" aria-labelledby="lab-cul"></div></div>
-</div></nav>
-<main class="wrap">
-  <p class="status" id="status" aria-live="polite">불러오는 중…</p>
-  <div id="list"></div>
-</main>
-<footer class="wrap"><div class="credits" id="credits"></div><p id="notice"></p></footer>
-<script src="/app.js"></script>
-</body>
-</html>
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>역사마을-명경과</title><meta property="og:title" content="역사마을-명경과"><meta name="description" content="마을을 걸으며 역사 영상, 지도, 주머니요괴 도감과 학생 작품을 만나 보세요.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/sign.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/serif.woff2" crossorigin><link rel="stylesheet" href="village-style.css?v=938e2df1e233"><link rel="stylesheet" href="ink.css?v=938e2df1e233">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<header><h1>역사 마을<span>史</span></h1><label><input id="q" type="search" placeholder="자료명, 시대, 유형 검색" aria-label="자료 검색"></label>
+<nav><button id="home">마을</button><button id="list">목록</button></nav><button class="primary" id="all">전체 자료 보기 →</button></header>
+<main id="map"><div id="sky"></div><canvas id="scene"></canvas><canvas id="weather" aria-hidden="true"></canvas><div id="labels"></div>
+<details><summary>마을 둘러보기</summary><div>현판을 두 번 누르거나 건물 앞에서 안내자와 대화하세요.<br><span id="guide">WASD · 방향키 이동 / E 대화<br>휠 확대·축소 · 왼쪽 드래그로 이동<br>오른쪽 드래그로 회전 · 우클릭+휠로 기울이기</span></div><button id="pause" aria-pressed="false">풍경 움직임 멈추기</button></details>
+<div id="views"><button>전체 조감</button><button>캐릭터 따라가기</button><button>초기화</button></div>
+<div id="corner"><button id="climate" popovertarget="forecast" aria-label="계절과 날씨 설정"></button><button id="guest"></button></div>
+<div id="forecast" popover><label>계절<select id="season"><option value="">자동</option><option>봄</option><option>여름</option><option>가을</option><option>겨울</option></select></label><label>날씨<select id="skyMode"><option value="">자동</option><option>맑음</option><option>안개</option><option>비</option><option>눈</option></select></label></div><div id="zoom"><button aria-label="확대">＋</button><button aria-label="축소">−</button></div><div id="pad" aria-hidden="true"><i></i></div><aside id="speech" aria-live="polite" hidden><strong></strong><span></span><button id="answer" hidden></button></aside></main>
+<section id="library" hidden><div id="fallback" hidden><p>3D 화면을 열 수 없어 목록으로 안내합니다.</p><div id="quick"></div></div>
+<h2 tabindex="-1" id="count" aria-live="polite"></h2><div id="eras"></div><div id="zones"></div><div id="cards"></div></section>
+<dialog id="intro" aria-labelledby="introTitle">
+<div class="introHead"><h2 id="introTitle">주머니요괴 이야기</h2><button id="introClose" aria-label="마을로 돌아가기">✕</button></div>
+<video playsinline controls preload="none" aria-label="주머니요괴 소개 영상"></video>
+<p id="introStatus" role="status">영상이 끝나면 도감이 열립니다.</p>
+<div class="introActions"><span class="waiting">주머니요괴 게임 · 준비 중</span><button id="skip">도감 바로 보기 →</button></div>
+</dialog>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<script type="module" src="village-app.js?v=938e2df1e233"></script></html>
+

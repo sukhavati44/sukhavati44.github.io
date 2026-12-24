@@ -1,0 +1,497 @@
+import {portraitRig} from './portrait.js?v=938e2df1e233'
+import * as T from 'three'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=938e2df1e233'
+import {guides} from './guides.js?v=938e2df1e233'
+const ink='#302722',ivory='#ffe7b9'
+export function youngLady(){return person(6)}
+function ladyFace(head,resident=false){
+ const animate=portraitRig(head,true,false,resident),details=group(head,0,.282,0),hair='#332226'
+ for(const s of [-1,1]){
+ oval(details,s*.319,-.064,.002,.051,.074,.051,'#f7bc9c')
+ oval(details,s*.337,-.066,.038,.023,.04,.012,'#e69480')
+ if(!resident){
+ oval(details,s*.327,-.126,.038,.02,.026,.021,'#d49d46')
+ oval(details,s*.327,-.157,.037,.023,.029,.023,'#fff1cd')
+ }
+ oval(details,s*.308,.072,.105,.052,.141,.079,hair).rotation.z=s*.17
+ }
+ // Swept locks follow the forehead and taper towards the ears.
+ for(const s of [-1,1]){
+ const geo=new T.SphereGeometry(1,36,28),q=geo.attributes.position
+ for(let i=0;i<q.count;i++){
+ const t=(q.getX(i)+1)/2
+ const x=.045+s*t*(s===1 ? .317 : .405)-s*.042*(1-t)
+ const y=.254-.183*t*t+.069*Math.sin(t*Math.PI)
+ const z=.222-.158*t*t+.014*Math.sin(Math.PI*t)
+ q.setXYZ(i,x,y+q.getY(i)*.113,z+q.getZ(i)*.102)
+ }
+ geo.computeVertexNormals()
+ details.add(new T.Mesh(geo,new T.MeshLambertMaterial({color:hair,side:T.DoubleSide})))
+ }
+ batch(details,resident)
+ return animate
+}
+function dochaebi(){
+ const root=new T.Group(),body=group(root,0,.74,0),torso=group(body),arms=[],legs=[]
+ const hair='#30221e',skin='#c68150',light='#d9955f',shirt='#61725b',belt='#b03923',pants='#544339'
+ // Each split hem is a continuous strip with an irregular lower edge.
+ function fray(parent,x,y,z,radius,depth,color,count){
+ const geo=new T.BufferGeometry(),v=[]
+ const point=(i,top)=>{
+ const a=i*Math.PI/count,r=radius*(top ? .91:1)
+ return [x+Math.sin(a)*r,y+(top ? .087:i%2?-.021:-.062-.064*Math.sin(i*13.32)**2),z+Math.cos(a)*r*depth]
+ }
+ for(let i=0;i<count*2;i++)v.push(...point(i,0),...point(i,1),...point(i+1,1),...point(i,0),...point(i+1,1),...point(i+1,0))
+ geo.setAttribute('position',new T.Float32BufferAttribute(v,3));geo.computeVertexNormals()
+ parent.add(new T.Mesh(geo,new T.MeshLambertMaterial({color,side:T.DoubleSide})))
+ }
+ for(const s of [-1,1]){
+ const leg=group(root,.222*s,.73,0);legs.push(leg)
+ cloth(leg,[[.17,0],[.211,-.12],[.197,-.245],[.16,-.377],[.121,-.42]],pants)
+ oval(leg,0,-.448,0,.125,.188,.131,skin)
+ drum(leg,0,-.528,0,.125,.11,.095,'#d4b681')
+ oval(leg,0,-.642,.044,.159,.097,.223,hair)
+ oval(leg,0,-.627,.165,.145,.056,.12,'#b58a53')
+ if(s===-1)drum(leg,0,-.204,0,.211,.215,.108,belt,20).rotation.z=-.18
+ batch(leg,true)
+ const arm=group(body,s*.52,.535,0);arms.push(arm)
+ arm.rotation.z=s*.22
+ oval(arm,0,-.031,0,.227,.221,.217,skin)
+ oval(arm,0,-.19,.042,.197,.224,.197,light)
+ oval(arm,0,-.184,-.078,.186,.219,.146,skin)
+ oval(arm,0,-.403,.096,.169,.215,.173,skin).rotation.x=-.27
+ drum(arm,0,-.535,.14,.147,.141,.09,'#d9b887',20).rotation.x=-.27
+ oval(arm,0,-.64,.177,.148,.141,.15,light)
+ oval(arm,-s*.088,-.605,.27,.076,.074,.087,skin)
+ oval(arm,0,.047,-.008,.236,.185,.231,shirt)
+ fray(arm,0,.025,0,.244,1,shirt,11)
+ batch(arm,true)
+ }
+ cloth(torso,[[0,-.031],[.464,-.027],[.429,.16],[.49,.318],[.58,.52],[.497,.621],[.256,.717],[.16,.714]],shirt,.74)
+ fray(torso,0,-.017,0,.48,.76,shirt,18)
+ drum(torso,0,.096,0,.459,.472,.147,belt,28).scale.z=.79
+ for(const y of [.052,.146])drum(torso,0,y,0,.468,.47,.018,'#d05f35',28).scale.z=.79
+ oval(torso,-.269,.1,.31,.105,.075,.06,'#84271a')
+ box(torso,-.288,-.042,.351,.118,.29,.062,belt).rotation.z=-.16
+ rod(torso,[-.307,-.14,.329],[-.31,-.217,.181],.054,belt)
+ for(const s of [-1,1]){
+ const lapel=[[.218*s,.674,.235],[.185*s,.603,.367],[.121*s,.519,.427],[.035*s,.359,.389],[-.09*s,.209,.344]]
+ for(let k=1;k<lapel.length;k++)rod(torso,lapel[k-1],lapel[k],.038,'#e0c99b')
+
+ }
+ const patch=group(torso,.285,.32,.315);patch.rotation.y=.47;patch.rotation.z=-.18
+ box(patch,0,0,0,.177,.138,.017,'#94714b')
+ for(const x of [-.06,0,.06])box(patch,x,.067,.012,.011,.045,.012,'#dfc391')
+ drum(torso,0,.723,.015,.214,.251,.19,skin)
+
+ const club=group(torso,.425,.662,-.441)
+ club.rotation.z=2.21;club.rotation.x=.075;club.scale.setScalar(1.19)
+ cloth(club,[[0,-.255],[.076,-.244],[.078,-.195],[.056,-.166],[.06,.24],[.12,.48],[.151,.81],[.153,.951],[.131,1.025],[.08,1.06],[0,1.073]],'#90522d')
+ for(const y of [-.168,.177,.226])drum(club,0,y,0,.073,.073,.035,'#512e20')
+ for(let j=0;j<9;j++){
+ const a=j*2*Math.PI/9,point=(r,h)=>[Math.sin(a)*r,h,Math.cos(a)*r]
+ rod(club,point(.12,.49),point(.153,.825),.006,j%2?'#b77942':'#714020')
+ rod(club,point(.153,.825),point(.152,.948),.006,j%2?'#b77942':'#714020')
+ }
+ 
+ for(const h of [.34,.74])drum(club,0,h,0,h===.34 ? .098:.151,h===.34 ? .092:.15,.048,'#513324')
+ for(const side of [-1,1]){
+ rod(torso,[side*.355,.67,-.174],[side*.27,.5,-.43],.034,'#493523')
+ rod(torso,[side*.27,.5,-.43],[side*.235,.14,-.36],.037,'#493523')
+ }
+ const head=group(body,0,.728,.018)
+ head.scale.set(1.31,1.17,1.19)
+ portraitRig(head,false,true,true)
+ const locks=group(head,0,.298,0)
+ for(const s of [-1,1]){
+ oval(locks,s*.301,-.044,.002,.056,.068,.049,light)
+ oval(locks,s*.316,-.048,.036,.026,.038,.014,'#b97551')
+ oval(locks,s*.292,.055,.078,.044,.099,.066,'#2b2020').rotation.z=-s*.24
+ }
+ // Curved, tapering locks overlap the hairline in two staggered rows.
+ function lock(start,mid,end,radius,col){
+ const line=new T.QuadraticBezierCurve3(...[start,mid,end].map(v=>new T.Vector3(...v)))
+ const pts=[],faces=[]
+ for(let i=0;i<=10;i++){
+ const t=i/10,centre=line.getPoint(t),axis=line.getTangent(t)
+ const across=new T.Vector3(0,0,1).cross(axis).normalize(),depth=axis.clone().cross(across)
+ const r=radius*(.77+.35*Math.sin(t*Math.PI))*Math.pow(1-t,.62)
+ for(let k=0;k<=12;k++){
+ const angle=2*Math.PI*k/12
+ pts.push(...centre.clone().addScaledVector(across,r*Math.cos(angle)).addScaledVector(depth,.84*r*Math.sin(angle)).toArray())
+ const n=i*13+k
+ if(i<10&&k<12)faces.push(n,n+1,n+13,n+1,n+14,n+13)
+ }
+ }
+ const geom=new T.BufferGeometry()
+ geom.setAttribute('position',new T.Float32BufferAttribute(pts,3));geom.setIndex(faces);geom.computeVertexNormals()
+ locks.add(new T.Mesh(geom,new T.MeshLambertMaterial({color:col,side:T.DoubleSide})))
+ }
+ for(let j=-3;j<=3;j++){
+ const x=j*.081,y=.16-.057*Math.abs(j)/3,z=.236-.015*j*j
+ lock([x,y,z],[x+.03,.34-.012*j*j,z+.074],[x*1.37+.12,.477-.017*j*j+.047*Math.sin(j*4),z-.081],.109,j%2?'#352526':'#2a1f20')
+ }
+ for(let j=-2;j<=2;j++)lock([j*.108,.21,-.076],[j*.142,.39,-.09],[j*.154+.091,.49-.029*j*j,-.222],.142,'#2d2122')
+ batch(locks,true)
+ batch(torso,true)
+ const shadow=new T.Mesh(new T.CircleGeometry(.59,24),new T.MeshBasicMaterial({color:0x382819,transparent:true,opacity:.22,depthWrite:false}))
+ shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;root.add(shadow)
+ root.scale.set(1.065,.95,1.065)
+ return {root,body,arms,legs,head}
+}
+
+function carrier(torso){
+ const wood='#754323',rope='#d6ac68',iron='#42474a'
+ for(const s of [-1,1]){
+ rod(torso,[s*.34,-.35,-.49],[s*.173,.87,-.386],.047,wood)
+ rod(torso,[s*.307,-.16,-.473],[s*.31,.024,-.745],.043,wood)
+ rod(torso,[s*.21,.63,-.406],[s*.249,.621,.164],.033,'#53321e')
+ rod(torso,[s*.249,.621,.164],[s*.282,.241,.185],.033,'#53321e')
+ rod(torso,[s*.282,.241,.185],[s*.286,.104,-.453],.033,'#53321e')
+ const tool=group(torso,s*.46,.971,-.572)
+ tool.rotation.z=-s*.56
+ drum(tool,0,-.649,0,.039,.047,1.49,'#975327',18)
+ for(let j=0;j<5;j++)drum(tool,0,-1.17+j*.049,0,.049,.049,.022,rope)
+ if(s<0){
+ const blade=new T.Shape()
+ blade.moveTo(.084,.073);blade.lineTo(-.114,.076);blade.lineTo(-.253,.133)
+ blade.quadraticCurveTo(-.319,-.011,-.253,-.174);blade.lineTo(-.097,-.073);blade.lineTo(.084,-.073);blade.closePath()
+ const axe=new T.Mesh(new T.ExtrudeGeometry(blade,{depth:.091,bevelSegments:2,bevelThickness:.014,bevelSize:.012}),new T.MeshLambertMaterial({color:iron}))
+ axe.position.z=-.046;tool.add(axe)
+ }else{
+ box(tool,0,0,0,.371,.159,.157,iron)
+ for(const end of [-1,1])box(tool,end*.173,0,0,.045,.176,.174,'#727878')
+ }
+ }
+ for(const y of [-.112,.247,.579]){
+ const w=.291-y*.136,z=-.46+y*.085
+ rod(torso,[-w-.077,y,z],[w+.077,y,z],.034,wood)
+ for(const s of [-1,1])for(let k=-1;k<=1;k++)drum(torso,s*w,y+.028*k,z,.059,.059,.024,rope)
+ }
+ for(const y of [.22,.27])rod(torso,[-.28,y,-.625],[.28,y,-.625],.019,rope)
+}
+function person(i){
+ if(i===0)return dochaebi()
+ const root=new T.Group(),body=group(root,0,.74,0),legs=[],arms=[]
+ const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#bba187','#485f62','#72503c'],['#a2b0a0','#59566a','#465f59'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#fff0ab','#aa3041','#297771']][i]
+ const female=i===1||i===2||i===6,smith=i===5,skin=female?'#f4c9a6':'#dba377'
+ for(const s of [-1,1]){
+ if(i===6)continue
+ const leg=group(root,s*.15,.73,0);legs.push(leg)
+ drum(leg,0,-.29,0,.15,.105,.61,pants)
+ drum(leg,0,-.54,0,.117,.115,.094,ivory,22)
+ oval(leg,0,-.64,.045,.113,.096,.207,ink);batch(leg,true)
+ const arm=group(body,s*.34,.57,0);arms.push(arm)
+ cloth(arm,[[.01,.102],[.106,.066],[.142,-.068],[.138,-.26],[.165,-.432]],shirt)
+ drum(arm,0,-.405,0,.164,.165,.022,ivory,24)
+ drum(arm,0,-.46,0,.16,.158,.105,trim)
+ oval(arm,0,-.566,0,.099,.13,.102,skin)
+ }
+ const torso=group(body)
+ const head=group(body,0,.695,0),portrait=group(head,0,-.695,0)
+ const hem=i===6?group(body,0,.16,0):null,skirt=hem?group(hem,0,-.16,0):female?group(root,0,.74,0):torso
+ const ornament=i===6?group(head,0,.37,-.37):null,braid=ornament?group(ornament,0,-1.065,.37):portrait
+ if(female){
+ cloth(skirt,[[0,-.589],[.514,-.582],[.52,-.52],[.465,-.27],[.353,.091],i===6?[.29,.31]:[0,.096]],pants,.9)
+ if(i!==6){
+ drum(skirt,0,.051,0,.368,.38,.126,trim,32)
+ batch(skirt,true)
+ }
+ if(i===6)drum(skirt,0,-.54,0,.516,.521,.037,trim,22).scale.z=.9
+}
+ cloth(torso,[[0,-.04],[.369,-.04],[.347,.1],[.32,.22],[.339,.48],[.314,.6],[.207,.695],[.1,.7]],shirt,.95)
+ drum(torso,0,.12,0,.36,.366,.109,trim)
+ const animateFace=female?ladyFace(head,i!==6):null
+ if(!female){
+ portraitRig(head,false,false,true)
+ for(const s of [-1,1]){
+ oval(portrait,s*.299,.951,0,.055,.072,.048,skin)
+ oval(portrait,s*.311,.945,.035,.026,.045,.016,'#b97551')
+ oval(portrait,s*.289,1.04,.087,.042,.093,.061,ink).rotation.z=-s*.24
+ }
+ }
+ if(i===6){
+ for(let k=0;k<6;k++)oval(braid,.064*(k%2)-.036,1.06-k*.127,-.376,.107,.117,.103,ink)
+ for(const side of [-1,1]){
+ oval(braid,side*.102,.292,-.428,.121,.071,.049,trim).rotation.z=side*.31
+ const tail=group(braid,side*.025,.27,-.426)
+ tail.rotation.z=side*.24
+ const length=side===1?.419:.326
+ box(tail,0,-length/2,0,.094,length,.042,trim)
+ for(const h of [.026,.052])box(tail,0,h-length,-.024,.095,.009,.008,'#efbd75')
+ }
+ oval(braid,0,.296,-.473,.047,.05,.032,'#efc366')
+ }else if(female){
+ // Plain hair gathered at the nape, without pins or ribbons.
+ if(i===1){
+ oval(portrait,0,.913,-.321,.205,.164,.146,'#332226')
+ oval(portrait,0,.906,-.411,.137,.113,.067,'#39282a')
+ }else{
+ for(let k=0;k<6;k++)oval(portrait,.043*(k%2?1:-1),1.025-k*.107,-.366,.108-k*.009,.098,.088,ink).rotation.z=k%2?.49:-.49
+ drum(portrait,0,.436,-.367,.067,.058,.048,trim)
+ oval(portrait,0,.375,-.367,.059,.079,.046,ink)
+ }
+ }else{
+ oval(portrait,0,1.428,-.011,.135,.142,.118,ink)
+ drum(portrait,0,1.36,0,.126,.12,.041,trim,16)
+ drum(portrait,0,1.158,-.014,.354,.351,.088,trim,36)
+ oval(portrait,0,1.157,-.356,.091,.059,.042,trim)
+ for(const s of [-1,1])oval(portrait,s*.063,1.091,-.352,.046,.109,.028,trim).rotation.z=s*.52
+ if(i===4)box(portrait,-.28,1.07,-.225,.134,.414,.085,trim).rotation.z=-.34
+ }
+ if(i===4)box(torso,-.35,.16,.28,.145,.48,.33,'#cfab72').rotation.z=.13
+ if(smith){
+ box(torso,0,.14,.328,.525,.812,.069,'#4c3325')
+ for(const s of [-1,1])oval(torso,.19*s,.458,.372,.029,.029,.021,'#cb994a')
+ }
+ if(i===3)carrier(torso)
+ {
+ // Layered dongjeong and goreum follow the curve of the jeogori.
+ drum(torso,0,.707,0,.133,.161,.175,skin,28)
+ const radius=y=>{
+ const stops=[[-.1,.375],[-.04,.369],[.1,.347],[.22,.32],[.48,.339],[.6,.314],[.695,.207],[.73,.17]]
+ const j=stops.findIndex(([h])=>y<=h)
+ if(j<1)return .21
+ const [h,r]=stops[j-1],[end,v]=stops[j]
+ return r+(v-r)*(y-h)/(end-h)
+ }
+ const ribbon=(points,width,tint,offset=0)=>{
+ const verts=[],path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)))
+ const edge=(t,sign)=>{
+ const {x,y,z}=path.getPoint(t),dir=path.getTangent(t)
+ const len=Math.hypot(dir.x,dir.y)
+ const u=x-sign*width*dir.y/len,v=y+sign*width*dir.x/len
+ return [u,v,Math.max(z,.95*Math.sqrt(Math.max(0,radius(v)**2-u*u))+.009)+offset]
+ }
+ for(let k=0;k<32;k++){
+ const p=edge(k/32,-1),q=edge(k/32,1),m=edge((k+1)/32,-1),n=edge((k+1)/32,1)
+ verts.push(...p,...m,...n,...p,...n,...q)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.computeVertexNormals()
+ torso.add(new T.Mesh(geo,new T.MeshLambertMaterial({color:tint,side:T.DoubleSide})))
+ }
+ for(const side of [-1,1]){
+ const path=[[side*.154,.674,.12],[side*.147,.588,.19],[side*.095,.509,.26],[0,.422,.298]]
+ if(side===1)path.push([-.093,.338,.321])
+ const layer=side===1 ? .018 : 0
+ ribbon(path,.046,i===6?'#31847c':trim,layer)
+ ribbon(path.map(([x,y,z])=>[x-side*.013,y+.003,z]),.023,'#fff9e3',layer+.012)
+ }
+ if(female){
+ const knot=i===6?'#23645f':trim
+ oval(torso,-.081,.33,.359,.052,.048,.042,knot)
+ oval(torso,-.155,.343,.354,.09,.038,.033,i===6?'#398c7b':trim).rotation.z=.22
+ ribbon([[-.083,.329,.365],[-.14,.221,.358],[-.205,.089,.35],[-.184,-.041,.369]],.033,knot)
+ ribbon([[-.074,.335,.368],[-.048,.201,.392],[.026,.068,.386]],.031,i===6?'#318477':trim)
+ }
+ if(i===6){
+ // Fine gold edging, pleats and a flower-shaped norigae.
+ for(let j=0;j<20;j++){
+ const a=j*Math.PI/10
+ rod(skirt,[.34*Math.sin(a),.08,.305*Math.cos(a)],[.51*Math.sin(a),-.484,.459*Math.cos(a)],.012,j%2?'#c14b51':'#932739')
+ }
+ for(const y of [-.56,-.518])drum(skirt,0,y,0,.524,.523,.016,'#e8bc76',32).scale.z=.9
+ rod(skirt,[.18,.19,.33],[.22,-.207,.412],.016,'#c08b36')
+ oval(skirt,.22,-.191,.407,.073,.082,.035,'#e4a952')
+ oval(skirt,.22,-.191,.423,.057,.066,.032,'#3c8475')
+ oval(skirt,.22,-.191,.451,.019,.02,.01,'#f9cc71')
+ for(let j=0;j<4;j++)rod(skirt,[.22,-.22,.39],[.19+j*.021,-.387,.41],.012,'#eeb54e')
+ // A single plum blossom above the braid, without a ceremonial crown.
+ for(let k=0;k<5;k++){
+ const a=k*2*Math.PI/5
+ oval(portrait,-.285+Math.cos(a)*.058,1.187+Math.sin(a)*.056,.249,.044,.044,.038,'#d14d63')
+ }
+ oval(portrait,-.285,1.187,.284,.028,.03,.024,'#ffc660')
+ for(let n=0;n<12;n++){
+ const a=n*Math.PI/6
+ const flower=group(skirt,.501*Math.sin(a),-.441,.453*Math.cos(a))
+ flower.rotation.y=a
+ for(let m=0;m<5;m++){
+ const t=m*2*Math.PI/5
+ oval(flower,.03*Math.sin(t),.03*Math.cos(t),.012,.014,.022,.009,n%2?'#efaa89':'#f6cd8f').rotation.z=-t
+ }
+ oval(flower,0,0,.017,.014,.014,.009,'#ffdd86')
+ rod(flower,[0,.049,.005],[.032,.102,-.009],.006,'#e0996d')
+ }
+ }
+ }
+ batch(torso,i!==6)
+ if(smith){
+ const hand=arms[1]
+ drum(hand,0,-.807,0,.044,.044,.65,'#603b26')
+ box(hand,0,-1.047,0,.255,.26,.41,'#242829')
+ }
+ let glass
+ if(female&&i!==6){
+ const hand=arms[1],tool=group(hand,.029,-.569,.019)
+ hand.rotation.x=-1.08
+ // The hand turns with the arm. Keep the tool upright at rest.
+ tool.rotation.x=1.08
+ tool.rotation.z=-.31
+ if(i===2){
+ drum(tool,0,.119,0,.03,.026,.85,'#965627',20)
+ for(const y of [-.298,.484,.539])drum(tool,0,y,0,.034,.034,.035,'#352720',18)
+ cloth(tool,[[.03,.548],[.056,.592],[.058,.657],[.042,.719]],'#e8d4af')
+ cloth(tool,[[.043,.718],[.03,.778],[.004,.85]],'#282326')
+ }else{
+ drum(tool,0,.103,0,.028,.043,.484,'#573624',20)
+ for(const y of [-.13,.287,.343])drum(tool,0,y,0,.044,.044,.03,'#ab7842',18)
+ const rim=group(tool,0,.507,0)
+ rim.rotation.y=-.18
+ for(const [r,w,color] of [[.174,.027,'#684225'],[.159,.01,'#cc9a58']]){
+ rim.add(new T.Mesh(new T.TorusGeometry(r,w,10,36),new T.MeshLambertMaterial({color})))
+ }
+ const lens=new T.Mesh(new T.SphereGeometry(.156,28,16),new T.MeshPhongMaterial({color:'#98dbe5',transparent:true,opacity:.32,depthWrite:false}))
+ lens.scale.z=.19
+ lens.position.set(0,.507,0);lens.rotation.y=-.18
+ for(const side of [-1,1])rod(rim,[.062,.11,side*.022],[.119,.046,side*.022],.009,'#f6ffff')
+ // Keep transparent glass separate from opaque batched geometry.
+ tool.updateMatrix();lens.applyMatrix4(tool.matrix);glass=lens
+ }
+ }
+ arms.forEach(arm=>batch(arm,true))
+ if(glass)arms[1].add(glass)
+ const shadow=new T.Mesh(new T.CircleGeometry(.49,16),new T.MeshBasicMaterial({color:0x382819,transparent:true,opacity:.21,depthWrite:false}))
+ shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;root.add(shadow)
+ root.scale.setScalar(smith?1.14:1.065)
+ root.name=guides[i]?.name||'아씨'
+ if(i===6){
+ batch(braid);batch(skirt);batch(portrait)
+ const rig=guestRig(root,body,head,hem,ornament,true)
+ const pose=rig.setPose
+ rig.setPose=(mode,phase,weight,turn,time=0)=>{pose(mode,phase,weight,turn,time);animateFace(time)}
+ return rig
+ }
+ batch(portrait,true)
+ return {root,body,arms,legs,head}
+}
+export function villagers(scene,player,houses,blocked,enter){
+ const speech=document.querySelector('#speech'),name=speech.querySelector('strong'),words=speech.querySelector('span')
+ const answer=document.querySelector('#answer')
+ const doors=['이야기 극장','주머니요괴','지도 작업실','체험 마당']
+ const pick=new T.Vector3()
+ const locals=[
+ [[-1.25,3.34],[.1,3.24],[1.81,3.47]],
+ [[-1.63,3.19],[.24,3.19],[1.51,3.42]],
+ [[-1.39,3.16],[-.22,3.13],[1.35,3.24]],
+ [[-1.75,3.56],[.08,3.31],[1.55,3.44]],
+ [[-1.79,-1.5],[.1,-2.1],[1.75,-1.4]],
+ [[-1.968,2.268]]]
+ const people=locals.map((path,i)=>{
+ const a=person(i===0?1:i===1?0:i),house=houses[i===5?3:i]
+ const route=path.map(([x,z])=>{
+ const p=new T.Vector3(x,i===5?sites[3][2]:.078,z)
+ if(house)p.applyAxisAngle(new T.Vector3(0,1,0),house.rotation.y).add(house.position)
+ return p
+ })
+ a.root.name=guides[i].name;scene.add(a.root);a.root.position.copy(route[i===5?0:i%2?2:0])
+ return {...a,i,route,index:1,dir:i%2?-1:1,phase:0,rest:i*.31,inside:false,bowStart:-Infinity,until:-1,last:-20,click:0}
+ })
+ const strike=new T.Vector3(-.92,1.696,1.88).applyAxisAngle(new T.Vector3(0,1,0),-.37).add(houses[3].position)
+ const sparks=Array.from({length:6},()=>{const m=new T.Mesh(new T.SphereGeometry(.033,5,4),new T.MeshBasicMaterial({color:0xffbb39}));m.visible=false;scene.add(m);return m})
+ const faceTime=.28,bowTime=1.3
+ let time=0,current=null,begin=0,duration=0,acc=0,wasPaused=false,first=true
+ function talk(i){
+ const a=people[i]
+ if(i<4&&near(a)<=3.3&&current===a&&speech.dataset.manual==='yes'){enter(i);return}
+ speak(a,true)
+ }
+ function speak(a,manual=false){
+ current=a;begin=time;duration=manual?5.7:7.6
+ if(time>=a.bowStart+bowTime)a.bowStart=time+faceTime
+ a.last=time;a.until=time+duration;a.inside=true
+ name.textContent=guides[a.i].name
+ words.textContent=manual?[guides[a.i].intro,guides[a.i].hint,guides[a.i].greeting][a.click++%3]:guides[a.i].greeting
+ answer.hidden=a.i>=4||near(a)>3.3
+ if(manual&&a.i<4)words.textContent=guides[a.i].intro
+ if(a.i<4)answer.textContent=manual?doors[a.i]+' 들어가기':'대화하기'
+ answer.onclick=()=>talk(a.i)
+ if(manual&&a.i<4&&near(a)>3.3)words.textContent='건물 앞에 오시면 안으로 모시겠습니다.'
+ speech.hidden=false;speech.dataset.who=a.i;speech.dataset.manual=manual?'yes':'no'
+ }
+ function near(a){
+ const p=a.root.position
+ return Math.hypot(p.x-player.x,p.z-player.z)
+ }
+ function pose(a,dt,paused){
+ const p=a.root.position,smithing=a.i===5
+ // Finish each bow independently, even when the next guide starts speaking.
+ const greeting=!paused&&time<a.bowStart+bowTime
+ const locked=greeting&&time>=a.bowStart
+ const chatting=a===current||greeting
+ let heading=0,walk=0
+ if(locked)heading=a.root.rotation.y
+ else if(chatting)heading=Math.atan2(player.x-p.x,player.z-p.z)
+ else if(smithing)heading=Math.PI/2-.37
+ else if(a.rest>0)a.rest-=dt
+ else{
+ const goal=a.route[a.index],dx=goal.x-p.x,dz=goal.z-p.z,d=Math.hypot(dx,dz)
+ heading=Math.atan2(dx,dz)
+ const step=Math.min(dt*(a.i===4?.75:.93),d)
+ const nx=p.x+dx*step/(d||1),nz=p.z+dz*step/(d||1)
+ if(d<.045||blocked(nx,nz)){
+ if(a.index===0||a.index===2||blocked(nx,nz)){a.dir*=-1;a.rest=1.2+a.i*.31}
+ a.index=T.MathUtils.clamp(a.index+a.dir,0,2)
+ }else if(Math.hypot(nx-player.x,nz-player.z)>.79||near(a)<.79){
+ p.x=nx;p.z=nz;a.phase+=step*5.3;walk=Math.sin(a.phase)
+ }
+ }
+ const diff=heading-a.root.rotation.y
+ const turn=Math.atan2(Math.sin(diff),Math.cos(diff))*Math.min(1,dt*8)
+ if(!a.body.rotation.x){
+ const recovering=time>=a.bowStart+bowTime&&time<a.bowStart+bowTime+.65
+ a.root.rotation.y+=recovering?T.MathUtils.clamp(turn,-dt*5,dt*5):turn
+ }
+ const bow=locked?Math.sin(Math.PI*(time-a.bowStart)/bowTime)*.64:0
+ a.body.rotation.x=bow;a.body.position.y=.74+Math.abs(walk)*((a.i===0||a.i===2) ? .029 : .064)
+ for(let j=0;j<2;j++){
+ a.legs[j].rotation.x=walk*(j?.52:-.52)
+ a.arms[j].rotation.x=-a.legs[j].rotation.x*.68-(chatting?.36:0)
+ }
+ if(a.i===0||a.i===2)a.arms[1].rotation.x=-1.08+walk*.11-(chatting?.23:0)
+ if(smithing){
+ const cycle=(time%1.54)/1.54
+ const raise=cycle<.6?T.MathUtils.smoothstep(cycle,0,.6):1-T.MathUtils.smoothstep(cycle,.6,.79)
+ const working=!chatting&&Math.abs(Math.sin(diff/2))<.08
+ a.arms[1].rotation.x=working?-1.86-raise*1.19:-.33
+ const t=(cycle-.79)*1.54
+ sparks.forEach((m,i)=>{
+ m.visible=working&&!paused&&t>=0&&t<.22
+ if(m.visible)m.position.copy(strike).add(new T.Vector3(Math.cos(i*2)*t*2.4,t*(3+i*.34)-15*t*t,Math.sin(i*2)*t*2.4))
+ })
+ }
+ }
+ return {
+ people,talk,
+ chatNearby(){const a=people.slice(0,4).filter(a=>near(a)<=3.3).sort((a,b)=>near(a)-near(b))[0];if(a)talk(a.i)},
+ greet(){speak(people.slice(0,5).filter(a=>near(a)<3.3).sort((a,b)=>near(a)-near(b))[0]||people[4])},
+ tick(dt,paused){
+ if(document.querySelector('dialog[open]'))return false
+ acc+=dt
+ if(acc<.052&&!first)return false
+ dt=acc;acc=0;time+=dt
+ const changed=paused!==wasPaused;wasPaused=paused
+ if(current&&current.i<4)answer.hidden=near(current)>3.3
+ if(current&&time-begin>duration){current=null;speech.hidden=true}
+ if(current&&speech.dataset.manual==='no'&&time-begin>2.55&&words.textContent!==guides[current.i].intro)words.textContent=guides[current.i].intro
+ for(const a of people)if(near(a)>4.3)a.inside=false
+ const next=people.slice(0,5).filter(a=>!a.inside&&near(a)<(a.i===4?2.55:3.05)&&time-a.last>10).sort((a,b)=>near(a)-near(b))[0]
+ if(next&&(!current||time-begin>1.25&&near(current)>3.3))speak(next)
+ if(!paused||first||changed)for(const a of people)pose(a,paused?0:dt,paused)
+ first=false
+ return !paused||changed
+ },
+ tap(x,y,w,h,camera,touch){
+ let best=touch?24:16,hit=null
+ for(const a of people){
+ pick.copy(a.root.position);pick.y+=1.18;pick.project(camera)
+ if(pick.z>1||pick.z< -1)continue
+ const d=Math.hypot((pick.x+1)*w/2-x,(1-pick.y)*h/2-y)
+ if(d<best){hit=a;best=d}
+ }
+ if(hit)talk(hit.i)
+ return !!hit
+ }
+ }
+}

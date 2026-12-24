@@ -1,0 +1,702 @@
+[
+  {
+    "zone": 0,
+    "title": "사위집 서옥",
+    "desc": "혼인을 약속하면 신부 집 뒤에 서옥을 짓고, 신랑이 그곳에 머물며 자녀가 자란 뒤 아내와 함께 본가로 돌아가는 고구려의 혼인 풍속을 짧은 역사극으로 보여 줍니다. 서옥 건립·저녁 궤배·전백·자녀 장성 후 귀가는 《삼국지》 위서 동이전 고구려조의 기록이고, 집·옷·생업 모습은 고분벽화와 고고학 자료를 바탕으로 한 복원, 인물(을소·도리·마루)과 대사는 이해를 돕기 위한 창작입니다.",
+    "era": "삼국·남북국",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/goguryeo-seookje/",
+    "status": "외부참고",
+    "archive": {
+      "title": "사위집 서옥",
+      "subtitle": "고구려의 서옥제",
+      "description": "혼인을 약속하면 신부 집 뒤에 서옥을 짓고, 신랑이 그곳에 머물며 자녀가 자란 뒤 아내와 함께 본가로 돌아가는 고구려의 혼인 풍속을 짧은 역사극으로 보여 줍니다. 서옥 건립·저녁 궤배·전백·자녀 장성 후 귀가는 《삼국지》 위서 동이전 고구려조의 기록이고, 집·옷·생업 모습은 고분벽화와 고고학 자료를 바탕으로 한 복원, 인물(을소·도리·마루)과 대사는 이해를 돕기 위한 창작입니다.",
+      "eras": [
+        "ancient"
+      ],
+      "cultures": [
+        "korea"
+      ],
+      "watch": "https://sukhavati44.github.io/w/goguryeo-seookje/",
+      "thumbnail": "thumbs/goguryeo-seookje.jpg",
+      "duration": 49,
+      "topics": [
+        "고구려",
+        "서옥제",
+        "혼인 풍속",
+        "삼국지 위서 동이전",
+        "여러 나라의 성장"
+      ]
+    }
+  },
+  {
+    "zone": 1,
+    "title": "주머니요괴 캐릭터와 기술도감",
+    "desc": "요괴의 세 모습과 기술, 그 속에 담긴 이야기를 찾아보세요.",
+    "era": "전시대",
+    "type": "도감",
+    "url": "yogoe/",
+    "intro": "yogoe/intro.mp4?v=bfd24a23a0ea",
+    "status": "연결가능"
+  },
+  {
+    "zone": 2,
+    "title": "통영 한산도와 주변 바다 · 현재 지형",
+    "desc": "오늘날의 해안선과 섬의 위치를 살펴봅니다.",
+    "era": "조선",
+    "type": "3D 지형",
+    "url": "",
+    "status": "연결대기",
+    "file": "K590_통영 한산도와 주변 바다 · 현재 지형_m590.glb"
+  },
+  {
+    "zone": 2,
+    "title": "1279년 고려 역사지도 영상화",
+    "desc": "1279년 고려의 공간을 지도로 살펴봅니다.",
+    "era": "고려",
+    "type": "기획",
+    "url": "",
+    "status": "기획"
+  },
+  {
+    "zone": 3,
+    "title": "한산도 1592: 화망과 도선",
+    "desc": "한산도 앞바다에서 함선을 지휘합니다.",
+    "era": "조선",
+    "type": "웹게임",
+    "url": "",
+    "status": "연결대기",
+    "archive": {
+      "title": "한산도 1592: 화망과 도선",
+      "subtitle": "임진왜란 수업 게임 · 약 3분",
+      "description": "견내량에서 왜선을 끌어내고 한산도 앞바다에서 이억기·원균과 함께 학익진을 펴세요. 처음이라면 ‘게임 방법’에서 실제 플레이 49초를 보거나 그림 위에 직접 먹선을 그어 보세요. 휴대전화는 세로로 잡고 노란 원부터 화살표 끝까지 그으세요. 확대창의 작은 원이 붓끝입니다. 전투 중에는 책 아이콘을 누르면 시간이 멈추고 지금 필요한 작전 안내가 열립니다.",
+      "eras": [
+        "early-modern"
+      ],
+      "cultures": [
+        "korea",
+        "japan"
+      ],
+      "watch": "https://sukhavati44.github.io/w/hansan-1592/",
+      "thumbnail": "thumbs/hansan-1592.jpg",
+      "duration": null,
+      "topics": [
+        "임진왜란",
+        "한산도대첩",
+        "이순신",
+        "조선 수군",
+        "학익진",
+        "유인 전술",
+        "수업 게임"
+      ]
+    }
+  },
+  {
+    "zone": 3,
+    "title": "HISTORY QUEST · 한국사 탐험대",
+    "externalCreator": true,
+    "desc": "퀴즈로 여러 시대의 한국사를 탐험합니다.",
+    "era": "전시대",
+    "type": "웹퀴즈",
+    "url": "https://molly9323-source.github.io/history_quest_for16/",
+    "status": "외부참고"
+  },
+  {
+    "zone": 3,
+    "title": "판화 검객 (해각팔경)",
+    "externalCreator": true,
+    "desc": "판화풍 배경에서 검객을 조작합니다.",
+    "era": "전시대",
+    "type": "액션게임",
+    "url": "https://panhwa.vercel.app/",
+    "status": "외부참고"
+  },
+  {
+    "zone": 0,
+    "title": "열 살 해미의 먼 길",
+    "desc": "여자아이가 10살 무렵 혼인을 약속하고 신랑 집에 들어가 자란 뒤, 성인이 되어 친정으로 돌아갔다가 예물을 치르면 다시 신랑 집으로 가는 옥저의 혼인 풍속을 짧은 역사극으로 보여 줍니다. 10세 혼약·신랑 집 양육·친정 귀환·예물 요구와 지불·재귀환은 《삼국지》 위서 동이전 동옥저조(《위략》 인용)의 기록이고, 반지하 집·쪽구들·가락바퀴·어로 모습은 고고학 자료를 바탕으로 한 복원, 인물(해미·산아)과 대사는 이해를 돕기 위한 창작입니다. 끝에 고구려 서옥제와 비교합니다.",
+    "era": "삼국·남북국",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/okjeo-minmyeoneuri/",
+    "status": "외부참고",
+    "archive": {
+      "title": "열 살 해미의 먼 길",
+      "subtitle": "옥저의 민며느리제",
+      "description": "여자아이가 10살 무렵 혼인을 약속하고 신랑 집에 들어가 자란 뒤, 성인이 되어 친정으로 돌아갔다가 예물을 치르면 다시 신랑 집으로 가는 옥저의 혼인 풍속을 짧은 역사극으로 보여 줍니다. 10세 혼약·신랑 집 양육·친정 귀환·예물 요구와 지불·재귀환은 《삼국지》 위서 동이전 동옥저조(《위략》 인용)의 기록이고, 반지하 집·쪽구들·가락바퀴·어로 모습은 고고학 자료를 바탕으로 한 복원, 인물(해미·산아)과 대사는 이해를 돕기 위한 창작입니다. 끝에 고구려 서옥제와 비교합니다.",
+      "eras": [
+        "ancient"
+      ],
+      "cultures": [
+        "korea"
+      ],
+      "watch": "https://sukhavati44.github.io/w/okjeo-minmyeoneuri/",
+      "thumbnail": "thumbs/okjeo-minmyeoneuri.jpg",
+      "duration": 51,
+      "topics": [
+        "옥저",
+        "민며느리제",
+        "혼인 풍속",
+        "삼국지 위서 동이전",
+        "서옥제 비교",
+        "여러 나라의 성장"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "400년, 서라벌로 향한 고구려군",
+    "desc": "400년 신라를 침입한 왜를 물리치기 위해 고구려군이 남쪽으로 내려온 과정을 지도와 2.5D 장면으로 따라갑니다.",
+    "era": "삼국·남북국",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/seorabeol-400/",
+    "status": "외부참고",
+    "archive": {
+      "title": "400년, 서라벌로 향한 고구려군",
+      "subtitle": "광개토 대왕의 신라 구원",
+      "description": "400년 신라를 침입한 왜를 물리치기 위해 고구려군이 남쪽으로 내려온 과정을 지도와 2.5D 장면으로 따라갑니다.",
+      "eras": [
+        "ancient"
+      ],
+      "cultures": [
+        "korea",
+        "japan"
+      ],
+      "watch": "https://sukhavati44.github.io/w/seorabeol-400/",
+      "thumbnail": "thumbs/seorabeol-400.jpg",
+      "duration": 130,
+      "topics": [
+        "고구려",
+        "신라",
+        "가야",
+        "왜",
+        "광개토 대왕",
+        "호우명그릇"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "주필산 전투",
+    "desc": "645년 당 태종의 침입 때 안시성을 구원하러 온 고구려군이 주필산에서 벌인 야전과 그 뒤의 안시성 방어를 구분해 보여 줍니다.",
+    "era": "삼국·남북국",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/jupilsan/",
+    "status": "외부참고",
+    "archive": {
+      "title": "주필산 전투",
+      "subtitle": "안시성을 구하러 온 고구려군",
+      "description": "645년 당 태종의 침입 때 안시성을 구원하러 온 고구려군이 주필산에서 벌인 야전과 그 뒤의 안시성 방어를 구분해 보여 줍니다.",
+      "eras": [
+        "ancient"
+      ],
+      "cultures": [
+        "korea",
+        "china"
+      ],
+      "watch": "https://sukhavati44.github.io/w/jupilsan/",
+      "thumbnail": "thumbs/jupilsan.jpg",
+      "duration": 60,
+      "topics": [
+        "고구려",
+        "당",
+        "안시성",
+        "당 태종",
+        "기병"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "안시성 싸움",
+    "desc": "645년 당군이 안시성 동남쪽에 쌓은 토산이 무너지자 고구려군이 성벽 틈으로 나가 토산을 차지하고, 사흘 동안 막아 낸 끝에 당군이 추위와 군량 부족 속에 물러나는 과정을 보여 줍니다.",
+    "era": "삼국·남북국",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/ansiseong/",
+    "status": "외부참고",
+    "archive": {
+      "title": "안시성 싸움",
+      "subtitle": "무너진 토산 위의 승부",
+      "description": "645년 당군이 안시성 동남쪽에 쌓은 토산이 무너지자 고구려군이 성벽 틈으로 나가 토산을 차지하고, 사흘 동안 막아 낸 끝에 당군이 추위와 군량 부족 속에 물러나는 과정을 보여 줍니다.",
+      "eras": [
+        "ancient"
+      ],
+      "cultures": [
+        "korea",
+        "china"
+      ],
+      "watch": "https://sukhavati44.github.io/w/ansiseong/",
+      "thumbnail": "thumbs/ansiseong.jpg",
+      "duration": 86,
+      "topics": [
+        "고구려",
+        "당",
+        "안시성",
+        "당 태종",
+        "토산",
+        "공성전"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "아브라함 유니버스",
+    "desc": "아브라함을 신앙의 조상으로 기억하는 세 종교가 어떻게 갈라지고 퍼져 나갔는지 계통도와 지도로 정리합니다. 교과서 밖 내용은 「보충」으로 표시했습니다.",
+    "era": "세계사",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/abraham-universe/",
+    "status": "외부참고",
+    "archive": {
+      "title": "아브라함 유니버스",
+      "subtitle": "유대교·크리스트교·이슬람교의 갈래",
+      "description": "아브라함을 신앙의 조상으로 기억하는 세 종교가 어떻게 갈라지고 퍼져 나갔는지 계통도와 지도로 정리합니다. 교과서 밖 내용은 「보충」으로 표시했습니다.",
+      "eras": [
+        "ancient",
+        "medieval"
+      ],
+      "cultures": [
+        "west-asia",
+        "europe"
+      ],
+      "watch": "https://sukhavati44.github.io/w/abraham-universe/",
+      "thumbnail": "thumbs/abraham-universe.jpg",
+      "duration": 350,
+      "topics": [
+        "유대교",
+        "크리스트교",
+        "이슬람교",
+        "칼리프",
+        "종교 개혁",
+        "세계 종교"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "귀주대첩",
+    "desc": "1018년 겨울 거란의 침입부터 1019년 귀주대첩까지, 고도를 강조한 입체 지도로 흥화진·남하·청야·회군을 따라간 뒤 귀주 들판의 전투를 장면으로 보여 줍니다. 고려사·고려사절요와 교과서 서술을 바탕으로 했습니다.",
+    "era": "고려",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/gwiju/",
+    "status": "외부참고",
+    "archive": {
+      "title": "귀주대첩",
+      "subtitle": "강감찬과 고려군, 거란의 침입을 물리치다",
+      "description": "1018년 겨울 거란의 침입부터 1019년 귀주대첩까지, 고도를 강조한 입체 지도로 흥화진·남하·청야·회군을 따라간 뒤 귀주 들판의 전투를 장면으로 보여 줍니다. 고려사·고려사절요와 교과서 서술을 바탕으로 했습니다.",
+      "eras": [
+        "medieval"
+      ],
+      "cultures": [
+        "korea",
+        "inner-asia"
+      ],
+      "watch": "https://sukhavati44.github.io/w/gwiju/",
+      "thumbnail": "thumbs/gwiju.jpg",
+      "duration": 120,
+      "topics": [
+        "고려",
+        "거란",
+        "강감찬",
+        "귀주 대첩",
+        "김종현",
+        "청야 전술"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "봉건제: 장원에서 왕국까지",
+    "desc": "서유럽 중세의 장원과 주종 관계를 한 장원에서 왕국 지도까지 차례로 넓혀 가며 보여 줍니다.",
+    "era": "세계사",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/feudalism/",
+    "status": "외부참고",
+    "archive": {
+      "title": "봉건제: 장원에서 왕국까지",
+      "subtitle": "주군과 봉신, 장원의 하루",
+      "description": "서유럽 중세의 장원과 주종 관계를 한 장원에서 왕국 지도까지 차례로 넓혀 가며 보여 줍니다.",
+      "eras": [
+        "medieval"
+      ],
+      "cultures": [
+        "europe"
+      ],
+      "watch": "https://sukhavati44.github.io/w/feudalism/",
+      "thumbnail": "thumbs/feudalism.jpg",
+      "duration": 370,
+      "topics": [
+        "봉건제",
+        "장원",
+        "영주",
+        "기사",
+        "주종 관계"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "몸으로 지던 군역, 천으로 내는 세금이 되다",
+    "desc": "자유인인 양인이 몸으로 지던 군역이 천(군포)으로 내는 세금으로 바뀌는 과정을 따라갑니다. 직역·군역·요역의 구분, 정군과 보인, 군적수포제와 균역법, 황구첨정·백골징포 같은 폐단, 그리고 양반으로 빠져나간 빈자리를 메우려 노비를 양인으로 끌어올렸다가 남은 농민에게 짐이 몰린 순환을 3분 7초에 살펴봅니다. 포 한 필과 쌀 환산은 법정 환산가(1필=쌀 6두) 기준입니다.",
+    "era": "조선",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/joseon-military-service/",
+    "status": "외부참고",
+    "archive": {
+      "title": "몸으로 지던 군역, 천으로 내는 세금이 되다",
+      "subtitle": "조선시대 군역제도의 변화",
+      "description": "자유인인 양인이 몸으로 지던 군역이 천(군포)으로 내는 세금으로 바뀌는 과정을 따라갑니다. 직역·군역·요역의 구분, 정군과 보인, 군적수포제와 균역법, 황구첨정·백골징포 같은 폐단, 그리고 양반으로 빠져나간 빈자리를 메우려 노비를 양인으로 끌어올렸다가 남은 농민에게 짐이 몰린 순환을 3분 7초에 살펴봅니다. 포 한 필과 쌀 환산은 법정 환산가(1필=쌀 6두) 기준입니다.",
+      "eras": [
+        "early-modern"
+      ],
+      "cultures": [
+        "korea"
+      ],
+      "watch": "https://sukhavati44.github.io/w/joseon-military-service/",
+      "thumbnail": "thumbs/joseon-military-service.jpg",
+      "duration": 187,
+      "topics": [
+        "조선",
+        "군역",
+        "군포",
+        "양인",
+        "직역",
+        "정군",
+        "보인",
+        "군적수포제",
+        "균역법",
+        "황구첨정",
+        "백골징포",
+        "공노비 해방"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "공납에서 공인까지 장편 생활사 역사극",
+    "desc": "공납의 변화를 사람들의 생활 속에서 살펴봅니다.",
+    "era": "조선",
+    "type": "영상",
+    "url": "",
+    "status": "연결대기",
+    "archive": {
+      "title": "같은 짐, 값은 누가 치르는가",
+      "subtitle": "공납·방납·대동법·공인 (1602~1678)",
+      "description": "같은 밤을 바쳐도 집집이 부담이 달랐던 공납에서 출발해, 방납이 생긴 까닭, 1608년 경기도에서 시작한 대동법, 쌀을 걷은 뒤 물건을 구해 댄 공인까지 4분 26초에 따라가 봅니다. 두 집안과 인물·대화·시각 모티프는 학습을 위해 지어낸 창작이고, 공납·방납·대동법·공인 등 제도 설명은 사료와 연구에 바탕을 둡니다. 영상 끝의 출처 화면과 함께 창작과 사실을 구분해 보세요.",
+      "eras": [
+        "early-modern"
+      ],
+      "cultures": [
+        "korea"
+      ],
+      "watch": "https://sukhavati44.github.io/w/joseon-daedong-gongin/",
+      "thumbnail": "thumbs/joseon-daedong-gongin.jpg",
+      "duration": 266,
+      "topics": [
+        "조선후기",
+        "공납",
+        "방납",
+        "대동법",
+        "공인",
+        "전세",
+        "선혜청",
+        "생활사"
+      ]
+    }
+  },
+  {
+    "zone": 3,
+    "title": "왕관의 무게",
+    "desc": "가상 왕국의 국왕이 되어 12년 동안 세금·관료제·상비군·국채·교역·외교·의회를 운영합니다. 살아 움직이는 지도에서 건설하고 연대를 배치하며 경쟁국과 군비 경쟁·협상을 벌이고, 해마다 실제 역사와 교과서 개념을 비교합니다. 군사·재정·경제·민생·정치 안정·권리를 따로 평가하며, 마지막에 ‘강한 국가는 좋은 국가인가?’에 근거를 들어 답합니다. 수치는 교육용 모형이고 진행은 이 기기 브라우저에만 저장됩니다.",
+    "era": "세계사",
+    "type": "웹게임",
+    "url": "https://sukhavati44.github.io/w/kingdom-ledger/",
+    "status": "외부참고",
+    "archive": {
+      "title": "왕관의 무게",
+      "subtitle": "강한 국가는 좋은 국가인가? — 16~18세기 재정·군사 국가 경영 게임",
+      "description": "가상 왕국의 국왕이 되어 12년 동안 세금·관료제·상비군·국채·교역·외교·의회를 운영합니다. 살아 움직이는 지도에서 건설하고 연대를 배치하며 경쟁국과 군비 경쟁·협상을 벌이고, 해마다 실제 역사와 교과서 개념을 비교합니다. 군사·재정·경제·민생·정치 안정·권리를 따로 평가하며, 마지막에 ‘강한 국가는 좋은 국가인가?’에 근거를 들어 답합니다. 수치는 교육용 모형이고 진행은 이 기기 브라우저에만 저장됩니다.",
+      "eras": [
+        "early-modern"
+      ],
+      "cultures": [
+        "europe"
+      ],
+      "watch": "https://sukhavati44.github.io/w/kingdom-ledger/",
+      "thumbnail": "thumbs/kingdom-ledger.jpg",
+      "duration": null,
+      "topics": [
+        "재정·군사 국가",
+        "상비군",
+        "국채",
+        "관료제",
+        "징세 청부",
+        "중상주의",
+        "신항로",
+        "가격 혁명",
+        "절대 왕정",
+        "시민 혁명의 배경",
+        "수업 게임"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "남한산성의 끝, 삼전도의 굴욕",
+    "desc": "1637년 남한산성에서 나온 인조가 삼전도에서 청 태종에게 항복 의례를 치르기까지를 상징적으로 재구성했습니다.",
+    "era": "조선",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/samjeondo/",
+    "status": "외부참고",
+    "archive": {
+      "title": "남한산성의 끝, 삼전도의 굴욕",
+      "subtitle": "병자호란과 인조의 출성",
+      "description": "1637년 남한산성에서 나온 인조가 삼전도에서 청 태종에게 항복 의례를 치르기까지를 상징적으로 재구성했습니다.",
+      "eras": [
+        "early-modern"
+      ],
+      "cultures": [
+        "korea",
+        "china"
+      ],
+      "watch": "https://sukhavati44.github.io/w/samjeondo/",
+      "thumbnail": "thumbs/samjeondo.jpg",
+      "duration": 60,
+      "topics": [
+        "조선",
+        "청",
+        "병자호란",
+        "인조",
+        "남한산성",
+        "삼전도"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "세도정치",
+    "desc": "소수 가문이 권력을 쥐자 관직이 거래되고, 그 부담이 백성에게 돌아가는 흐름을 35초로 보여 줍니다.",
+    "era": "조선",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/sedo-politics/",
+    "status": "외부참고",
+    "archive": {
+      "title": "세도정치",
+      "subtitle": "왕은 어좌에 있었으나",
+      "description": "소수 가문이 권력을 쥐자 관직이 거래되고, 그 부담이 백성에게 돌아가는 흐름을 35초로 보여 줍니다.",
+      "eras": [
+        "early-modern"
+      ],
+      "cultures": [
+        "korea"
+      ],
+      "watch": "https://sukhavati44.github.io/w/sedo-politics/",
+      "thumbnail": "thumbs/sedo-politics.jpg",
+      "duration": 35,
+      "topics": [
+        "조선",
+        "세도 정치",
+        "매관매직",
+        "삼정의 문란"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "은 한 덩이가 세계를 도는 법",
+    "desc": "안데스 포토시에서 캔 은이 파나마와 대서양, 세비야와 리스본을 지나 명나라까지 흘러간 길을 따라갑니다. 17~18세기 대서양에서 강제로 끌려간 사람들의 길, 태평양 마닐라 항로와도 나란히 비교합니다.",
+    "era": "세계사",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/silver/",
+    "status": "외부참고",
+    "archive": {
+      "title": "은 한 덩이가 세계를 도는 법",
+      "subtitle": "1600년 무렵, 은을 따라가 본 세계",
+      "description": "안데스 포토시에서 캔 은이 파나마와 대서양, 세비야와 리스본을 지나 명나라까지 흘러간 길을 따라갑니다. 17~18세기 대서양에서 강제로 끌려간 사람들의 길, 태평양 마닐라 항로와도 나란히 비교합니다.",
+      "eras": [
+        "early-modern"
+      ],
+      "cultures": [
+        "americas",
+        "europe",
+        "china",
+        "africa",
+        "southeast-asia"
+      ],
+      "watch": "https://sukhavati44.github.io/w/silver/",
+      "thumbnail": "thumbs/silver.jpg",
+      "duration": 142,
+      "topics": [
+        "은",
+        "포토시",
+        "미타",
+        "대항해 시대",
+        "명",
+        "마카오",
+        "대서양 노예무역",
+        "마닐라 갈레온"
+      ]
+    }
+  },
+  {
+    "zone": 0,
+    "title": "산업혁명 — 어느 방직공장 노동자의 하루",
+    "desc": "새벽에 공장 문을 들어선 가상의 직조공 앨리스를 따라 증기 동력직기가 늘어선 면직 공장의 하루를 봅니다. 기계가 천을 짜는 속도와 노동자가 견뎌야 했던 위험한 환경·낮은 임금·긴 노동 시간을 함께 생각해 봅니다.",
+    "era": "세계사",
+    "type": "영상",
+    "url": "https://sukhavati44.github.io/w/industrial-revolution/",
+    "status": "외부참고",
+    "archive": {
+      "title": "산업혁명 — 어느 방직공장 노동자의 하루",
+      "subtitle": "1830년대 영국 랭커셔, 가상의 직조공 앨리스를 따라",
+      "description": "새벽에 공장 문을 들어선 가상의 직조공 앨리스를 따라 증기 동력직기가 늘어선 면직 공장의 하루를 봅니다. 기계가 천을 짜는 속도와 노동자가 견뎌야 했던 위험한 환경·낮은 임금·긴 노동 시간을 함께 생각해 봅니다.",
+      "eras": [
+        "modern"
+      ],
+      "cultures": [
+        "europe"
+      ],
+      "watch": "https://sukhavati44.github.io/w/industrial-revolution/",
+      "thumbnail": "thumbs/industrial-revolution.jpg",
+      "duration": 40,
+      "topics": [
+        "산업 혁명",
+        "면직물 공업",
+        "동력직기",
+        "증기 기관",
+        "공장제 기계 공업",
+        "노동 문제"
+      ]
+    }
+  },
+  {
+    "zone": 3,
+    "title": "세계 문화 대장간 ― 축제를 여는 한 자루",
+    "desc": "대제중 글로벌·문화 탐구 캠프 · 1모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/2612-aicamp/team1/",
+    "status": "외부참고",
+    "schoolProject": "대제중 글로벌·문화 탐구 캠프",
+    "group": "1모둠"
+  },
+  {
+    "zone": 3,
+    "title": "군주: 삼국의 운명",
+    "desc": "대제중 글로벌·문화 탐구 캠프 · 2모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/2612-aicamp/team2/",
+    "status": "외부참고",
+    "schoolProject": "대제중 글로벌·문화 탐구 캠프",
+    "group": "2모둠"
+  },
+  {
+    "zone": 3,
+    "title": "세종대왕의 칼퇴근 퀴즈",
+    "desc": "대제중 글로벌·문화 탐구 캠프 · 3모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/2612-aicamp/team3/",
+    "status": "외부참고",
+    "schoolProject": "대제중 글로벌·문화 탐구 캠프",
+    "group": "3모둠"
+  },
+  {
+    "zone": 3,
+    "title": "화약 무기 강화하기",
+    "desc": "대제중 글로벌·문화 탐구 캠프 · 4모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/2612-aicamp/team4/",
+    "status": "외부참고",
+    "schoolProject": "대제중 글로벌·문화 탐구 캠프",
+    "group": "4모둠"
+  },
+  {
+    "zone": 3,
+    "title": "사우디 친구의 한국 탐방기",
+    "desc": "대제중 글로벌·문화 탐구 캠프 · 5모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/2612-aicamp/team5/",
+    "status": "외부참고",
+    "schoolProject": "대제중 글로벌·문화 탐구 캠프",
+    "group": "5모둠"
+  },
+  {
+    "zone": 3,
+    "title": "조선 시간여행: 옛 도구를 찾아라!",
+    "desc": "대제중 글로벌·문화 탐구 캠프 · 6모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/2612-aicamp/team6/",
+    "status": "외부참고",
+    "schoolProject": "대제중 글로벌·문화 탐구 캠프",
+    "group": "6모둠"
+  },
+  {
+    "zone": 3,
+    "title": "루이 14세와 데이트하는 날",
+    "desc": "2학년 7반 · 생성형 AI 활용 역사 웹 제작 · 2학년 7반 1모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team1/",
+    "status": "외부참고",
+    "schoolProject": "2학년 7반 · 생성형 AI 활용 역사 웹 제작",
+    "group": "2학년 7반 1모둠"
+  },
+  {
+    "zone": 3,
+    "title": "세계 여러 음식 만들기 체험",
+    "desc": "2학년 7반 · 생성형 AI 활용 역사 웹 제작 · 2학년 7반 2모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team2/",
+    "status": "외부참고",
+    "schoolProject": "2학년 7반 · 생성형 AI 활용 역사 웹 제작",
+    "group": "2학년 7반 2모둠"
+  },
+  {
+    "zone": 3,
+    "title": "조선시대에 떨어진 현대인의 주막 알바",
+    "desc": "2학년 7반 · 생성형 AI 활용 역사 웹 제작 · 2학년 7반 3모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team3/",
+    "status": "외부참고",
+    "schoolProject": "2학년 7반 · 생성형 AI 활용 역사 웹 제작",
+    "group": "2학년 7반 3모둠"
+  },
+  {
+    "zone": 3,
+    "title": "청나라 근대화 운동 · 태양변의신 방탈출",
+    "desc": "2학년 7반 · 생성형 AI 활용 역사 웹 제작 · 2학년 7반 4모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team4/",
+    "status": "외부참고",
+    "schoolProject": "2학년 7반 · 생성형 AI 활용 역사 웹 제작",
+    "group": "2학년 7반 4모둠"
+  },
+  {
+    "zone": 3,
+    "title": "신라시대 의상 체험",
+    "desc": "2학년 7반 · 생성형 AI 활용 역사 웹 제작 · 2학년 7반 5모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team5/",
+    "status": "외부참고",
+    "schoolProject": "2학년 7반 · 생성형 AI 활용 역사 웹 제작",
+    "group": "2학년 7반 5모둠"
+  },
+  {
+    "zone": 3,
+    "title": "중세 약국 (가상 게임)",
+    "desc": "2학년 7반 · 생성형 AI 활용 역사 웹 제작 · 2학년 7반 6모둠",
+    "era": "전시대",
+    "type": "학생제작",
+    "url": "https://sukhavati44.github.io/uiyeo-2612-grade2/class7/team6/",
+    "status": "외부참고",
+    "schoolProject": "2학년 7반 · 생성형 AI 활용 역사 웹 제작",
+    "group": "2학년 7반 6모둠"
+  }
+]

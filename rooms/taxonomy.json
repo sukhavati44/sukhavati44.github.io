@@ -1,0 +1,87 @@
+{
+  "note": "시대·문화권 분류 목록. 순서대로 화면에 나온다. 항목을 추가·이름변경해도 화면 코드는 고치지 않는다. id는 작품 메타데이터가 참조하므로 바꾸지 말고, 바꿔야 하면 참조하는 작품도 함께 고친다.",
+  "eras": [
+    {
+      "id": "prehistoric",
+      "name": "선사",
+      "hint": "문자 이전"
+    },
+    {
+      "id": "ancient",
+      "name": "고대",
+      "hint": "~ 6·7세기 무렵"
+    },
+    {
+      "id": "medieval",
+      "name": "중세",
+      "hint": "~ 15세기 무렵"
+    },
+    {
+      "id": "early-modern",
+      "name": "근세",
+      "hint": "16 ~ 18세기 무렵"
+    },
+    {
+      "id": "modern",
+      "name": "근대",
+      "hint": "19세기 ~ 20세기 전반"
+    },
+    {
+      "id": "contemporary",
+      "name": "현대",
+      "hint": "20세기 후반 ~"
+    }
+  ],
+  "cultures": [
+    {
+      "id": "korea",
+      "name": "한국",
+      "color": "#b5452f"
+    },
+    {
+      "id": "china",
+      "name": "중국",
+      "color": "#c08a2b"
+    },
+    {
+      "id": "japan",
+      "name": "일본",
+      "color": "#8a5a8c"
+    },
+    {
+      "id": "inner-asia",
+      "name": "북방·내륙 아시아",
+      "color": "#6f7f3b"
+    },
+    {
+      "id": "south-asia",
+      "name": "남아시아",
+      "color": "#c46a3c"
+    },
+    {
+      "id": "southeast-asia",
+      "name": "동남아시아",
+      "color": "#3f8a6e"
+    },
+    {
+      "id": "west-asia",
+      "name": "서아시아·이슬람",
+      "color": "#2f7d8a"
+    },
+    {
+      "id": "europe",
+      "name": "유럽",
+      "color": "#3c5f9a"
+    },
+    {
+      "id": "africa",
+      "name": "아프리카",
+      "color": "#9a6b3c"
+    },
+    {
+      "id": "americas",
+      "name": "아메리카",
+      "color": "#4e7a4a"
+    }
+  ]
+}

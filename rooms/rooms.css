@@ -1,0 +1,23 @@
+@font-face{font-family:Plaque;src:url(../fonts/sign.woff2)}@font-face{font-family:SerifKR;src:url(../fonts/serif.woff2)}
+:root{--paper:#f6eedc;--ink:#263832;--muted:#504b41;--line:#b9aa8b;--card:#fff9ed;--chip:#eee2c9;--serif:Plaque,Batang,serif;--sans:SerifKR,Batang,serif;color-scheme:light}
+body{background:linear-gradient(#fff6df80,#f9f2e1 450px),var(--sky) center top/auto 640px repeat-x,var(--paper);font-family:var(--sans)}
+body:after{content:"";position:fixed;inset:0;background:var(--grain);pointer-events:none;opacity:.32;mix-blend-mode:multiply}
+.masthead{padding:1.2rem 0}.masthead h1{margin:.6rem 0;font-weight:400}.masthead a,footer a{color:#82331d;font-weight:bold}
+.masthead p{color:#232e26}#extra:not(:empty){margin-top:12px}.external{padding:6px 10px;background:#fff8e9}
+button{cursor:pointer;font:inherit;color:inherit}
+.search,.card,.chip,button,dialog{border-radius:3px}
+.card{text-align:left;padding:0;background:var(--card);color:var(--ink)}
+.body h3{font:22px var(--serif)}.tag{color:#3f4b3c}.open{margin-top:12px;color:#8d3824}
+#filters:not(:empty){margin-top:8px}#student{scroll-margin-top:100px}
+.controls{background:#fbf3e4f5}
+figure{margin:20px auto;text-align:center;width:min(100%,480px);padding:15px;background:#e6deca}
+figure svg,figure canvas{width:100%;height:190px;touch-action:none}figure button,dialog button{background:#20483c;color:white;padding:10px 23px;border:none;margin-top:12px}
+dialog{max-width:92%;background:#faf3df;border:1px solid var(--line);color:var(--ink)}
+@media(max-width:600px){.controls{position:static}.body h3{font-size:20px}.masthead h1{font-size:1.85rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.thumb .ph{background:linear-gradient(#f8eedca6,#f2e5cbc7),var(--sky) center top/cover;color:#153d36;text-shadow:none;font-family:Plaque,serif;word-break:keep-all}.body h3,.masthead p{word-break:keep-all}
+
+#welcome{display:flex;align-items:flex-start;gap:.7rem;line-height:1.7}
+#speaker{flex:none;white-space:nowrap;background:#923524;color:#fff4d9;border-radius:2px;padding:0 .5rem;font:1.08rem/1.6 var(--serif)}
+#line{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+@media(max-width:600px){#welcome{gap:.5rem;font-size:.94rem}#speaker{font-size:1rem;padding:0 .38rem}}
