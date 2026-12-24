@@ -1,6 +1,6 @@
-import {cue} from './sound.js?v=b8ffb4e78fd8'
-import {mapStudio} from './guides.js?v=b8ffb4e78fd8'
-import {paper,landscape,calendarSeason} from './painting.js?v=b8ffb4e78fd8'
+import {cue} from './sound.js?v=2fb52a3f3bdf'
+import {mapStudio} from './guides.js?v=2fb52a3f3bdf'
+import {paper,landscape,calendarSeason} from './painting.js?v=2fb52a3f3bdf'
 if(document.createElement("canvas").getContext("2d")){
 paper()
 const skyBox=document.querySelector('#sky')
@@ -10,13 +10,14 @@ function paintSky(){skyBox.style.backgroundImage=landscape(season);document.body
 paintSky()
 }
 const $=id=>document.getElementById(id)
-const data=await fetch('village-catalog.json?v=b8ffb4e78fd8').then(r=>r.json())
+const data=await fetch('village-catalog.json?v=2fb52a3f3bdf').then(r=>r.json())
 const edition=await fetch('yogoe/edition.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 const book=data.find(d=>d.zone===1)
 if(edition){
  book.url+='?v='+edition.sha256.slice(0,12)
  book.desc=edition.count+'종 · '+book.desc
 }
+const gallery=data.find(d=>d.url==='https://history-gallery.student-entry.workers.dev/'&&d.status==='연결가능')
 const names=['이야기 극장','주머니요괴','지도 작업실','체험 마당','유물전시관']
 const paths=[
 'M3 5Q4 2 6 5V19Q4 22 3 19ZM18 5Q20 2 21 5V19Q19 22 18 19ZM6 6H18M6 18H18M10 9L15 12L10 15Z',
@@ -99,7 +100,7 @@ async function enter(i){
  entering=true
  if(i===1&&book.intro)return playIntro()
  cue('wooden')
- const destination=i===2?mapStudio:i===1?book.url:'rooms/?v=b8ffb4e78fd8&zone='+['theatre',null,'map','forge'][i]
+ const destination=i===2?mapStudio:i===1?book.url:'rooms/?v=2fb52a3f3bdf&zone='+['theatre',null,'map','forge'][i]
  const b=labels[i],r=b.getBoundingClientRect()
  if(!failed&&!map.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const copy=b.cloneNode(true);copy.querySelector('small').remove();copy.className='flying'
@@ -112,7 +113,17 @@ async function enter(i){
  }
  if(i===4){
  entering=false;selected=-1;b.classList.remove('armed')
- modal.innerHTML=close+'<h2 id="title">유물전시관</h2><strong>교사 전용</strong><p>수업용 3D 유물과 유적 자료는 교사용 Google Drive에 보관하고 있습니다.</p><p>전시관 입장은 준비 중입니다.</p>'
+ modal.innerHTML=close+'<h2 id="title">유물전시관</h2>'
+ const description=document.createElement('p')
+ description.textContent=gallery?.desc||'전시 정보를 불러오지 못했습니다. 새로고침해 주세요.'
+ modal.append(description)
+ if(gallery){
+ const link=document.createElement('a')
+ link.className='student-gallery';link.href=gallery.url
+ link.target='_blank';link.rel='noopener noreferrer'
+ link.textContent='학생용 전시관 열기 ↗'
+ modal.append(link)
+ }
  show(modal);return
  }
  location.assign(destination)
@@ -127,7 +138,7 @@ function draw(){
  const eras=['전체','선사·고조선','삼국·남북국','고려','조선','근대·일제','현대','세계사','전시대']
  filter('eras',eras,eras.indexOf(era),v=>era=v)
  filter('zones',['모든 구역',...names],zone+1,(_,i)=>i===3||i===5?enter(i-1):zone=i-1)
- const found=data.filter(d=>(zone<0||d.zone===zone)&&(era==='전체'||d.era===era)&&[d.title,d.desc,d.type,d.era,names[d.zone]].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+ const found=data.filter(d=>(zone<0||d.zone===zone)&&(era==='전체'||d.era===era)&&[d.title,d.desc,d.type,d.era,names[d.zone],d===gallery?'유물전시관 학생용':''].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
  $('count').innerHTML='자료 목록 <span>'+found.length+'건</span>'
  $('cards').replaceChildren();found.filter(d=>!d.externalCreator).forEach(d=>card($('cards'),d))
  const external=found.filter(d=>d.externalCreator)
@@ -158,4 +169,4 @@ if(narrow.matches)guide.open=false
 narrow.onchange=()=>guide.open=!narrow.matches
 if(matchMedia('(pointer:coarse)').matches)$('guide').textContent='왼쪽 패드로 이동 · 드래그로 시야각 조절 · 두 손가락으로 이동과 확대·축소'
 mode(true)
-try{walk=(await import('./village.js?v=b8ffb4e78fd8')).start($('scene'),labels,enter,fallback)}catch(e){console.warn(e);fallback()}
+try{walk=(await import('./village.js?v=2fb52a3f3bdf')).start($('scene'),labels,enter,fallback)}catch(e){console.warn(e);fallback()}

@@ -167,3 +167,5 @@ article .waiting{margin-top:12px}
 #mixer output{text-align:right}
 @media(max-width:850px){#mixer{right:12px}#soundBar:before{inset:9px 0}#soundBar button{width:32px}#sound[aria-pressed=true] svg{height:26px}#mixer:popover-open~#speech{visibility:hidden}}
 @media(max-width:418px){#map summary span{display:none}#map details{padding:9px 6px;left:6px}#map summary{font-size:12px}#corner{right:6px;gap:2px}#soundBar button{width:32px}}
+
+#modal .student-gallery{display:inline-block;padding:13px 20px;background:#204338;color:#fff9e9;text-decoration:none;font-weight:bold;border-radius:4px}#modal .student-gallery:hover{background:#903921}
