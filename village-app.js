@@ -1,6 +1,6 @@
-import {cue} from './sound.js?v=7dc3c9bdb1af'
-import {mapStudio} from './guides.js?v=7dc3c9bdb1af'
-import {paper,landscape,calendarSeason} from './painting.js?v=7dc3c9bdb1af'
+import {cue} from './sound.js?v=d002eef54a92'
+import {mapStudio} from './guides.js?v=d002eef54a92'
+import {paper,landscape,calendarSeason} from './painting.js?v=d002eef54a92'
 if(document.createElement("canvas").getContext("2d")){
 paper()
 const skyBox=document.querySelector('#sky')
@@ -10,19 +10,20 @@ function paintSky(){skyBox.style.backgroundImage=landscape(season);document.body
 paintSky()
 }
 const $=id=>document.getElementById(id)
-const data=await fetch('village-catalog.json?v=7dc3c9bdb1af').then(r=>r.json())
+const data=await fetch('village-catalog.json?v=d002eef54a92').then(r=>r.json())
 const edition=await fetch('yogoe/edition.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 const book=data.find(d=>d.zone===1)
 if(edition){
  book.url+='?v='+edition.sha256.slice(0,12)
  book.desc=edition.count+'종 · '+book.desc
 }
-const names=['이야기 극장','주머니요괴','지도 작업실','체험 마당']
+const names=['이야기 극장','주머니요괴','지도 작업실','체험 마당','유물전시관']
 const paths=[
 'M3 5Q4 2 6 5V19Q4 22 3 19ZM18 5Q20 2 21 5V19Q19 22 18 19ZM6 6H18M6 18H18M10 9L15 12L10 15Z',
 'M3 3Q8 4 9 7H15Q17 4 21 3L20 10Q23 19 12 21Q1 19 4 10ZM7 12L9 13M17 12L15 13M10 16Q12 18 14 16',
 'M2 18L9 6L13 12L16 8L22 18ZM6 12L9 11L11 12M2 21H21M17 3A2 2 0 1 0 17.1 3',
-'M4 3H20L18 18L12 21L6 18ZM4 3L18 18M20 3L6 18M12 3V21M12 8A3 3 0 1 1 11.99 8'
+'M4 3H20L18 18L12 21L6 18ZM4 3L18 18M20 3L6 18M12 3V21M12 8A3 3 0 1 1 11.99 8',
+'M8 3H16L15 6Q15 8 18 10Q23 16 16 21H8Q1 16 6 10Q9 8 9 6ZM9 6H15M5 13Q12 16 19 13'
 ]
 const modal=$('modal'),q=$('q'),map=$('map')
 let zone=-1,era='전체',failed=false,walk
@@ -98,7 +99,7 @@ async function enter(i){
  entering=true
  if(i===1&&book.intro)return playIntro()
  cue('wooden')
- const destination=i===2?mapStudio:i===1?book.url:'rooms/?v=7dc3c9bdb1af&zone='+['theatre',null,'map','forge'][i]
+ const destination=i===2?mapStudio:i===1?book.url:'rooms/?v=d002eef54a92&zone='+['theatre',null,'map','forge'][i]
  const b=labels[i],r=b.getBoundingClientRect()
  if(!failed&&!map.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const copy=b.cloneNode(true);copy.querySelector('small').remove();copy.className='flying'
@@ -107,6 +108,12 @@ async function enter(i){
  const factor=Math.min(2.35,innerWidth*.86/r.width)
  const flight=copy.animate([{transform:'translate(-50%,-50%) scale(1)'},{top:'46%',left:'50%',transform:'translate(-50%,-50%) scale('+factor+')'}],{duration:430,easing:'cubic-bezier(.18,.75,.18,1)',fill:'forwards'})
  await flight.finished.catch(()=>{})
+ if(i===4)copy.remove()
+ }
+ if(i===4){
+ entering=false;selected=-1;b.classList.remove('armed')
+ modal.innerHTML=close+'<h2 id="title">유물전시관</h2><strong>교사 전용</strong><p>수업용 3D 유물과 유적 자료는 교사용 Google Drive에 보관하고 있습니다.</p><p>전시관 입장은 준비 중입니다.</p>'
+ show(modal);return
  }
  location.assign(destination)
 }
@@ -119,7 +126,7 @@ function filter(id,items,selected,select){
 function draw(){
  const eras=['전체','선사·고조선','삼국·남북국','고려','조선','근대·일제','현대','세계사','전시대']
  filter('eras',eras,eras.indexOf(era),v=>era=v)
- filter('zones',['모든 구역',...names],zone+1,(_,i)=>i===3?enter(2):zone=i-1)
+ filter('zones',['모든 구역',...names],zone+1,(_,i)=>i===3||i===5?enter(i-1):zone=i-1)
  const found=data.filter(d=>(zone<0||d.zone===zone)&&(era==='전체'||d.era===era)&&[d.title,d.desc,d.type,d.era,names[d.zone]].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
  $('count').innerHTML='자료 목록 <span>'+found.length+'건</span>'
  $('cards').replaceChildren();found.filter(d=>!d.externalCreator).forEach(d=>card($('cards'),d))
@@ -151,4 +158,4 @@ if(narrow.matches)guide.open=false
 narrow.onchange=()=>guide.open=!narrow.matches
 if(matchMedia('(pointer:coarse)').matches)$('guide').textContent='왼쪽 패드로 이동 · 드래그로 시야각 조절 · 두 손가락으로 이동과 확대·축소'
 mode(true)
-try{walk=(await import('./village.js?v=7dc3c9bdb1af')).start($('scene'),labels,enter,fallback)}catch(e){console.warn(e);fallback()}
+try{walk=(await import('./village.js?v=d002eef54a92')).start($('scene'),labels,enter,fallback)}catch(e){console.warn(e);fallback()}

@@ -1,14 +1,15 @@
-import {portraitRig} from './portrait.js?v=7dc3c9bdb1af'
+import {portraitRig} from './portrait.js?v=d002eef54a92'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/geometry-utils.js'
-import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=7dc3c9bdb1af'
+import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=d002eef54a92'
 export const sx=1.39,sz=1.32
 // Use the same curves as the painted paving. Include the winter border and a small margin.
 const paving=routes.flatMap(path=>Array.from({length:(path.length-1)/3},(_,j)=>j).flatMap(j=>Array.from({length:241},(_,k)=>roadPoint(path,j,k/240))))
 const onRoad=(x,z,radius)=>paving.some(([u,v])=>(x-u)**2+(z-v)**2<(1.07+radius)**2)
-const originalSites=[[-7.25,-3.5,.24],[2.8,-8.8,.78],[-5.45,7.4,.12],[7.6,3.45,.27]]
+const originalSites=[[-7.25,-3.5,.24],[10.35,-6.75,.34],[-5.45,7.4,.12],[7.6,3.45,.27],[2.8,-8.8,.78]]
+export const angles=[.29,-.54,.24,-.37,-.2]
 export const sites=originalSites.map(([x,z,y])=>[x*sx,z*sz,y])
-const trees=[[-10.7,-4,4.8],[-9,-6.4,4],[-6,-8,4.2],[-3,-7,3.6],[-1.3,-10,5.6],[6.6,-10,4.8],[8.05,-10.3,3.3],[12.5,-11.2,4.3],[11.8,-4,3.6],[10.5,1.5,4.8],[14.5,4.97,3.8],[11.39,8.7,3.8],[6.1,9,2.9],[-9,6,3],[-8,4.5,4.2],[-10,2.7,3.2],[-15,-3,5.8],[-17,-6,4],[-16,-.52,5.5],[-16.6,7.6,4],[-12,9.5,6.8],[-10.8,13.6,4.6],[-5.1,15.6,3.4],[15,9.2,6.1],[17,11,5.5],[16,-1,6],[15.6,-5.3,4.3],[2.2,10.1,3.3],[.5,7.6,2.9],[4.9,-3.3,3.1]]
+const trees=[[-10.7,-4,4.8],[-9,-6.4,4],[-6,-8,4.2],[-3,-7,3.6],[-1.3,-10,5.6],[6.6,-10,4.8],[8.05,-10.3,3.3],[12.2,-10.7,5.3],[15.25,-5.3,4.2],[10.5,1.5,4.8],[14.5,4.97,3.8],[11.39,8.7,3.8],[6.1,9,2.9],[-9,6,3],[-8,4.5,4.2],[-10,2.7,3.2],[-15,-3,5.8],[-17,-6,4],[-16,-.52,5.5],[-16.6,7.6,4],[-12,9.5,6.8],[-10.8,13.6,4.6],[-5.1,15.6,3.4],[15,9.2,6.1],[17,11,5.5],[16,-1,6],[15.6,-5.3,4.3],[2.2,10.1,3.3],[.5,7.6,2.9],[5.4,-2.27,3.55]]
 const ink='#2b3330',wood='#743f2d',bone='#f3e4bf',red='#a3412c',jade='#41665b'
 export {box,drum,group,batch,rod}
 const materials=new Map()
@@ -160,11 +161,77 @@ function gazebo(g){
  box(g,0,1.56,-1.22,2.8,1.94,.06,bone)
  for(let i=0;i<3;i++)box(g,0,.1+i*.19,2.65-i*.33,1.64,.2,.37,'#b4a48a')
 }
+function hermitage(g){
+ const pine='#584334',clay='#cead7e'
+ box(g,0,.17,0,4.58,.34,3.55,'#847c68')
+ box(g,0,1.34,-.42,4,2.04,2.29,clay)
+ for(let k=-10;k<=10;k++)box(g,k*.21,.39,1.21,.2,.12,1.83,'#a27b51')
+ for(const x of [-2,-.72,.72,2]){
+ drum(g,x,1.51,1.76,.075,.108,2.27,pine)
+ drum(g,x,.5,1.76,.145,.16,.21,'#aaa48f')
+ box(g,x,1.44,.75,.12,2.08,.14,pine)
+ }
+ for(const x of [-1.36,0,1.36]){
+ const door=x===0
+ box(g,x,1.46,.79,1.18,door?1.94:1.16,.08,pine)
+ box(g,x,1.53,.84,1.04,door?1.64:.99,.05,'#f6d99b')
+ for(let j=-3;j<=3;j++)box(g,x+.13*j,1.53,.89,.026,door?1.66:1,.04,pine)
+ for(let j=-1;j<=1;j++)box(g,x,1.53+j*.35,.89,1.07,.04,.04,pine)
+ }
+ for(let i=0;i<2;i++)box(g,0,.1+i*.16,2.54-i*.32,1.48,.2,.35,'#958972')
+ box(g,0,2.43,1.74,4.64,.21,.23,pine)
+ thatch(g,2.75,2.24,2.81)
+ lantern(g,-1.76,1.94,1.93)
+ for(const [x,z,r] of [[1.58,2.26,.32],[2.08,2.05,.235],[-1.8,2.18,.24]]){
+ const jar=group(g,x,0,z);jar.scale.setScalar(r)
+ cloth(jar,[[.63,0],[.98,.83],[.97,1.52],[.67,1.94],[.75,2.04]],'#583b2b')
+ drum(jar,0,2.1,0,.59,.84,.2,'#352d25')
+ }
+}
+function cascade(scene,props){
+ const rand=random(562)
+ function crag(x,z,w,h,d){
+ const b=mesh(props,new T.DodecahedronGeometry(1,0),['#666f65','#7e8173','#81877c','#585f59'][rand()*4|0],x,h*.33,z)
+ b.scale.set(w,h*.72,d);b.rotation.set(.14*rand(),rand()*.65,.21*rand()-.1)
+ // Follow the rock facets so moss and snow sit flush on the ledges.
+ const cap=[],p=b.geometry.attributes.position
+ for(let i=0;i<p.count;i+=3){
+ if(b.geometry.attributes.normal.getY(i)<.48)continue
+ for(let j=i;j<i+3;j++)cap.push(p.getX(j),p.getY(j),p.getZ(j))
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(cap,3));geo.computeVertexNormals()
+ for(const [color,dy] of [['#717951',.015],[snowColor,.042]]){
+ const top=mesh(props,geo,color,x,h*.33+dy,z)
+ top.scale.copy(b.scale);top.rotation.copy(b.rotation)
+ }
+ }
+ for(const a of [[7.65,-8.8,1.12,2.65,1.22],[8.86,-9.48,1.58,3.74,1.2],[10.8,-9.81,1.66,4.76,1.18],[12.14,-9.36,1.34,3.86,1.31],[13.56,-9.66,1.28,3.45,1.1],[14.67,-8.98,1.32,4.34,1.43],[15.15,-7.69,1.35,2.6,1.25],[12.31,-7.9,.78,2.08,.83],[7.58,-6.81,.66,1.15,.76]])crag(...a)
+ for(let j=0;j<16;j++){
+ const t=j*Math.PI/10
+ crag(13.12+1.67*Math.cos(t),-2.42+1.16*Math.sin(t),.27+rand()*.4,.2+rand()*.58,.45)
+ }
+ const drops=group(scene);drops.scale.set(sx,1,sz)
+ const at=(u,t)=>[13.44+u-.16*t+u*.23*t,(3.6+.15*Math.sin(u*11))*(1-t*t)+.09,-9.13+t*2.14+.08*Math.sin(9*u)]
+ for(let j=0;j<15;j++){
+ const u=(j-7)*.074
+ for(let k=0;k<14;k++)rod(props,at(u,k/14),at(u,(k+1)/14),.056,['#b7d5d1','#d7e7de','#91baba','#e5f2ec'][j%4])
+ oval(props,13.26+u,.12,-6.96+rand()*.37,.21,.07+rand()*.14,.28,'#e6f3eb')
+ oval(drops,0,0,0,.032,.24,.037,'#f9fffc')
+ }
+ scene.userData.flow=t=>drops.children.forEach((m,j)=>{
+ const f=(t*.00076+j*.618)%1
+ m.position.set(...at((j-7)*.074,f));m.position.z+=.077
+ m.rotation.x=-Math.atan2(2.14,7.2*f)
+ })
+ scene.userData.flow(0)
+}
 function house(g,i){
+ if(i===1)return hermitage(g)
  if(i===0)return gazebo(g)
  if(i===3)return forge(g)
  const studio=i===2
- const w=[2.52,2.92,2.25][i],d=1.58,h=2.87
+ const w=studio?2.25:2.92,d=1.58,h=2.87
  box(g,0,.17,0,2*w+.56,.34,d*2+.48,'#a3957d')
  box(g,0,.4,0,2*w+.32,.18,d*2+.47,wood)
  for(let j=0;j<18;j++)box(g,(j-8.5)*w/9,.51,0,w/9-.018,.06,d*2+.35,j%2?'#c99c69':'#c29a71')
@@ -195,10 +262,16 @@ function house(g,i){
  for(let j=-4;j<=4;j++)box(g,.35+j*.22,.865,2.16+.21*Math.sin(j),.33,.022,.054,jade).rotation.y=-.65*Math.cos(j)
  for(const s of [-1,1])box(g,.35+s,.39,2.16,.13,.67,.7,wood)
  }else{
- for(let j=0;j<4;j++){
- const book=box(g,0,.63+j*.19,1.17,1.18,.18,.84,j%2?jade:red)
- book.rotation.y=j*.12
- box(g,0,.645+j*.19,1.17,1.19,.11,.85,bone).rotation.y=j*.12
+ if(i===4){
+ // A celadon bottle between two moon jars, on dark wooden plinths.
+ for(const side of [-1,0,1]){
+ const base=group(g,side*1.79,0,side?2.08:1.38)
+ box(base,0,.38,0,.86,.76,.77,'#503426')
+ box(base,0,.79,0,.96,.085,.86,'#a27643')
+ const vase=group(base,0,.84,0)
+ cloth(vase,side?[[.2,0],[.21,.06],[.36,.2],[.415,.4],[.38,.58],[.19,.76],[.2,.83]]:[[.24,0],[.29,.11],[.25,.39],[.42,.85],[.39,1],[.14,1.17],[.135,1.28],[.18,1.32]],side?'#fff3dc':'#76ad99')
+ drum(vase,0,side?.813:1.31,0,.145,.145,.01,ink)
+ }
  }
  for(const s of [-1,1]){
  const x=s*2.54,z=2.44
@@ -234,7 +307,7 @@ export function build(scene){
  const floor=new T.Mesh(new T.PlaneGeometry(51.2,51.2),new T.MeshBasicMaterial({map:texture(ground(originalSites,trees)),transparent:true,depthWrite:false}))
  floor.scale.set(sx,sz,1);floor.rotation.x=-Math.PI/2;floor.renderOrder=-5;scene.add(floor)
  const props=group(scene),r=random(79)
- bridge(props)
+ bridge(props);cascade(scene,props)
  const foliage=[],plain=floor.material.map.image
  let snowfield,wasWinter=false
  for(const [i,[x,z,s]] of trees.entries()){
@@ -281,7 +354,7 @@ export function build(scene){
  }
  stones.length=0;walls(props)
  const cottages=[],outskirts=group(scene);outskirts.scale.set(sx,1,sz);scene.userData.cottages=cottages
- for(const [x,z,a,size] of [[-11,-9,.34,.48],[-8.3,-10,.19,.36],[10,-4.15,-.37,.44],[13,-4,-.5,.33],[13.65,6.55,-.6,.44],[-14.8,5,.57,.37]]){
+ for(const [x,z,a,size] of [[-11,-9,.34,.48],[-8.3,-10,.19,.36],[13.65,6.55,-.6,.44],[-14.8,5,.57,.37]]){
  const hut=group(outskirts,x,0,z);cottages.push(hut);hut.rotation.y=a;hut.scale.setScalar(size)
  box(hut,0,1,0,4,2.1,2.8,bone)
  for(const dx of [-1.94,-.52,.52,1.94])box(hut,dx,1,1.44,.14,2.1,.16,wood)
@@ -291,7 +364,7 @@ export function build(scene){
  }
  batch(props);materials.get(snowColor).visible=false;props.scale.set(sx,1,sz)
  return sites.map(([x,z,y],i)=>{
- const g=group(scene,x,0,z);g.rotation.y=[.29,-.2,.24,-.37][i]
+ const g=group(scene,x,0,z);g.rotation.y=angles[i]
  const base=drum(g,0,y/2,0,i===0?2.6:3.36,i===0?2.97:3.77,y,'#afa58b',13);base.scale.z=.76
  house(group(g,0,y,0),i);batch(g);g.userData.zone=i;return g
  })

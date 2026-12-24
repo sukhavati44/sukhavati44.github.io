@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=7dc3c9bdb1af'
-import {portraitRig} from './portrait.js?v=7dc3c9bdb1af'
+import {cue} from './sound.js?v=d002eef54a92'
+import {portraitRig} from './portrait.js?v=d002eef54a92'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=7dc3c9bdb1af'
-import {guides} from './guides.js?v=7dc3c9bdb1af'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=d002eef54a92'
+import {guides} from './guides.js?v=d002eef54a92'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -380,7 +380,7 @@ export function villagers(scene,player,houses,blocked,enter){
  [[-1.79,-1.5],[.1,-2.1],[1.75,-1.4]],
  [[-1.968,2.268]]]
  const people=locals.map((path,i)=>{
- const a=person(i===0?1:i===1?0:i),house=houses[i===5?3:i]
+ const a=person(i===0?1:i===1?0:i),house=i===4?null:houses[i===5?3:i]
  const route=path.map(([x,z])=>{
  const p=new T.Vector3(x,i===5?sites[3][2]:.078,z)
  if(house)p.applyAxisAngle(new T.Vector3(0,1,0),house.rotation.y).add(house.position)

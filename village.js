@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=7dc3c9bdb1af'
+import {footstep} from './sound.js?v=d002eef54a92'
 import * as T from 'three'
-import {build,sites,scholar,stones,sx,sz} from './world.js?v=7dc3c9bdb1af'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=7dc3c9bdb1af'
-import {atmosphere} from './weather.js?v=7dc3c9bdb1af'
-import {lady,title,switchGuest} from './guides.js?v=7dc3c9bdb1af'
-import {youngLady,villagers} from './residents.js?v=7dc3c9bdb1af'
+import {build,sites,angles,scholar,stones,sx,sz} from './world.js?v=d002eef54a92'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=d002eef54a92'
+import {atmosphere} from './weather.js?v=d002eef54a92'
+import {lady,title,switchGuest} from './guides.js?v=d002eef54a92'
+import {youngLady,villagers} from './residents.js?v=d002eef54a92'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -133,7 +133,7 @@ export function start(canvas,labels,open,fail){
  function place(dt=.016){
  const blend=T.MathUtils.smoothstep(view.lens,0,1)
  const az=T.MathUtils.degToRad(view.az),el=T.MathUtils.degToRad(view.el)
- half=T.MathUtils.lerp(Math.max(14.7,14.65*h/w),w<700?9.6:8.6,blend)/view.zoom
+ half=T.MathUtils.lerp(Math.max(14.7,(w<700?19.6:15.95)*h/w),w<700?9.6:8.6,blend)/view.zoom
  const distance=T.MathUtils.lerp(65,half/Math.tan(Math.PI/8),blend)
  camera=blend>.0001?street:overview
  if(camera===street){
@@ -161,16 +161,16 @@ export function start(canvas,labels,open,fail){
  const crown=pos.clone();crown.y+=lady?2.44:2.86;crown.project(camera)
  taken.push([px-22,Math.min(py-2.1*h/(2*half),(1-crown.y)*h/2)-9,px+22,py+10])
  sites.forEach(([x,z,y],i)=>{
- const b=labels[i],v=new T.Vector3(x,[5.35,5,4.68,5.48][i]+y,z).project(camera)
+ const b=labels[i],v=new T.Vector3(x,[5.35,5,4.68,5.48,5][i]+y,z).project(camera)
  const packed=w<700&&(view.zoom>1.32||Math.abs(pan.x)>3.8||Math.abs(pan.z)>3.8)
  if(goal.lens&&w<700){
- const row=i>>1,col=i%2
- b.style.left=(col?w-67:67)+'px';b.style.top=(h-247+row*48)+'px'
+ const row=i===4?0:1+(i>>1),col=i%2
+ b.style.left=(i===4?w/2:col?w-67:67)+'px';b.style.top=(h-295+row*48)+'px'
  b.classList.toggle('near',near===i);b.classList.add('packed');return
  }
  if(packed){
- const row=i>>1,col=i%2
- b.style.left=w*(col?.70:.30)+'px';b.style.top=(h-254+row*47)+'px'
+ const row=i===4?0:1+(i>>1),col=i%2
+ b.style.left=w*(i===4?.5:col?.70:.30)+'px';b.style.top=(h-301+row*47)+'px'
  b.classList.toggle('near',near===i);b.classList.add('packed')
  return
  }
@@ -198,15 +198,16 @@ export function start(canvas,labels,open,fail){
  renderer.clear(true,true,true);renderer.render(scene,camera)
  }
  const edge=(x,z,i)=>{
- const [a,b]=sites[i],theta=[.29,-.2,.24,-.37][i]
+ const [a,b]=sites[i],theta=angles[i]
  const u=(x-a)*Math.cos(theta)-(z-b)*Math.sin(theta),v=(x-a)*Math.sin(theta)+(z-b)*Math.cos(theta)
- return Math.hypot(Math.max(0,Math.abs(u)-[2.63,3.34,2.73,2.77][i]),Math.max(0,Math.abs(v-.22)-[2.35,2.22,2.32,2.28][i]))
+ return Math.hypot(Math.max(0,Math.abs(u)-[2.63,2.42,2.73,2.77,3.34][i]),Math.max(0,Math.abs(v-.22)-[2.35,2.22,2.32,2.28,2.22][i]))
  }
  const bridgeZ=u=>1.25-clamp(u+11.94,-2.38,2.38)*Math.tan(bridgeAngle)
  const bridge=(x,z)=>Math.abs(z/sz-bridgeZ(x/sx))<.79&&Math.abs(x/sx+11.94)<2.38
  const blocked=(x,z)=>{
  if(bridge(x,z))return false
  const u=x/sx,v=z/sz
+ if((u>12.05&&v< -1.12)||(u>7&&v< -7.93)||Math.hypot(u-7.58,v+6.81)<.85)return true
  if(u<=-14.22)return Math.abs(v-roadZ)>.94
  if(u>=12.4&&Math.abs(v-roadZ)<.91)return false
  if(stones.some(([a,b])=>(a-x)**2+(b-z)**2<.26))return true
@@ -327,6 +328,7 @@ export function start(canvas,labels,open,fail){
  if(target.distanceTo(aim)>.001){target.lerp(aim,ease);dirty=true}
  const motion=npcs.tick(dt,weather.paused)
  if(weather.update(t))dirty=true
+ if(!reduce.matches&&!weather.paused)scene.userData.flow(t)
  if(dirty){place(dt)}else if(motion)render()
  weather.draw(t)
  }
@@ -340,7 +342,7 @@ export function start(canvas,labels,open,fail){
  window.addEventListener('blur',reset)
  window.addEventListener('keydown',e=>{
  if(canvas.parentNode.hidden||document.querySelector('dialog[open]')||e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey)return
- if(e.code==='KeyE'&&!e.repeat){reset();npcs.chatNearby()}
+ if(e.code==='KeyE'&&!e.repeat){reset();if(near===4)open(4);else npcs.chatNearby()}
  if(/^(Key[WASD]|Arrow(Up|Left|Right|Down))$/.test(e.code)){e.preventDefault();keys.add(e.code)}
  })
  window.addEventListener('keyup',e=>keys.delete(e.code))
@@ -397,7 +399,7 @@ export function start(canvas,labels,open,fail){
  const r=canvas.getBoundingClientRect()
  if(npcs.tap(e.clientX-r.left,e.clientY-r.top,w,h,camera,e.pointerType==="touch"))return
  ray.setFromCamera({x:2*(e.clientX-r.left)/w-1,y:1-2*(e.clientY-r.top)/h},camera)
- const hit=ray.intersectObjects(houses,true)[0];if(hit)npcs.talk(hit.object.parent.userData.zone)
+ const hit=ray.intersectObjects(houses,true)[0];if(hit){const i=hit.object.parent.userData.zone;if(i===4)open(i);else npcs.talk(i)}
  }
  requestAnimationFrame(frame)
  return {resize}
