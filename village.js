@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=2fb52a3f3bdf'
+import {footstep} from './sound.js?v=c0424e6672a4'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=2fb52a3f3bdf'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=2fb52a3f3bdf'
-import {atmosphere} from './weather.js?v=2fb52a3f3bdf'
-import {lady,title,switchGuest} from './guides.js?v=2fb52a3f3bdf'
-import {youngLady,villagers} from './residents.js?v=2fb52a3f3bdf'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=c0424e6672a4'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=c0424e6672a4'
+import {atmosphere} from './weather.js?v=c0424e6672a4'
+import {lady,title,switchGuest} from './guides.js?v=c0424e6672a4'
+import {youngLady,villagers} from './residents.js?v=c0424e6672a4'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -399,7 +399,12 @@ export function start(canvas,labels,open,fail){
  const r=canvas.getBoundingClientRect()
  if(npcs.tap(e.clientX-r.left,e.clientY-r.top,w,h,camera,e.pointerType==="touch"))return
  ray.setFromCamera({x:2*(e.clientX-r.left)/w-1,y:1-2*(e.clientY-r.top)/h},camera)
- const hit=ray.intersectObjects(houses,true)[0];if(hit)npcs.talk(hit.object.parent.userData.zone)
+ const hit=ray.intersectObjects(houses,true)[0]
+ if(!hit)return
+ let house=hit.object
+ while(house&&house.userData.zone===undefined)house=house.parent
+ if(house?.userData.zone===4)open(4)
+ else if(house)npcs.talk(house.userData.zone)
  }
  requestAnimationFrame(frame)
  return {resize}

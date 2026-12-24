@@ -168,4 +168,6 @@ article .waiting{margin-top:12px}
 @media(max-width:850px){#mixer{right:12px}#soundBar:before{inset:9px 0}#soundBar button{width:32px}#sound[aria-pressed=true] svg{height:26px}#mixer:popover-open~#speech{visibility:hidden}}
 @media(max-width:418px){#map summary span{display:none}#map details{padding:9px 6px;left:6px}#map summary{font-size:12px}#corner{right:6px;gap:2px}#soundBar button{width:32px}}
 
-#modal .student-gallery{display:inline-block;padding:13px 20px;background:#204338;color:#fff9e9;text-decoration:none;font-weight:bold;border-radius:4px}#modal .student-gallery:hover{background:#903921}
+#modal .student-gallery{display:block;text-align:center;font-size:1.18rem;padding:16px 20px;background:#204338;color:#fff9e9;text-decoration:none;font-weight:bold;border-radius:4px}#modal .student-gallery:hover{background:#903921}
+#modal .student-library{display:flex;align-items:center;gap:7px;width:fit-content;min-height:44px;margin:12px 0 0 auto;padding:0 13px;border:1px solid #9d865f;color:#483822;background:#fff7e9;font-size:.93rem;text-decoration:none}
+#modal .student-library:hover{background:#ebdec3}
