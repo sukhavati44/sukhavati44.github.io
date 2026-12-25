@@ -118,23 +118,36 @@ function listPage(c) {
 }
 
 /* ---------- 재생 ---------- */
+let backLink = $('#back');
+// 이전 HTML이 브라우저에 남은 경우에도 게임은 체험마당으로 연결한다.
+if (backLink?.matches('button') && ['kingdom-ledger','hansan-1592'].includes(document.body.dataset.id)) {
+  const link = h('a', { id: 'back', class: 'btn', href: '/rooms/?zone=forge' }, '← 체험마당');
+  backLink.replaceWith(link);
+  backLink = link;
+}
+const festival = '/uiyeo-2612-grade2/';
+const source = document.referrer && new URL(document.referrer);
+const fromFestival = backLink?.matches('a') &&
+  (new URLSearchParams(location.search).get('from') === 'festival' ||
+    (source.origin === location.origin && [festival, festival+'index.html'].includes(source.pathname)));
+if (fromFestival) {
+  backLink.href = festival;
+  backLink.textContent = '← 예술제';
+}
+backLink?.addEventListener('click', event => {
+  if (backLink.matches('a')) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    location.replace(backLink.href);
+    return;
+  }
+  let u = '/';
+  try { u = sessionStorage.getItem('lastList') || '/'; } catch {}
+  location.href = u;
+});
+
 function watchPage(c) {
   const id = document.body.dataset.id, w = c.works.find(x => x.id === id);
-  const festival = '/uiyeo-2612-grade2/';
-  const source = document.referrer && new URL(document.referrer);
-  const isGame = ['kingdom-ledger', 'hansan-1592'].includes(id);
-  const fromFestival = isGame &&
-    (new URLSearchParams(location.search).get('from') === 'festival' ||
-      (source.origin === location.origin && [festival, festival+'index.html'].includes(source.pathname)));
-  if (fromFestival) $('#back').textContent = '← 예술제';
-  const back = () => {
-    if (fromFestival) { location.replace(festival); return; }
-    if (isGame) { location.replace('/rooms/?zone=forge'); return; }
-    let u = '/';
-    try { u = sessionStorage.getItem('lastList') || '/'; } catch {}
-    location.href = u;
-  };
-  $('#back').addEventListener('click', back);
   if (!w) { $('#info').replaceChildren(h('p', {}, '이 자료는 지금 자료실에 없습니다.')); return; }
   // Insert a fully configured iframe so loading its first document adds no Back step.
   const slot = $('#frame');
