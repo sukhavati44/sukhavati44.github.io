@@ -99,7 +99,7 @@ article{background:#fcf6e9ee;border-top:2px solid #415f52}
 }
 @media(max-height:560px){#speech{top:6px;bottom:auto;font-size:13px;max-width:65%}#pad{width:76px;height:76px}}
 button,summary{touch-action:manipulation}
-#labels button.packed{font-size:14px}#labels button.packed small{display:none}#labels button.packed.near:before{background:#254e43;border:2px solid #e9b258}
+#labels button{transition:opacity .25s,visibility .25s}#labels button.packed{font-size:14px}#labels button.packed small{display:none}#labels button.packed.near:before{background:#254e43;border:2px solid #e9b258}
 #guest{position:absolute;right:3.5%;top:17px;color:#233c35;font:15px SerifKR,serif;border:1px solid #9a876a;background:#fcf4e2e8;box-shadow:0 2px 7px #35190922}
 #guest:hover{background:#fdf7eb}
 #speech:not([hidden]){pointer-events:auto}

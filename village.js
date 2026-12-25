@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=4fe23754bd42'
+import {footstep} from './sound.js?v=bcf290609127'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=4fe23754bd42'
-import {routes,roadPoint,roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=4fe23754bd42'
-import {atmosphere} from './weather.js?v=4fe23754bd42'
-import {lady,title,switchGuest} from './guides.js?v=4fe23754bd42'
-import {youngLady,villagers} from './residents.js?v=4fe23754bd42'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=bcf290609127'
+import {routes,roadPoint,roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=bcf290609127'
+import {atmosphere} from './weather.js?v=bcf290609127'
+import {lady,title,switchGuest} from './guides.js?v=bcf290609127'
+import {youngLady,villagers} from './residents.js?v=bcf290609127'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -131,6 +131,7 @@ export function start(canvas,labels,open,fail){
  b.onclick=e=>{if(!e.detail||performance.now()-touchTime>700)action()}
  }
  views.forEach((b,i)=>cameraButton(b,()=>preset(i)))
+ const spots=labels.map(()=>({c:0,off:0,dx:0,dy:0,on:false,wait:0}))
  function place(dt=.016){
  const blend=T.MathUtils.smoothstep(view.lens,0,1)
  const az=T.MathUtils.degToRad(view.az),el=T.MathUtils.degToRad(view.el)
@@ -163,11 +164,13 @@ export function start(canvas,labels,open,fail){
  const girth=Math.max(22,.66*h/(2*half))
  taken.push([px-girth,Math.min(py-2.1*h/(2*half),(1-crown.y)*h/2)-9,px+girth,py+10])
  sites.forEach(([x,z,y],i)=>{
- const b=labels[i],v=new T.Vector3(x,[5.35,5*hutScale,4.68,5.48,5][i]+y,z).project(camera)
+ const b=labels[i],v=new T.Vector3(x,[5.35,5*hutScale,4.68,5.48,5][i]+y,z),depth=v.distanceTo(camera.position)/distance
+ v.project(camera)
  // Close mobile views: signs stay with their buildings and leave when those are out of sight.
  const close=w<700&&(goal.lens>0||view.zoom>1.32||Math.abs(pan.x)>3.8||Math.abs(pan.z)>3.8)
  b.classList.toggle('packed',close);b.classList.toggle('near',near===i)
- if(close&&near!==i&&(v.z>1||Math.abs(v.x)>1.1||v.y< -1||v.y>1.5)){b.style.visibility='hidden';return}
+ const s=spots[i],slack=s.on?.1:0
+ const away=close&&near!==i&&(v.z>1||Math.abs(v.x)>1+slack||v.y< -.9-slack||v.y>1.1+slack||depth<.7-slack)
  const margin=b.offsetWidth/2+5
  const offscreen=v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1
  // Leave the theatre and hermitage guides visible above the two foreground roofs.
@@ -175,19 +178,39 @@ export function start(canvas,labels,open,fail){
  const inset=i===2?(w<700?38:0):i===3?(w<700?22:30):0
  const idealX=clamp((v.x+1)*w/2-low*inset,margin,w-margin)
  const idealY=clamp((1-v.y)*h/2-24+low*(w<700?.56:1)*(i===2?35:i===3?47:0),32,h-85)
- let left=idealX,top=idealY,best=Infinity
- const extra=i===near&&!close?30:0,reach=close?180:84
- for(const x of [idealX,margin,w-margin,w/2]){
- for(let j=0;j<=h/12;j++)for(const sign of [-1,1]){
- const y=idealY+j*12*sign,cost=(x-idealX)**2+(y-idealY)**2
- if(y<28||y>h-30-extra||cost>=best)continue
- if((offscreen&&!close||y>idealY+reach)&&x>margin&&x<w-margin&&y>80&&y<h-96)continue
- if(taken.some(([l,t,r,b,npc])=>!(npc&&close&&near===i)&&x+margin>l&&x-margin<r&&y+26+extra>t&&y-26<b))continue
- best=cost;left=x;top=y
+ const extra=i===near&&!close?30:0,reach=close?180:84,step=girth+margin+14
+ const cols=[idealX,margin,w-margin,...close?[clamp(px-step,margin,w-margin),clamp(px+step,margin,w-margin)]:[w/2]]
+ const far=(c,off)=>Math.hypot(cols[c]-idealX,off)
+ const free=(c,off,pad)=>{
+ const x=cols[c],y=idealY+off
+ if(y<28||y>h-30-extra)return false
+ if((offscreen&&!close||off>reach)&&x>margin&&x<w-margin&&y>80&&y<h-96)return false
+ return !taken.some(([l,t,r,b,npc])=>!(npc&&close&&(near===i||!pad))&&x+margin+pad>l&&x-margin-pad<r&&y+26+extra+pad>t&&y-26-pad<b)
+ }
+ // Keep the chosen spot while it is clear (in close views villagers only matter when choosing); a new one needs spare room, so signs do not flip between two spots.
+ const keep=s.on&&s.c<cols.length&&free(s.c,s.off,0)
+ let best=keep?far(s.c,s.off)-16:Infinity,found=keep
+ for(const pad of s.on||near===i||!close?[12,0]:[12]){
+ if(found&&(!pad||keep&&s.wait>0))break
+ for(let c=0;c<cols.length;c++)for(let j=0;j<=h/12;j++)for(const sign of [-1,1]){
+ const off=j*12*sign,cost=far(c,off)
+ if(cost>=best||!free(c,off,pad))continue
+ best=cost;s.c=c;s.off=off;found=true
  }}
- const lost=close&&(best===Infinity||near!==i&&best>reach**2)
- b.style.visibility=lost?'hidden':'';if(lost)return
- taken.push([left-margin,top-24,left+margin,top+24+extra]);b.style.left=left+'px';b.style.top=top+'px'
+ if(!found){s.c=0;s.off=0}
+ const lost=away||close&&(!found||near!==i&&far(s.c,s.off)>reach*(s.on?1.15:1))
+ const dx=cols[s.c]-idealX,gap=Math.hypot(dx-s.dx,s.off-s.dy)
+ // Short moves glide; long ones fade out and back in instead of sweeping across the character.
+ if(s.on&&(lost||gap>70)){s.on=false;s.wait=.3}
+ else{s.wait-=dt;if(!s.on&&s.wait<=0&&!lost){s.on=true;s.wait=1;s.dx=dx;s.dy=s.off}}
+ if(s.on){
+ const ease=reduce.matches?1:1-Math.exp(-dt*10)
+ s.dx+=(dx-s.dx)*ease;s.dy+=(s.off-s.dy)*ease
+ if(gap>.5)dirty=true
+ }else if(s.wait>0&&!lost)dirty=true
+ b.style.visibility=s.on?'':'hidden';b.style.opacity=s.on?'':'0'
+ b.style.left=idealX+s.dx+'px';b.style.top=idealY+s.dy+'px'
+ if(!lost)taken.push([cols[s.c]-margin,idealY+s.off-24,cols[s.c]+margin,idealY+s.off+24+extra])
  })
  render()
  }
