@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=96430648dfbf'
-import {portraitRig} from './portrait.js?v=96430648dfbf'
+import {cue} from './sound.js?v=da0aaaec57c8'
+import {portraitRig} from './portrait.js?v=da0aaaec57c8'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=96430648dfbf'
-import {guides} from './guides.js?v=96430648dfbf'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=da0aaaec57c8'
+import {guides} from './guides.js?v=da0aaaec57c8'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -172,12 +172,12 @@ function carrier(torso){
  for(const y of [.22,.27])rod(torso,[-.28,y,-.625],[.28,y,-.625],.019,rope)
 }
 // Fixed upper arm, forearm at contact, forearm lift and wrist angle, in radians.
-const hammer={upper:-.955,down:-1.246,lift:-1.05,wrist:.63,hit:.76}
+const hammer={upper:-Math.PI/4,down:-Math.PI/4,lift:-Math.PI/4,hit:.78,beat:2.4}
 function swing(c){
  if(c<.52)return T.MathUtils.smoothstep(c,0,.52)
  if(c<.62)return 1
  if(c<hammer.hit)return 1-((c-.62)/(hammer.hit-.62))**2
- return c<.88?.1*Math.sin(Math.PI*(c-hammer.hit)/(.88-hammer.hit)):0
+ return c<.88?.05*Math.sin(Math.PI*(c-hammer.hit)/(.88-hammer.hit)):0
 }
 function painterSkirt(skirt){
  const stops=[[-.582,.514],[-.52,.52],[-.27,.465],[.091,.353]]
@@ -222,7 +222,7 @@ function person(i){
  const root=new T.Group(),body=group(root,0,.74,0),legs=[],arms=[]
  let forearm
  const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#a8bb8c','#8c5548','#3f5e4c'],['#e0d2b9','#8a9dae','#a4545f'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#f5cdcf','#345489','#7d3557'],['#526989','#323e53','#d7bc84']][i]
- const female=i===1||i===2||i===6,smith=i===5,elbow=.25,skin=female?'#f4c9a6':'#dba377'
+ const female=i===1||i===2||i===6,smith=i===5,elbow=.3,skin=female?'#f4c9a6':'#dba377'
  for(const s of [-1,1]){
  if(i===6)continue
  const leg=group(root,s*.15,.73,0);legs.push(leg)
@@ -232,12 +232,12 @@ function person(i){
  const arm=group(body,s*.34,.57,0);arms.push(arm)
  if(smith&&s===1){
  // The hammer arm bends at the elbow. The upper arm stays still.
- cloth(arm,[[.01,.102],[.106,.066],[.142,-.068],[.138,-elbow]],shirt)
- oval(arm,0,-elbow,0,.139,.139,.139,shirt)
+ cloth(arm,[[.01,.102],[.106,.066],[.142,-.068],[.129,-elbow]],shirt)
+ oval(arm,0,-elbow,0,.13,.13,.13,shirt)
  forearm=new T.Group();forearm.position.y=-elbow
- cloth(forearm,[[.137,0],[.146,-.08],[.156,-.15]],shirt)
- drum(forearm,0,-.15,0,.157,.158,.022,ivory,24)
- drum(forearm,0,-.2,0,.15,.146,.09,trim)
+ cloth(forearm,[[.125,0],[.123,-.08],[.13,-.15]],shirt)
+ drum(forearm,0,-.15,0,.132,.133,.022,ivory,24)
+ drum(forearm,0,-.2,0,.126,.122,.09,trim)
  oval(forearm,0,-.316,0,.099,.13,.102,skin)
  continue
  }
@@ -405,9 +405,8 @@ function person(i){
  batch(torso,i!==6)
  if(smith){
  const tool=group(forearm,0,-.316,0)
- tool.rotation.x=hammer.wrist
- drum(tool,0,-.2,0,.04,.044,.66,'#603b26')
- box(tool,0,-.46,0,.2,.2,.34,'#242829')
+ drum(tool,0,-.17,0,.04,.044,.56,'#603b26')
+ box(tool,0,-.391,0,.2,.2,.34,'#242829')
  }
  let glass
  if(female&&i!==6){
@@ -502,7 +501,7 @@ export function villagers(scene,player,houses,blocked,enter){
  a.root.name=guides[i].name;scene.add(a.root);a.root.position.copy(route[i===6?0:i%2?2:0])
  return {...a,i,route,index:1,dir:i%2?-1:1,phase:0,rest:i*.31,inside:false,bowStart:-Infinity,until:-1,last:-20,click:0}
  })
- const strike=new T.Vector3(-.92,1.348+sites[3][2],1.88).applyAxisAngle(new T.Vector3(0,1,0),-.37).add(houses[3].position)
+ const strike=new T.Vector3(-.92,1.058+sites[3][2],1.88).applyAxisAngle(new T.Vector3(0,1,0),-.37).add(houses[3].position)
  const sparks=Array.from({length:6},()=>{const m=new T.Mesh(new T.SphereGeometry(.033,5,4),new T.MeshBasicMaterial({color:0xffbb39}));m.visible=false;scene.add(m);return m})
  const faceTime=.28,bowTime=1.3
  let time=0,current=null,begin=0,duration=0,acc=0,wasPaused=false,first=true
@@ -575,14 +574,14 @@ export function villagers(scene,player,houses,blocked,enter){
  }
  }
  if(smithing){
- const cycle=(time%1.54)/1.54
+ const cycle=(time%hammer.beat)/hammer.beat
  const working=!chatting&&Math.abs(Math.sin(diff/2))<.08
  a.arms[1].rotation.x=hammer.upper
  a.forearm.rotation.x=working?hammer.down+swing(cycle)*hammer.lift:-.55
- const t=(cycle-hammer.hit)*1.54
+ const t=(cycle-hammer.hit)*hammer.beat
  sparks.forEach((m,i)=>{
  m.visible=working&&!paused&&t>=0&&t<.22
- if(m.visible)m.position.copy(strike).add(new T.Vector3(Math.cos(i*2)*t*2.4,t*(3+i*.34)-15*t*t,Math.sin(i*2)*t*2.4))
+ if(m.visible)m.position.copy(strike).add(new T.Vector3(Math.cos(i*2)*t*1.5,t*(2+i*.25)-11*t*t,Math.sin(i*2)*t*1.5))
  })
  }
  }
