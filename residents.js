@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=576ba99672b1'
-import {portraitRig} from './portrait.js?v=576ba99672b1'
+import {cue} from './sound.js?v=78e91ee7551d'
+import {portraitRig} from './portrait.js?v=78e91ee7551d'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=576ba99672b1'
-import {guides} from './guides.js?v=576ba99672b1'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=78e91ee7551d'
+import {guides} from './guides.js?v=78e91ee7551d'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -179,6 +179,8 @@ function swing(c){
  if(c<hammer.hit)return 1-((c-.62)/(hammer.hit-.62))**2
  return c<.88?.05*Math.sin(Math.PI*(c-hammer.hit)/(.88-hammer.hit)):0
 }
+// Left arm of the village guide, pressing his book to his chest.
+const bookHold=[-1,0,.25]
 function painterSkirt(skirt){
  const stops=[[-.582,.514],[-.52,.52],[-.27,.465],[.091,.353]]
  const at=(a,y,lift=.012)=>{
@@ -325,7 +327,16 @@ function person(i){
  cloth(torso,[[.445,-.42],[.451,-.39],[.38,-.08],[.35,.103]],shirt,.88)
  drum(torso,0,-.38,0,.449,.451,.023,trim,24).scale.z=.88
  }
- if(i===4)box(torso,-.35,.16,.28,.145,.48,.33,'#cfab72').rotation.z=.13
+ if(i===4){
+ // The book belongs to the holding arm, so hand and book can never drift apart.
+ const book=group(body,-.17,.34,.365)
+ book.rotation.z=.1
+ box(book,0,0,0,.35,.43,.085,'#cfab72')
+ box(book,.012,0,0,.345,.4,.06,'#fff1d0')
+ box(book,.09,.07,.044,.07,.2,.006,'#fff1d0')
+ arms[0].rotation.set(...bookHold)
+ arms[0].attach(book)
+ }
  if(smith){
  box(torso,0,.14,.328,.525,.812,.069,'#4c3325')
  for(const s of [-1,1])oval(torso,.19*s,.458,.372,.029,.029,.021,'#cb994a')
@@ -564,6 +575,7 @@ export function villagers(scene,player,houses,blocked,enter){
  a.arms[j].rotation.x=-a.legs[j].rotation.x*.68-(chatting?.36:0)
  }
  if(a.i===0||a.i===2)a.arms[1].rotation.x=-1.08+walk*.11-(chatting?.23:0)
+ if(a.i===5)a.arms[0].rotation.set(...bookHold)
  if(a.i===2)a.arms[0].rotation.x=-1-walk*.09
  if(a.cover){
  const angle=chatting?-2.77:0
