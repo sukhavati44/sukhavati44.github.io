@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=35a014d95737'
+import {footstep} from './sound.js?v=b2f5826add7d'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=35a014d95737'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=35a014d95737'
-import {atmosphere} from './weather.js?v=35a014d95737'
-import {lady,title,switchGuest} from './guides.js?v=35a014d95737'
-import {youngLady,villagers} from './residents.js?v=35a014d95737'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=b2f5826add7d'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=b2f5826add7d'
+import {atmosphere} from './weather.js?v=b2f5826add7d'
+import {lady,title,switchGuest} from './guides.js?v=b2f5826add7d'
+import {youngLady,villagers} from './residents.js?v=b2f5826add7d'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -176,7 +176,7 @@ export function start(canvas,labels,open,fail){
  const idealX=clamp((v.x+1)*w/2-low*inset,margin,w-margin)
  const idealY=clamp((1-v.y)*h/2-24+low*(w<700?.56:1)*(i===2?35:i===3?47:0),32,h-85)
  let left=idealX,top=idealY,best=Infinity
- const extra=i===near?30:0,reach=close?180:84
+ const extra=i===near&&!close?30:0,reach=close?180:84
  for(const x of [idealX,margin,w-margin,w/2]){
  for(let j=0;j<=h/12;j++)for(const sign of [-1,1]){
  const y=idealY+j*12*sign,cost=(x-idealX)**2+(y-idealY)**2
