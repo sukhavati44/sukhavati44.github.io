@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=da0aaaec57c8'
+import {footstep} from './sound.js?v=3dd9cff7e3e9'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=da0aaaec57c8'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=da0aaaec57c8'
-import {atmosphere} from './weather.js?v=da0aaaec57c8'
-import {lady,title,switchGuest} from './guides.js?v=da0aaaec57c8'
-import {youngLady,villagers} from './residents.js?v=da0aaaec57c8'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=3dd9cff7e3e9'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=3dd9cff7e3e9'
+import {atmosphere} from './weather.js?v=3dd9cff7e3e9'
+import {lady,title,switchGuest} from './guides.js?v=3dd9cff7e3e9'
+import {youngLady,villagers} from './residents.js?v=3dd9cff7e3e9'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -155,27 +155,19 @@ export function start(canvas,labels,open,fail){
  for(const a of npcs.people){
  const p=a.route[a.route.length===1?0:1].clone().project(camera)
  const x=(p.x+1)*w/2,y=(1-p.y)*h/2
- taken.push([x-35,y-2.3*h/(half*2),x+35,y+5])
+ taken.push([x-35,y-2.3*h/(half*2),x+35,y+5,'npc'])
  }
  }
  const player=pos.clone().project(camera),px=(player.x+1)*w/2,py=(1-player.y)*h/2
  const crown=pos.clone();crown.y+=lady?2.44:2.86;crown.project(camera)
- taken.push([px-22,Math.min(py-2.1*h/(2*half),(1-crown.y)*h/2)-9,px+22,py+10])
+ const girth=Math.max(22,.66*h/(2*half))
+ taken.push([px-girth,Math.min(py-2.1*h/(2*half),(1-crown.y)*h/2)-9,px+girth,py+10])
  sites.forEach(([x,z,y],i)=>{
  const b=labels[i],v=new T.Vector3(x,[5.35,5*hutScale,4.68,5.48,5][i]+y,z).project(camera)
- const packed=w<700&&(view.zoom>1.32||Math.abs(pan.x)>3.8||Math.abs(pan.z)>3.8)
- if(goal.lens&&w<700){
- const row=i===4?0:1+(i>>1),col=i%2
- b.style.left=(i===4?w/2:col?w-67:67)+'px';b.style.top=(h-295+row*48)+'px'
- b.classList.toggle('near',near===i);b.classList.add('packed');return
- }
- if(packed){
- const row=i===4?0:1+(i>>1),col=i%2
- b.style.left=w*(i===4?.5:col?.70:.30)+'px';b.style.top=(h-301+row*47)+'px'
- b.classList.toggle('near',near===i);b.classList.add('packed')
- return
- }
- b.classList.remove('packed')
+ // Close mobile views: signs stay with their buildings and leave when those are out of sight.
+ const close=w<700&&(goal.lens>0||view.zoom>1.32||Math.abs(pan.x)>3.8||Math.abs(pan.z)>3.8)
+ b.classList.toggle('packed',close);b.classList.toggle('near',near===i)
+ if(close&&near!==i&&(v.z>1||Math.abs(v.x)>1.1||v.y< -1||v.y>1.5)){b.style.visibility='hidden';return}
  const margin=b.offsetWidth/2+5
  const offscreen=v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1
  // Leave the theatre and hermitage guides visible above the two foreground roofs.
@@ -184,17 +176,18 @@ export function start(canvas,labels,open,fail){
  const idealX=clamp((v.x+1)*w/2-low*inset,margin,w-margin)
  const idealY=clamp((1-v.y)*h/2-24+low*(w<700?.56:1)*(i===2?35:i===3?47:0),32,h-85)
  let left=idealX,top=idealY,best=Infinity
- const extra=i===near?30:0
+ const extra=i===near?30:0,reach=close?180:84
  for(const x of [idealX,margin,w-margin,w/2]){
  for(let j=0;j<=h/12;j++)for(const sign of [-1,1]){
  const y=idealY+j*12*sign,cost=(x-idealX)**2+(y-idealY)**2
  if(y<28||y>h-30-extra||cost>=best)continue
- if((offscreen||y>idealY+84)&&x>margin&&x<w-margin&&y>80&&y<h-96)continue
- if(taken.some(([l,t,r,b])=>x+margin>l&&x-margin<r&&y+26+extra>t&&y-26<b))continue
+ if((offscreen&&!close||y>idealY+reach)&&x>margin&&x<w-margin&&y>80&&y<h-96)continue
+ if(taken.some(([l,t,r,b,npc])=>!(npc&&close&&near===i)&&x+margin>l&&x-margin<r&&y+26+extra>t&&y-26<b))continue
  best=cost;left=x;top=y
  }}
+ const lost=close&&(best===Infinity||near!==i&&best>reach**2)
+ b.style.visibility=lost?'hidden':'';if(lost)return
  taken.push([left-margin,top-24,left+margin,top+24+extra]);b.style.left=left+'px';b.style.top=top+'px'
- b.classList.toggle('near',near===i)
  })
  render()
  }
