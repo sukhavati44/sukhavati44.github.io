@@ -1,4 +1,4 @@
-// Only decoded recordings are played. No network or audio context until opt-in.
+// On by default. Browsers hold playback until the visitor's first click, touch or key.
 const button=document.querySelector('#sound'),panel=document.querySelector('#mixer')
 const music=document.querySelector('#musicLevel'),fx=document.querySelector('#effectLevel')
 const map=document.querySelector('#map'),intro=document.querySelector('#intro')
@@ -23,7 +23,7 @@ function sync(){
  if(!active()){
  stopEffects()
  context.suspend().catch(()=>{})
- }else context.resume().catch(()=>setEnabled(false))
+ }else context.resume().catch(()=>{})
 }
 function sourceFor(name,bus){
  const source=context.createBufferSource()
@@ -31,7 +31,7 @@ function sourceFor(name,bus){
  return source
 }
 export function cue(name){
- if(!active()||!clips.has(name)||!+fx.value)return
+ if(!active()||!clips.has(name)||!+fx.value||context.state!=='running')return
  const source=sourceFor(name,effects)
  playing.add(source);source.onended=()=>playing.delete(source)
  source.start()
@@ -71,14 +71,23 @@ function unavailable(){
  setEnabled(false)
  button.title=button.ariaLabel='소리를 불러오지 못했습니다. 다시 시도'
 }
-button.onclick=()=>setEnabled(!enabled)
+// Remember the choice for this visit only, so a new visit starts with sound.
+function choose(value){
+ try{sessionStorage.setItem('villageSound',value?'on':'off')}catch{}
+ setEnabled(value)
+}
+const waiting=()=>active()&&context&&context.state!=='running'
+button.onclick=()=>waiting()?sync():choose(!enabled)
+for(const type of ['pointerup','touchend','click','keydown'])window.addEventListener(type,e=>{
+ if(!button.contains(e.target)&&waiting())sync()
+},true)
 panel.onbeforetoggle=()=>panel.style.top=document.querySelector('#volume').getBoundingClientRect().bottom+3+'px'
 for(const input of [music,fx]){
  try{input.value=localStorage.getItem(input.id)??input.value}catch{}
  input.oninput=()=>{
  levels()
  try{localStorage.setItem(input.id,input.value)}catch{}
- if(!enabled&&+input.value)setEnabled(true)
+ if(!enabled&&+input.value)choose(true)
  }
 }
 fx.onchange=()=>cue('wooden')
@@ -88,3 +97,6 @@ new MutationObserver(sync).observe(intro,{attributes:true,attributeFilter:['open
 document.addEventListener('visibilitychange',sync)
 window.addEventListener('pagehide',()=>{leaving=true;sync()})
 window.addEventListener('pageshow',()=>{leaving=false;sync()})
+let choice
+try{choice=sessionStorage.getItem('villageSound')}catch{}
+setEnabled(choice!=='off')

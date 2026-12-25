@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=b6cb3d0a3842'
-import {portraitRig} from './portrait.js?v=b6cb3d0a3842'
+import {cue} from './sound.js?v=7016a7e1369c'
+import {portraitRig} from './portrait.js?v=7016a7e1369c'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=b6cb3d0a3842'
-import {guides} from './guides.js?v=b6cb3d0a3842'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=7016a7e1369c'
+import {guides} from './guides.js?v=7016a7e1369c'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -171,10 +171,48 @@ function carrier(torso){
  }
  for(const y of [.22,.27])rod(torso,[-.28,y,-.625],[.28,y,-.625],.019,rope)
 }
+function painterSkirt(skirt){
+ const stops=[[-.582,.514],[-.52,.52],[-.27,.465],[.091,.353]]
+ const at=(a,y,lift=.012)=>{
+ const j=Math.max(1,stops.findIndex(([h])=>y<=h)),[h,r]=stops[j-1],[end,v]=stops[j]
+ const d=r+(v-r)*(y-h)/(end-h)+lift
+ return [Math.sin(a)*d,y,Math.cos(a)*d*.9]
+ }
+ const panel=(a0,a1,y0,y1,color,lift)=>{
+ const v=[],n=18,m=8,point=(j,k)=>at(a0+(a1-a0)*j/n,y0+(y1-y0)*k/m,lift)
+ for(let j=0;j<n;j++)for(let k=0;k<m;k++)v.push(...point(j,k),...point(j+1,k),...point(j+1,k+1),...point(j,k),...point(j+1,k+1),...point(j,k+1))
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(v,3));geo.computeVertexNormals()
+ skirt.add(new T.Mesh(geo,new T.MeshLambertMaterial({color,side:T.DoubleSide})))
+ }
+ for(let k=0;k<16;k++){
+ const a=k*Math.PI/8
+ rod(skirt,at(a,.0,-.004),at(a,-.5,-.004),.011,'#a3b3c1')
+ }
+ panel(-Math.PI,Math.PI,-.57,-.525,'#e9dcc0',.008)
+ // Plum blossoms painted along the hem.
+ for(const c of [0,1.25,2.5,-2.5,-1.25]){
+ rod(skirt,at(c-.22,-.49),at(c,-.4),.009,'#3b3036')
+ rod(skirt,at(c,-.4),at(c+.17,-.3),.007,'#3b3036')
+ for(const [da,y] of [[-.13,-.43],[.03,-.36],[.17,-.29]]){
+ const flower=group(skirt,...at(c+da,y,.014));flower.rotation.y=c+da
+ for(let m=0;m<5;m++){
+ const t=m*2*Math.PI/5
+ oval(flower,.026*Math.sin(t),.026*Math.cos(t),0,.018,.018,.008,'#f0b9bd')
+ }
+ oval(flower,0,0,.007,.011,.011,.007,'#ffdd86')
+ }
+ }
+ // Brush pouch tied at the free-hand side.
+ const pouch=group(skirt,...at(-.95,-.07,.05));pouch.rotation.y=-.95
+ cloth(pouch,[[0,-.13],[.06,-.125],[.074,-.06],[.058,.045]],'#b9783a',.7)
+ drum(pouch,0,.02,0,.063,.063,.02,'#a4545f',16)
+ for(const [x,h,color] of [[-.028,.15,'#965627'],[0,.19,'#4a3226'],[.028,.13,'#c08b4a']])rod(pouch,[x*.7,0,0],[x*1.4,h,0],.011,color)
+}
 function person(i){
  if(i===0)return dochaebi()
  const root=new T.Group(),body=group(root,0,.74,0),legs=[],arms=[]
- const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#bba187','#485f62','#72503c'],['#a2b0a0','#59566a','#465f59'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#fff0ab','#aa3041','#297771'],['#526989','#323e53','#d7bc84']][i]
+ const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#bba187','#485f62','#72503c'],['#e0d2b9','#8a9dae','#a4545f'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#fff0ab','#aa3041','#297771'],['#526989','#323e53','#d7bc84']][i]
  const female=i===1||i===2||i===6,smith=i===5,skin=female?'#f4c9a6':'#dba377'
  for(const s of [-1,1]){
  if(i===6)continue
@@ -196,6 +234,7 @@ function person(i){
  cloth(skirt,[[0,-.589],[.514,-.582],[.52,-.52],[.465,-.27],[.353,.091],i===6?[.29,.31]:[0,.096]],pants,.9)
  if(i!==6){
  drum(skirt,0,.051,0,.368,.38,.126,trim,32)
+ if(i===2)painterSkirt(skirt)
  batch(skirt,true)
  }
  if(i===6)drum(skirt,0,-.54,0,.516,.521,.037,trim,22).scale.z=.9
@@ -357,10 +396,21 @@ function person(i){
  tool.rotation.x=1.08
  tool.rotation.z=i===2?Math.PI-.31:-.31
  if(i===2){
- drum(tool,0,.119,0,.03,.026,.85,'#965627',20)
- for(const y of [-.298,.484,.539])drum(tool,0,y,0,.034,.034,.035,'#352720',18)
- cloth(tool,[[.03,.548],[.056,.592],[.058,.657],[.042,.719]],'#e8d4af')
- cloth(tool,[[.043,.718],[.03,.778],[.004,.85]],'#282326')
+ // Rolled map sheet in the free hand, tied with a red cord.
+ const free=arms[0],roll=group(free,0,-.575,.05)
+ free.rotation.x=-1
+ roll.rotation.x=1;roll.rotation.z=.16
+ drum(roll,0,.04,0,.068,.068,.62,'#ecd3a0',20)
+ for(const y of [-.272,.352]){
+ drum(roll,0,y,0,.07,.07,.012,'#cdb27c',20)
+ drum(roll,0,y,0,.03,.03,.02,'#8a6a3c',12)
+ }
+ drum(roll,0,.17,0,.073,.073,.035,'#b5342f',20)
+ // Grip sits just above the ferrule, as a painter holds it.
+ drum(tool,0,-.126,0,.03,.026,.7,'#965627',20)
+ for(const y of [-.466,.164,.219])drum(tool,0,y,0,.034,.034,.035,'#352720',18)
+ cloth(tool,[[.03,.228],[.056,.272],[.058,.337],[.042,.399]],'#e8d4af')
+ cloth(tool,[[.043,.398],[.03,.458],[.004,.53]],'#282326')
  }else{
  drum(tool,0,.103,0,.028,.043,.484,'#573624',20)
  for(const y of [-.13,.287,.343])drum(tool,0,y,0,.044,.044,.03,'#ab7842',18)
@@ -493,6 +543,7 @@ export function villagers(scene,player,houses,blocked,enter){
  a.arms[j].rotation.x=-a.legs[j].rotation.x*.68-(chatting?.36:0)
  }
  if(a.i===0||a.i===2)a.arms[1].rotation.x=-1.08+walk*.11-(chatting?.23:0)
+ if(a.i===2)a.arms[0].rotation.x=-1-walk*.09
  if(a.cover){
  const angle=chatting?-2.77:0
  a.cover.rotation.z+= (angle-a.cover.rotation.z)*(paused?1:1-Math.exp(-dt*12))
