@@ -1,7 +1,7 @@
-import {portraitRig} from './portrait.js?v=eea3b7767232'
+import {portraitRig} from './portrait.js?v=96430648dfbf'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/geometry-utils.js'
-import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=eea3b7767232'
+import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=96430648dfbf'
 export const sx=1.39,sz=1.32
 // Use the same curves as the painted paving. Include the winter border and a small margin.
 const paving=routes.flatMap(path=>Array.from({length:(path.length-1)/3},(_,j)=>j).flatMap(j=>Array.from({length:241},(_,k)=>roadPoint(path,j,k/240))))
@@ -565,11 +565,11 @@ function forge(g){
  flame.rotation.z=.3*Math.sin(a)
  }
  drum(hearth,0,1.17,.06,.04,.33,1.38,'#ff9c20')
- drum(g,-.92,.51,1.88,.42,.54,1.02,'#876047')
- box(g,-.92,1.11,1.88,.82,.22,.56,iron)
- box(g,-.92,1.32,1.88,.55,.33,.42,iron)
- box(g,-.92,1.55,1.88,1.24,.18,.53,iron)
- box(g,-.92,1.67,1.88,.61,.055,.16,'#ff8c28')
+ drum(g,-.92,.335,1.88,.42,.54,.67,'#876047')
+ box(g,-.92,.76,1.88,.82,.22,.56,iron)
+ box(g,-.92,.97,1.88,.55,.33,.42,iron)
+ box(g,-.92,1.2,1.88,1.24,.18,.53,iron)
+ box(g,-.92,1.32,1.88,.61,.055,.16,'#ff8c28')
  drum(g,-2.84,.38,1.97,.48,.42,.74,'#735237')
  drum(g,-2.84,.76,1.97,.403,.403,.025,'#79a49c')
  for(let i=0;i<5;i++)for(let j=0;j<4-i;j++)rod(g,[2.37, .17+i*.28,.25+j*.32],[2.37,.17+i*.28,1.58+j*.32],.146,'#895b34')
