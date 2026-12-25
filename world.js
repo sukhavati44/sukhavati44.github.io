@@ -1,7 +1,7 @@
-import {portraitRig} from './portrait.js?v=7016a7e1369c'
+import {portraitRig} from './portrait.js?v=eea3b7767232'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/geometry-utils.js'
-import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=7016a7e1369c'
+import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=eea3b7767232'
 export const sx=1.39,sz=1.32
 // Use the same curves as the painted paving. Include the winter border and a small margin.
 const paving=routes.flatMap(path=>Array.from({length:(path.length-1)/3},(_,j)=>j).flatMap(j=>Array.from({length:241},(_,k)=>roadPoint(path,j,k/240))))
@@ -372,7 +372,7 @@ export function build(scene){
 }
 // The two playable characters share a stride measured in world units.
 export function guestRig(root,body,head,hem,ornament,lady){
- const shirt=lady?'#fff0ab':'#31586a',cuff=lady?'#297771':bone,skin=lady?'#f4c9a6':'#e7b384'
+ const shirt=lady?'#f5cdcf':'#31586a',cuff=lady?'#7d3557':bone,skin=lady?'#f4c9a6':'#e7b384'
  const joints=[],base=body.position.y,hipY=lady ? .779:.724,length=lady ? .351:.324
  for(const side of [-1,1]){
  const hip=group(root,.137*side,hipY,0)

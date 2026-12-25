@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=7016a7e1369c'
-import {portraitRig} from './portrait.js?v=7016a7e1369c'
+import {cue} from './sound.js?v=eea3b7767232'
+import {portraitRig} from './portrait.js?v=eea3b7767232'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=7016a7e1369c'
-import {guides} from './guides.js?v=7016a7e1369c'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=eea3b7767232'
+import {guides} from './guides.js?v=eea3b7767232'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -212,7 +212,7 @@ function painterSkirt(skirt){
 function person(i){
  if(i===0)return dochaebi()
  const root=new T.Group(),body=group(root,0,.74,0),legs=[],arms=[]
- const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#bba187','#485f62','#72503c'],['#e0d2b9','#8a9dae','#a4545f'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#fff0ab','#aa3041','#297771'],['#526989','#323e53','#d7bc84']][i]
+ const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#bba187','#485f62','#72503c'],['#e0d2b9','#8a9dae','#a4545f'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#f5cdcf','#345489','#7d3557'],['#526989','#323e53','#d7bc84']][i]
  const female=i===1||i===2||i===6,smith=i===5,skin=female?'#f4c9a6':'#dba377'
  for(const s of [-1,1]){
  if(i===6)continue
@@ -341,21 +341,21 @@ function person(i){
  const path=[[side*.154,.674,.12],[side*.147,.588,.19],[side*.095,.509,.26],[0,.422,.298]]
  if(side===1)path.push([-.093,.338,.321])
  const layer=side===1 ? .018 : 0
- ribbon(path,.046,i===6?'#31847c':trim,layer)
+ ribbon(path,.046,i===6?'#7d3557':trim,layer)
  ribbon(path.map(([x,y,z])=>[x-side*.013,y+.003,z]),.023,'#fff9e3',layer+.012)
  }
  if(female){
- const knot=i===6?'#23645f':trim
+ const knot=i===6?'#62263f':trim
  oval(torso,-.081,.33,.359,.052,.048,.042,knot)
- oval(torso,-.155,.343,.354,.09,.038,.033,i===6?'#398c7b':trim).rotation.z=.22
+ oval(torso,-.155,.343,.354,.09,.038,.033,i===6?'#96466b':trim).rotation.z=.22
  ribbon([[-.083,.329,.365],[-.14,.221,.358],[-.205,.089,.35],[-.184,-.041,.369]],.033,knot)
- ribbon([[-.074,.335,.368],[-.048,.201,.392],[.026,.068,.386]],.031,i===6?'#318477':trim)
+ ribbon([[-.074,.335,.368],[-.048,.201,.392],[.026,.068,.386]],.031,i===6?'#86395e':trim)
  }
  if(i===6){
  // Fine gold edging, pleats and a flower-shaped norigae.
  for(let j=0;j<20;j++){
  const a=j*Math.PI/10
- rod(skirt,[.34*Math.sin(a),.08,.305*Math.cos(a)],[.51*Math.sin(a),-.484,.459*Math.cos(a)],.012,j%2?'#c14b51':'#932739')
+ rod(skirt,[.34*Math.sin(a),.08,.305*Math.cos(a)],[.51*Math.sin(a),-.484,.459*Math.cos(a)],.012,j%2?'#4a6da6':'#27426f')
  }
  for(const y of [-.56,-.518])drum(skirt,0,y,0,.524,.523,.016,'#e8bc76',32).scale.z=.9
  rod(skirt,[.18,.19,.33],[.22,-.207,.412],.016,'#c08b36')
