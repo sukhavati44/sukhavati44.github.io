@@ -1,12 +1,12 @@
-import {cue} from './sound.js?v=f704f51b2432'
-import {portraitRig} from './portrait.js?v=f704f51b2432'
+import {cue} from './sound.js?v=f57b3c46285f'
+import {portraitRig} from './portrait.js?v=f57b3c46285f'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=f704f51b2432'
-import {guides} from './guides.js?v=f704f51b2432'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=f57b3c46285f'
+import {guides} from './guides.js?v=f57b3c46285f'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
-function ladyFace(head,style){
- const resident=style!=='lady',animate=portraitRig(head,style,resident),details=group(head,0,.282,0),hair='#332226'
+function ladyFace(head,resident=false){
+ const animate=portraitRig(head,true,false,resident),details=group(head,0,.282,0),hair='#332226'
  for(const s of [-1,1]){
  oval(details,s*.319,-.064,.002,.051,.074,.051,'#f7bc9c')
  oval(details,s*.337,-.066,.038,.023,.04,.012,'#e69480')
@@ -102,7 +102,7 @@ function dochaebi(){
  }
  const head=group(body,0,.728,.018)
  head.scale.set(1.31,1.17,1.19)
- portraitRig(head,'dochaebi',true)
+ portraitRig(head,false,true,true)
  const locks=group(head,0,.298,0)
  for(const s of [-1,1]){
  oval(locks,s*.301,-.044,.002,.056,.068,.049,light)
@@ -226,7 +226,6 @@ function person(i){
  const root=new T.Group(),body=group(root,0,.74,0),legs=[],arms=[]
  let forearm
  const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#a8bb8c','#8c5548','#3f5e4c'],['#e0d2b9','#8a9dae','#a4545f'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#f5cdcf','#345489','#7d3557'],['#526989','#323e53','#d7bc84']][i]
- const style=['dochaebi','hyangdan','eonnyeon','dolsoe','bangja','chilbok','lady','manseok'][i]
  const female=i===1||i===2||i===6,smith=i===5,elbow=.3,skin=female?'#f4c9a6':'#dba377'
  for(const s of [-1,1]){
  if(i===6)continue
@@ -266,9 +265,9 @@ function person(i){
 }
  cloth(torso,[[0,-.04],[.369,-.04],[.347,.1],[.32,.22],[.339,.48],[.314,.6],[.207,.695],[.1,.7]],shirt,.95)
  drum(torso,0,.12,0,.36,.366,.109,trim)
- const animateFace=female?ladyFace(head,style):null
+ const animateFace=female?ladyFace(head,i!==6):null
  if(!female){
- portraitRig(head,style,true)
+ portraitRig(head,false,false,true)
  for(const s of [-1,1]){
  oval(portrait,s*.299,.951,0,.055,.072,.048,skin)
  oval(portrait,s*.311,.945,.035,.026,.045,.016,'#b97551')
