@@ -133,6 +133,8 @@ const fromFestival = backLink?.matches('a') &&
 if (fromFestival) {
   backLink.href = festival;
   backLink.textContent = '← 예술제';
+  // 전시 태블릿에서 열었을 때만 예술제의 무조작 자동 복귀를 붙인다.
+  if (new URLSearchParams(location.search).has('kiosk')) document.head.append(h('script', { src: festival + 'idle.js' }));
 }
 backLink?.addEventListener('click', event => {
   if (backLink.matches('a')) {
