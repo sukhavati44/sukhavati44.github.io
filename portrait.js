@@ -49,22 +49,47 @@ function eyeMap(lady){
  disc(88,77,lady?24:21,'#fffdf7');disc(165,175,9,'#ffe7b1')
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;irisMaps.set(lady,tex);return tex
 }
+// Everyone shares the same eyes; people differ by brows, mouth and the face mesh only.
+// brow: inner x, length, height, slope, arch, inner/even/middle thickness, lift of one side.
+// mouth: half width, height, one-sided smirk, curve, thickness, teeth, lip height.
+// mesh: jaw width, cheek width, chin length, cheek fullness, nose size, how far the cheek fullness hangs below the cheekbone (all relative to the common face).
+const faces={
+ lord:{brow:[.076,.114,.076,.006,.013,0,.004,.018,0],mouth:[.064,-.143,0,.018,.009,0,-.164],mesh:[.03,.02,0,2.2,1,.06]},
+ lady:{lady:true,brow:[.076,.114,.069,-.007,.022,0,.004,.011,0],mouth:[.06,-.143,0,.018,.011,0,-.165],mesh:[.035,.025,-.01,2.6,1,.06]},
+ dochaebi:{brow:[.048,.178,.032,.064,.016,.027,0,.028,0],eye:[.062,.052,.016],mouth:[.082,-.159,.022,0,.014,0,-.177],mesh:[.05,.03,0,2.4,1,.06],shade:'#de9867'},
+ // Warm host of the theatre: small oval face with soft cheeks, level brows, a small quiet smile.
+ hyangdan:{lady:true,brow:[.078,.11,.074,.002,.008,0,.004,.011,0],mouth:[.038,-.15,0,.012,.009,0,-.167],mesh:[0,.025,0,2.8,.75,.06]},
+ // Painter at work: round full cheeks, lifted brows, an open laugh.
+ eonnyeon:{lady:true,brow:[.074,.114,.084,-.012,.03,0,.004,.011,0],mouth:[.062,-.137,0,.016,.032,1,-.187],mesh:[.11,.065,-.03,4.8,.8,.08]},
+ // Steady and gruff: sturdy rounded jaw, heavy straight brows, a firm mouth.
+ dolsoe:{brow:[.058,.146,.066,.008,.006,.012,.012,.022,0],mouth:[.056,-.158,0,-.005,.01,0,-.176],mesh:[.11,.03,0,2.6,1.2,.06]},
+ // Village wag: little chin, round cheeks, one brow up, a sly grin.
+ bangja:{brow:[.07,.126,.075,.01,.017,.004,.004,.018,.022],mouth:[.074,-.15,.028,.012,.012,0,-.175],mesh:[-.02,.035,-.01,2.9,.75,.06]},
+ // Smith mid-swing: broad chubby jaw, brows drawn down, teeth showing.
+ chilbok:{brow:[.05,.15,.05,.042,.012,.02,.006,.024,0],mouth:[.072,-.142,0,.01,.03,1,-.186],mesh:[.13,.045,0,3.4,1.4,.07]},
+ // Learned keeper: gentle longer face, high soft brows, a mild smile.
+ manseok:{brow:[.08,.11,.09,-.02,.02,0,.004,.013,0],mouth:[.05,-.15,0,.02,.008,0,-.172],mesh:[0,.015,.02,2.4,1.1,.06]}
+}
 // Residents share immutable face meshes. Players own their animated eyelids.
 const stillFaces=new Map()
-export function portraitRig(head,lady,wrestler=false,resident=false){
- const style=wrestler?'wrestler':lady?'lady':'man'
+export function portraitRig(head,style,resident=false){
+ const {lady=false,brow:[browX,browLength,browY,browSlope,browArch,browRoot,browEven,browMiddle,browLift],mouth:[mouthWide,mouthY,smirk,curve,thickness,teeth,lipY],mesh:[jaw,cheekWide,chin,plump,nose,sag=0]=[0,0,0,1,1],shade:tone}=faces[style]
+ const [wide,high,tilt]=faces[style].eye||(lady?[.056,.066,0]:[.049,.053,0])
  if(resident&&stillFaces.has(style)){head.add(stillFaces.get(style).clone());return}
  const root=new T.Group();root.position.y=lady ? .282:.298;head.add(root)
- const rows=profiles[+lady],eyeY=lady?-.038:-.023,cx=lady ? .132:.125
- const shade=new T.Color(wrestler?'#de9867':lady?'#ffcfad':'#eeb98f'),rose=new T.Color(lady?'#f37976':'#d88461'),colors=[]
+ const rows=profiles[+lady].map(([y,w,f,b])=>{
+ const k=1+jaw*bell(0,y+.2,1,.1)+cheekWide*bell(0,y+.13+sag*.8,1,.1)
+ return [y*(1+chin*T.MathUtils.smoothstep(-y,.1,.25)),w*k,f,b]
+ }),eyeY=lady?-.038:-.023,cx=lady ? .132:.125
+ const shade=new T.Color(tone||(lady?'#ffcfad':'#eeb98f')),rose=new T.Color(lady?'#f37976':'#d88461'),colors=[]
  const cheek=(x,y)=>bell(Math.abs(x)-.193,y+.11,.083,.053)
  function sculpt(x,y){
  const a=Math.abs(x)
- return .011*cheek(x,y)-.006*bell(a-cx,y-eyeY,.087,.061)
+ return .011*plump*bell(a-.193+sag*.55,y+.11+sag,.083,.053+sag*.15)-.006*bell(a-cx,y-eyeY,.087,.061)
  +.012*bell(a-.133,y-.066,.088,.044)
  +(lady ? .011:.017)*bell(x,y+.023,.034,.107)
- +(lady ? .014:.021)*bell(x,y+.084,.036,.037)
- +.004*bell(a-.027,y+.096,.016,.015)
+ +nose*(lady ? .014:.021)*bell(x,y+.084,.036*nose**.5,.037)
+ +.004*nose*bell(a-.027*nose**.5,y+.096,.016,.015)
  +.003*bell(x,y+.155,.085,.044)+.004*bell(x,y+.232,.085,.04)
  }
  function front(x,y){
@@ -75,7 +100,7 @@ export function portraitRig(head,lady,wrestler=false,resident=false){
  const geo=patch(root,112,86,skin,(u,v)=>{
  const t=(u-.5)*Math.PI*2,y=rows[0][0]+v*(rows.at(-1)[0]-rows[0][0])
  const [w,f,b]=interpolate(rows,y),x=w*Math.sin(t),z=Math.cos(t)
- const blush=Math.min(.66,(lady ? .57:.29)*cheek(x,y)+.23*bell(x,y+.09,.036,.027))
+ const blush=Math.min(.66,(lady ? .57:plump>1 ? .42:.29)*cheek(x,y)+.23*bell(x,y+.09,.036,.027))
  colors.push(...shade.clone().lerp(rose,z>0?blush:0).toArray())
  return [x,y,z>=0?f*z+sculpt(x,y)*Math.min(1,z*5):-b*z]
  })
@@ -92,17 +117,14 @@ export function portraitRig(head,lady,wrestler=false,resident=false){
  const lids=[]
  for(const s of [-1,1]){
  patch(root,24,2,brow,(t,v)=>{
- const x=s*(wrestler ? .048+.178*t : .076+.114*t)
+ const x=s*(browX+browLength*t)
  const arch=Math.sin(t*Math.PI)
- const y=wrestler
- ? .032+.064*t+.016*arch+(v-.5)*(.027*(1-t)+.028*arch**.6)
- : (lady ? .069:.076)+arch*(lady ? .022:.013)+(lady?-.007:.006)*t+(v-.5)*(.004+(lady ? .011:.018)*arch**.52)
+ const y=browY+browSlope*t+browArch*arch+(s>0?browLift:0)+(v-.5)*(browRoot*(1-t)+browEven+browMiddle*arch**.55)
  return [x,y,front(x,y)+.004]
  })
- const wide=wrestler ? .062 : lady ? .056:.049,high=wrestler ? .052 : lady ? .066:.053
  function eyePoint(t,v,open){
  const u=2*t-1,x=s*(cx+u*wide),edge=Math.max(0,1-u*u)**.48
- const center=eyeY+.003-.002*u*u+(wrestler ? .016*u : 0)
+ const center=eyeY+.003-.002*u*u+tilt*u
  const y=center+edge*high*((2*v-1)*open+.12*(1-open))
  return [x,y,front(x,y)+.005+.012*edge*(1-(2*v-1)**2)*open]
  }
@@ -125,20 +147,22 @@ export function portraitRig(head,lady,wrestler=false,resident=false){
  lash.attributes.position.needsUpdate=true;lash.computeVertexNormals()
  })
  }
- patch(root,40,6,matte(lady?'#9b393f':'#843f33'),(t,v)=>{
- const x=(2*t-1)*(wrestler ? .082:lady ? .06:.064),arc=Math.sin(t*Math.PI)
- const y=wrestler ? -.159+.022*t**4-.014*arc**.6*v : -.143-.018*arc-(lady ? .011:.009)*arc**.6*v
- return [x,y,front(x,y)+.004]
- })
+ const lips=(t,v,width,lift)=>{
+ const x=(2*t-1)*mouthWide*width,q=.5+(t-.5)*width,arc=Math.sin(q*Math.PI)
+ const y=mouthY+smirk*q**4-curve*arc-thickness*arc**.6*v
+ return [x,y,front(x,y)+lift]
+ }
+ patch(root,40,6,matte(teeth?'#6f2529':lady?'#9b393f':'#843f33'),(t,v)=>lips(t,v,1,.004))
+ if(teeth)patch(root,32,3,matte('#fff8ea'),(t,v)=>lips(t,.06+v*.42,.86,.007))
  patch(root,32,4,matte(lady?'#ed827b':'#c5735d'),(t,v)=>{
  const x=(2*t-1)*(lady ? .027:.025),a=Math.sin(Math.PI*t)
- const y=(wrestler?-.177:lady?-.165:-.164)-a*(.003+v*.004)
+ const y=lipY-a*(.003+v*.004)
  return [x,y,front(x,y)+.006]
  })
  if(resident){for(const open of lids)open(1);stillFaces.set(style,root);return}
  let last=-1
  function animate(time){
- const d=Math.abs((time+(wrestler?1.62:0))%4.83-3.41),open=T.MathUtils.smoothstep(d,.023,.143)
+ const d=Math.abs(time%4.83-3.41),open=T.MathUtils.smoothstep(d,.023,.143)
  if(last===open)return
  last=open;for(const blink of lids)blink(open)
  }
