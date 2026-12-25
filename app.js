@@ -122,12 +122,14 @@ function watchPage(c) {
   const id = document.body.dataset.id, w = c.works.find(x => x.id === id);
   const festival = '/uiyeo-2612-grade2/';
   const source = document.referrer && new URL(document.referrer);
-  const fromFestival = ['kingdom-ledger', 'hansan-1592'].includes(id) &&
+  const isGame = ['kingdom-ledger', 'hansan-1592'].includes(id);
+  const fromFestival = isGame &&
     (new URLSearchParams(location.search).get('from') === 'festival' ||
       (source.origin === location.origin && [festival, festival+'index.html'].includes(source.pathname)));
   if (fromFestival) $('#back').textContent = '← 예술제';
   const back = () => {
     if (fromFestival) { location.replace(festival); return; }
+    if (isGame) { location.replace('/rooms/?zone=forge'); return; }
     let u = '/';
     try { u = sessionStorage.getItem('lastList') || '/'; } catch {}
     location.href = u;
