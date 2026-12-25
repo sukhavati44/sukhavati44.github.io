@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=0c171a177b03'
+import {footstep} from './sound.js?v=903738839c45'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=0c171a177b03'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=0c171a177b03'
-import {atmosphere} from './weather.js?v=0c171a177b03'
-import {lady,title,switchGuest} from './guides.js?v=0c171a177b03'
-import {youngLady,villagers} from './residents.js?v=0c171a177b03'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=903738839c45'
+import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=903738839c45'
+import {atmosphere} from './weather.js?v=903738839c45'
+import {lady,title,switchGuest} from './guides.js?v=903738839c45'
+import {youngLady,villagers} from './residents.js?v=903738839c45'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
