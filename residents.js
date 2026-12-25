@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=78e91ee7551d'
-import {portraitRig} from './portrait.js?v=78e91ee7551d'
+import {cue} from './sound.js?v=0973db9d8e09'
+import {portraitRig} from './portrait.js?v=0973db9d8e09'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=78e91ee7551d'
-import {guides} from './guides.js?v=78e91ee7551d'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=0973db9d8e09'
+import {guides} from './guides.js?v=0973db9d8e09'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -179,8 +179,8 @@ function swing(c){
  if(c<hammer.hit)return 1-((c-.62)/(hammer.hit-.62))**2
  return c<.88?.05*Math.sin(Math.PI*(c-hammer.hit)/(.88-hammer.hit)):0
 }
-// Left arm of the village guide, pressing his book to his chest.
-const bookHold=[-1,0,.25]
+// Left arm of the village guide, lowered and slightly out, carrying his book.
+const bookHold=[-.12,0,-.17]
 function painterSkirt(skirt){
  const stops=[[-.582,.514],[-.52,.52],[-.27,.465],[.091,.353]]
  const at=(a,y,lift=.012)=>{
@@ -329,13 +329,12 @@ function person(i){
  }
  if(i===4){
  // The book belongs to the holding arm, so hand and book can never drift apart.
- const book=group(body,-.17,.34,.365)
- book.rotation.z=.1
- box(book,0,0,0,.35,.43,.085,'#cfab72')
- box(book,.012,0,0,.345,.4,.06,'#fff1d0')
- box(book,.09,.07,.044,.07,.2,.006,'#fff1d0')
+ // It hangs from the fist, below the cuff and clear of the leg.
+ const book=group(arms[0],0,-.8,0)
+ box(book,0,0,0,.085,.4,.33,'#cfab72')
+ box(book,0,-.012,.012,.06,.4,.33,'#fff1d0')
+ box(book,-.044,.02,-.08,.006,.2,.07,'#fff1d0')
  arms[0].rotation.set(...bookHold)
- arms[0].attach(book)
  }
  if(smith){
  box(torso,0,.14,.328,.525,.812,.069,'#4c3325')
