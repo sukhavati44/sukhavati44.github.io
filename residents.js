@@ -1,12 +1,12 @@
-import {cue} from './sound.js?v=2c6fe10768e2'
-import {portraitRig} from './portrait.js?v=2c6fe10768e2'
+import {cue} from './sound.js?v=f704f51b2432'
+import {portraitRig} from './portrait.js?v=f704f51b2432'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=2c6fe10768e2'
-import {guides} from './guides.js?v=2c6fe10768e2'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=f704f51b2432'
+import {guides} from './guides.js?v=f704f51b2432'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
-function ladyFace(head,resident=false){
- const animate=portraitRig(head,true,false,resident),details=group(head,0,.282,0),hair='#332226'
+function ladyFace(head,style){
+ const resident=style!=='lady',animate=portraitRig(head,style,resident),details=group(head,0,.282,0),hair='#332226'
  for(const s of [-1,1]){
  oval(details,s*.319,-.064,.002,.051,.074,.051,'#f7bc9c')
  oval(details,s*.337,-.066,.038,.023,.04,.012,'#e69480')
@@ -102,7 +102,7 @@ function dochaebi(){
  }
  const head=group(body,0,.728,.018)
  head.scale.set(1.31,1.17,1.19)
- portraitRig(head,false,true,true)
+ portraitRig(head,'dochaebi',true)
  const locks=group(head,0,.298,0)
  for(const s of [-1,1]){
  oval(locks,s*.301,-.044,.002,.056,.068,.049,light)
@@ -226,6 +226,7 @@ function person(i){
  const root=new T.Group(),body=group(root,0,.74,0),legs=[],arms=[]
  let forearm
  const [shirt,pants,trim]=[['#757c46','#573f36','#d06034'],['#a8bb8c','#8c5548','#3f5e4c'],['#e0d2b9','#8a9dae','#a4545f'],['#95704b','#564733','#e0c298'],['#456e7b','#354456','#ede0b6'],['#ab6232','#403830','#683923'],['#f5cdcf','#345489','#7d3557'],['#526989','#323e53','#d7bc84']][i]
+ const style=['dochaebi','hyangdan','eonnyeon','dolsoe','bangja','chilbok','lady','manseok'][i]
  const female=i===1||i===2||i===6,smith=i===5,elbow=.3,skin=female?'#f4c9a6':'#dba377'
  for(const s of [-1,1]){
  if(i===6)continue
@@ -265,9 +266,9 @@ function person(i){
 }
  cloth(torso,[[0,-.04],[.369,-.04],[.347,.1],[.32,.22],[.339,.48],[.314,.6],[.207,.695],[.1,.7]],shirt,.95)
  drum(torso,0,.12,0,.36,.366,.109,trim)
- const animateFace=female?ladyFace(head,i!==6):null
+ const animateFace=female?ladyFace(head,style):null
  if(!female){
- portraitRig(head,false,false,true)
+ portraitRig(head,style,true)
  for(const s of [-1,1]){
  oval(portrait,s*.299,.951,0,.055,.072,.048,skin)
  oval(portrait,s*.311,.945,.035,.026,.045,.016,'#b97551')
@@ -338,9 +339,10 @@ function person(i){
  const book=group(body,...bookAt)
  book.rotation.set(...bookTurn)
  box(book,0,0,0,.32,.37,.085,'#cfab72')
- box(book,.012,0,0,.315,.345,.06,'#fff1d0')
- box(book,.1,.05,.044,.06,.2,.006,'#fff1d0')
- for(const y of [-.14,-.07,0,.07,.14])box(book,-.145,y,.044,.028,.009,.006,'#a5432f')
+ // Bound on the reader's right with the title strip at the upper left, as old books are.
+ box(book,-.012,0,0,.315,.345,.06,'#fff1d0')
+ box(book,-.1,.07,.044,.06,.2,.006,'#fff1d0')
+ for(const y of [-.14,-.07,0,.07,.14])box(book,.145,y,.044,.028,.009,.006,'#a5432f')
  arms[0].attach(book)
  }
  if(smith){
@@ -516,7 +518,7 @@ export function villagers(scene,player,houses,blocked,enter){
  return p
  })
  a.root.name=guides[i].name;scene.add(a.root);a.root.position.copy(route[i===6?0:i%2?2:0])
- return {...a,i,route,index:1,dir:i%2?-1:1,phase:0,rest:i*.31,inside:false,bowStart:-Infinity,until:-1,last:-20,click:0}
+ return {...a,i,route,index:1,trail:[],dir:i%2?-1:1,phase:0,rest:i*.31,inside:false,bowStart:-Infinity,until:-1,last:-20,click:0}
  })
  const strike=new T.Vector3(-.92,1.058+sites[3][2],1.88).applyAxisAngle(new T.Vector3(0,1,0),-.37).add(houses[3].position)
  const sparks=Array.from({length:6},()=>{const m=new T.Mesh(new T.SphereGeometry(.033,5,4),new T.MeshBasicMaterial({color:0xffbb39}));m.visible=false;scene.add(m);return m})
@@ -545,6 +547,32 @@ export function villagers(scene,player,houses,blocked,enter){
  const p=a.root.position
  return Math.hypot(p.x-player.x,p.z-player.z)
  }
+ // Villagers step out of the visitor's path, whoever the visitor is. The smith stays at his anvil.
+ const room=1,seen=player.clone(),pace=new T.Vector3()
+ function makeWay(a,dt){
+ a.aside=0
+ if(a.i===6||!dt)return
+ const p=a.root.position,step=(x,z)=>{
+ if(blocked(p.x+x,p.z+z))return false
+ // Footprints lead back around corners afterwards.
+ if(!a.trail.length||a.trail.at(-1).distanceTo(p)>.05)a.trail.push(p.clone())
+ p.x+=x;p.z+=z;a.aside+=Math.hypot(x,z);return true
+ }
+ const speed=Math.hypot(pace.x,pace.z),rx=p.x-player.x,rz=p.z-player.z
+ if(speed>.4){
+ const ux=pace.x/speed,uz=pace.z/speed,along=rx*ux+rz*uz,side=rz*ux-rx*uz
+ if(along>-.3&&along<Math.max(2.3,speed*.7)&&Math.abs(side)<room){
+ const way=side<0?-1:1,n=Math.min(dt*Math.max(1.6,speed*.9),room-Math.abs(side))
+ step(-uz*way*n,ux*way*n)||step(uz*way*n,-ux*way*n)
+ }
+ }
+ const x=p.x-player.x,z=p.z-player.z,d=Math.hypot(x,z)
+ if(d<room){
+ const n=Math.min(room-d,dt*6),facing=Math.atan2(z,x)
+ for(const turn of [0,.8,-.8,1.5,-1.5])if(step(Math.cos(facing+turn)*n,Math.sin(facing+turn)*n))break
+ }
+ a.phase+=a.aside*5.3
+ }
  function pose(a,dt,paused){
  const p=a.root.position,smithing=a.i===6
  // Finish each bow independently, even when the next guide starts speaking.
@@ -557,17 +585,19 @@ export function villagers(scene,player,houses,blocked,enter){
  else if(smithing)heading=Math.PI/2-.37
  else if(a.rest>0)a.rest-=dt
  else{
- const goal=a.route[a.index],dx=goal.x-p.x,dz=goal.z-p.z,d=Math.hypot(dx,dz)
+ const back=a.trail.at(-1),goal=back||a.route[a.index],dx=goal.x-p.x,dz=goal.z-p.z,d=Math.hypot(dx,dz)
  heading=Math.atan2(dx,dz)
  const step=Math.min(dt*(a.i>=4?.75:.93),d)
  const nx=p.x+dx*step/(d||1),nz=p.z+dz*step/(d||1)
- if(d<.045||blocked(nx,nz)){
+ if(back&&d<.045)a.trail.pop()
+ else if(d<.045||!back&&blocked(nx,nz)){
  if(a.index===0||a.index===2||blocked(nx,nz)){a.dir*=-1;a.rest=1.2+a.i*.31}
  a.index=T.MathUtils.clamp(a.index+a.dir,0,2)
- }else if(Math.hypot(nx-player.x,nz-player.z)>.79||near(a)<.79){
+ }else if(!a.aside&&Math.hypot(nx-player.x,nz-player.z)>Math.min(room,near(a))){
  p.x=nx;p.z=nz;a.phase+=step*5.3;walk=Math.sin(a.phase)
  }
  }
+ if(a.aside)walk=Math.sin(a.phase)
  const diff=heading-a.root.rotation.y
  const turn=Math.atan2(Math.sin(diff),Math.cos(diff))*Math.min(1,dt*8)
  if(!a.body.rotation.x){
@@ -619,9 +649,13 @@ export function villagers(scene,player,houses,blocked,enter){
  for(const a of people)if(near(a)>4.3)a.inside=false
  const next=people.slice(0,6).filter(a=>!a.inside&&near(a)<(a.i===5?2.55:3.05)&&time-a.last>10).sort((a,b)=>near(a)-near(b))[0]
  if(next&&(!current||time-begin>1.25&&near(current)>3.3))speak(next)
+ pace.subVectors(player,seen).divideScalar(dt||1);seen.copy(player)
+ if(pace.length()>9)pace.set(0,0,0)
+ let shifted=false
+ for(const a of people){makeWay(a,dt);if(a.aside)shifted=true}
  if(!paused||first||changed)for(const a of people)pose(a,paused?0:dt,paused)
  first=false
- return !paused||changed
+ return !paused||changed||shifted
  },
  tap(x,y,w,h,camera,touch){
  let best=touch?24:16,hit=null
