@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=0973db9d8e09'
-import {portraitRig} from './portrait.js?v=0973db9d8e09'
+import {cue} from './sound.js?v=13c229e81980'
+import {portraitRig} from './portrait.js?v=13c229e81980'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=0973db9d8e09'
-import {guides} from './guides.js?v=0973db9d8e09'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=13c229e81980'
+import {guides} from './guides.js?v=13c229e81980'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -179,8 +179,10 @@ function swing(c){
  if(c<hammer.hit)return 1-((c-.62)/(hammer.hit-.62))**2
  return c<.88?.05*Math.sin(Math.PI*(c-hammer.hit)/(.88-hammer.hit)):0
 }
-// Left arm of the village guide, lowered and slightly out, carrying his book.
-const bookHold=[-.12,0,-.17]
+// Upper left arm of the village guide, still while he cradles his book.
+const bookHold=[-.35,0,0]
+// Off-centre towards the holding arm, turned with the chest and tilted along the forearm.
+const bookAt=[-.075,.475,.4],bookTurn=[-.08,-.24,-.2]
 function painterSkirt(skirt){
  const stops=[[-.582,.514],[-.52,.52],[-.27,.465],[.091,.353]]
  const at=(a,y,lift=.012)=>{
@@ -232,8 +234,8 @@ function person(i){
  drum(leg,0,-.54,0,.117,.115,.094,ivory,22)
  oval(leg,0,-.64,.045,.113,.096,.207,ink);batch(leg,true)
  const arm=group(body,s*.34,.57,0);arms.push(arm)
- if(smith&&s===1){
- // The hammer arm bends at the elbow. The upper arm stays still.
+ if(smith&&s===1||i===4&&s===-1){
+ // The hammer arm and the book arm bend at the elbow. The upper arm stays still.
  cloth(arm,[[.01,.102],[.106,.066],[.142,-.068],[.129,-elbow]],shirt)
  oval(arm,0,-elbow,0,.13,.13,.13,shirt)
  forearm=new T.Group();forearm.position.y=-elbow
@@ -329,12 +331,18 @@ function person(i){
  }
  if(i===4){
  // The book belongs to the holding arm, so hand and book can never drift apart.
- // It hangs from the fist, below the cuff and clear of the leg.
- const book=group(arms[0],0,-.8,0)
- box(book,0,0,0,.085,.4,.33,'#cfab72')
- box(book,0,-.012,.012,.06,.4,.33,'#fff1d0')
- box(book,-.044,.02,-.08,.006,.2,.07,'#fff1d0')
+ // Books are precious: the forearm passes underneath and the book leans on his chest.
  arms[0].rotation.set(...bookHold)
+ forearm.scale.set(.85,1.3,.85)
+ forearm.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),new T.Vector3(.6,-.3,.76).normalize().applyQuaternion(arms[0].quaternion.clone().invert()))
+ const book=group(body,...bookAt)
+ book.rotation.set(...bookTurn)
+ box(book,0,0,0,.32,.37,.085,'#cfab72')
+ box(book,.012,0,0,.315,.345,.06,'#fff1d0')
+ box(book,-.1,.05,.044,.06,.2,.006,'#fff1d0')
+ for(const y of [-.14,-.07,0,.07,.14])box(book,-.145,y,.044,.028,.009,.006,'#a5432f')
+ oval(book,-.01,-.19,.035,.075,.055,.05,skin)
+ arms[0].attach(book)
  }
  if(smith){
  box(torso,0,.14,.328,.525,.812,.069,'#4c3325')
@@ -458,7 +466,7 @@ function person(i){
  }
  }
  arms.forEach(arm=>batch(arm,true))
- if(forearm){batch(forearm,true);arms[1].add(forearm)}
+ if(forearm){batch(forearm,true);arms[smith?1:0].add(forearm)}
  let cover
  if(i===7){
  const book=group(body,0,.277,.536)
