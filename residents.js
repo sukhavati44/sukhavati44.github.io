@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=903738839c45'
-import {portraitRig} from './portrait.js?v=903738839c45'
+import {cue} from './sound.js?v=b6cb3d0a3842'
+import {portraitRig} from './portrait.js?v=b6cb3d0a3842'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=903738839c45'
-import {guides} from './guides.js?v=903738839c45'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=b6cb3d0a3842'
+import {guides} from './guides.js?v=b6cb3d0a3842'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -223,10 +223,24 @@ function person(i){
  }
  oval(braid,0,.296,-.473,.047,.05,.032,'#efc366')
  }else if(female){
- // Plain hair gathered at the nape, without pins or ribbons.
  if(i===1){
- oval(portrait,0,.913,-.321,.205,.164,.146,'#332226')
- oval(portrait,0,.906,-.411,.137,.113,.067,'#39282a')
+ // Taper the braid toward the nape ribbon and let it drape behind one shoulder.
+ const plait=group(portrait,-.035,1.015,-.342)
+ plait.rotation.z=-.27
+ for(let k=0;k<7;k++){
+ const width=.103-k*.006
+ const strand=oval(plait,k%2?.032:-.032,-k*.094,-k*.014,width,.085,width*.8,k%2?'#302429':ink)
+ strand.rotation.z=k%2?.57:-.57
+ }
+ const ribbon=group(plait,0,-.619,-.082)
+ const dye='#923f48'
+ drum(ribbon,0,0,0,.065,.066,.058,dye,12)
+ for(const side of [-1,1]){
+ const tail=group(ribbon,side*.019,-.018,-.044)
+ tail.rotation.z=side*.23
+ box(tail,0,-.091,0,.055,.182,.019,dye)
+ }
+ oval(plait,0,-.693,-.085,.051,.073,.049,ink)
  }else{
  for(let k=0;k<6;k++)oval(portrait,.043*(k%2?1:-1),1.025-k*.107,-.366,.108-k*.009,.098,.088,ink).rotation.z=k%2?.49:-.49
  drum(portrait,0,.436,-.367,.067,.058,.048,trim)
@@ -339,9 +353,9 @@ function person(i){
  if(female&&i!==6){
  const hand=arms[1],tool=group(hand,.029,-.569,.019)
  hand.rotation.x=-1.08
- // The hand turns with the arm. Keep the tool upright at rest.
+ // Compensate for the resting wrist angle. The brush bristles hang below the grip.
  tool.rotation.x=1.08
- tool.rotation.z=-.31
+ tool.rotation.z=i===2?Math.PI-.31:-.31
  if(i===2){
  drum(tool,0,.119,0,.03,.026,.85,'#965627',20)
  for(const y of [-.298,.484,.539])drum(tool,0,y,0,.034,.034,.035,'#352720',18)
