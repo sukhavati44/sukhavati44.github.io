@@ -52,7 +52,7 @@ function eyeMap(lady){
 // Everyone shares the same eyes; people differ by brows, mouth and the face mesh only.
 // brow: inner x, length, height, slope, arch, inner/even/middle thickness, lift of one side.
 // mouth: half width, height, one-sided smirk, curve, thickness, teeth, lip height.
-// mesh: jaw width, cheek width, chin length, cheek fullness, nose size, how far the cheek fullness hangs below the cheekbone (all relative to the common face).
+// mesh: jaw width, cheek width, chin length, cheek fullness, nose size, how far the cheek fullness hangs below the cheekbone, how far the blush drops (all relative to the common face).
 const faces={
  lord:{brow:[.076,.114,.076,.006,.013,0,.004,.018,0],mouth:[.064,-.143,0,.018,.009,0,-.164],mesh:[.03,.02,0,2.2,1,.06]},
  lady:{lady:true,brow:[.076,.114,.069,-.007,.022,0,.004,.011,0],mouth:[.06,-.143,0,.018,.011,0,-.165],mesh:[.035,.025,-.01,2.6,1,.06]},
@@ -60,7 +60,7 @@ const faces={
  // Warm host of the theatre: small oval face with soft cheeks, level brows, a small quiet smile.
  hyangdan:{lady:true,brow:[.078,.11,.074,.002,.008,0,.004,.011,0],mouth:[.038,-.15,0,.012,.009,0,-.167],mesh:[0,.025,0,2.8,.75,.06]},
  // Painter at work: round full cheeks, lifted brows, an open laugh.
- eonnyeon:{lady:true,brow:[.074,.114,.084,-.012,.03,0,.004,.011,0],mouth:[.062,-.137,0,.016,.032,1,-.187],mesh:[.11,.065,-.03,4.8,.8,.08]},
+ eonnyeon:{lady:true,brow:[.074,.114,.084,-.012,.03,0,.004,.011,0],mouth:[.062,-.137,0,.016,.032,1,-.187],mesh:[.11,.065,-.03,4.8,.8,.08,.045]},
  // Steady and gruff: sturdy rounded jaw, heavy straight brows, a firm mouth.
  dolsoe:{brow:[.058,.146,.066,.008,.006,.012,.012,.022,0],mouth:[.056,-.158,0,-.005,.01,0,-.176],mesh:[.11,.03,0,2.6,1.2,.06]},
  // Village wag: little chin, round cheeks, one brow up, a sly grin.
@@ -73,7 +73,7 @@ const faces={
 // Residents share immutable face meshes. Players own their animated eyelids.
 const stillFaces=new Map()
 export function portraitRig(head,style,resident=false){
- const {lady=false,brow:[browX,browLength,browY,browSlope,browArch,browRoot,browEven,browMiddle,browLift],mouth:[mouthWide,mouthY,smirk,curve,thickness,teeth,lipY],mesh:[jaw,cheekWide,chin,plump,nose,sag=0]=[0,0,0,1,1],shade:tone}=faces[style]
+ const {lady=false,brow:[browX,browLength,browY,browSlope,browArch,browRoot,browEven,browMiddle,browLift],mouth:[mouthWide,mouthY,smirk,curve,thickness,teeth,lipY],mesh:[jaw,cheekWide,chin,plump,nose,sag=0,blushDrop=0]=[0,0,0,1,1],shade:tone}=faces[style]
  const [wide,high,tilt]=faces[style].eye||(lady?[.056,.066,0]:[.049,.053,0])
  if(resident&&stillFaces.has(style)){head.add(stillFaces.get(style).clone());return}
  const root=new T.Group();root.position.y=lady ? .282:.298;head.add(root)
@@ -82,7 +82,7 @@ export function portraitRig(head,style,resident=false){
  return [y*(1+chin*T.MathUtils.smoothstep(-y,.1,.25)),w*k,f,b]
  }),eyeY=lady?-.038:-.023,cx=lady ? .132:.125
  const shade=new T.Color(tone||(lady?'#ffcfad':'#eeb98f')),rose=new T.Color(lady?'#f37976':'#d88461'),colors=[]
- const cheek=(x,y)=>bell(Math.abs(x)-.193,y+.11,.083,.053)
+ const cheek=(x,y)=>bell(Math.abs(x)-.193,y+.11+blushDrop,.083,.053)
  function sculpt(x,y){
  const a=Math.abs(x)
  return .011*plump*bell(a-.193+sag*.55,y+.11+sag,.083,.053+sag*.15)-.006*bell(a-cx,y-eyeY,.087,.061)
