@@ -120,20 +120,35 @@ function listPage(c) {
 /* ---------- 재생 ---------- */
 function watchPage(c) {
   const id = document.body.dataset.id, w = c.works.find(x => x.id === id);
-  const back = () => { let u = '/'; try { u = sessionStorage.getItem('lastList') || '/'; } catch {} location.href = u; };
+  const festival = '/uiyeo-2612-grade2/';
+  const source = document.referrer && new URL(document.referrer);
+  const fromFestival = ['kingdom-ledger', 'hansan-1592'].includes(id) &&
+    (new URLSearchParams(location.search).get('from') === 'festival' ||
+      (source.origin === location.origin && [festival, festival+'index.html'].includes(source.pathname)));
+  if (fromFestival) $('#back').textContent = '← 예술제';
+  const back = () => {
+    if (fromFestival) { location.replace(festival); return; }
+    let u = '/';
+    try { u = sessionStorage.getItem('lastList') || '/'; } catch {}
+    location.href = u;
+  };
   $('#back').addEventListener('click', back);
   if (!w) { $('#info').replaceChildren(h('p', {}, '이 자료는 지금 자료실에 없습니다.')); return; }
-  const frame = $('#frame');
+  // Insert a fully configured iframe so loading its first document adds no Back step.
+  const slot = $('#frame');
+  const frame = fromFestival ? slot.cloneNode(false) : slot;
   frame.src = w.player;
   frame.title = w.title;
   frame.addEventListener('load', () => { try { frame.focus(); } catch {} });   // 작품 자체 단축키(스페이스 등)가 바로 먹도록
+  if (fromFestival) slot.replaceWith(frame);
   $('#open').href = w.player;
   $('#full').addEventListener('click', () => {
     const fs = frame.requestFullscreen || frame.webkitRequestFullscreen;
-    fs ? fs.call(frame).catch(() => { location.href = w.player; }) : (location.href = w.player);   // iPhone 등 요소 전체화면 미지원 → 작품 단독 화면
+    const standalone = () => fromFestival ? location.replace(w.player) : location.assign(w.player);
+    fs ? fs.call(frame).catch(standalone) : standalone();
   });
   $('#copy').addEventListener('click', async e => {
-    const url = location.origin + w.watch;
+    const url = location.origin + w.watch + (fromFestival ? '?from=festival' : '');
     try { await navigator.clipboard.writeText(url); e.currentTarget.textContent = '복사됨'; } catch { prompt('이 주소를 복사하세요', url); }
   });
   $('#info').replaceChildren(...[
@@ -143,6 +158,7 @@ function watchPage(c) {
     w.subtitle ? h('p', {}, h('b', {}, w.subtitle)) : null,
     w.description ? h('p', { class: 'desc' }, w.description) : null,
     h('p', { class: 'meta' }, w.kind === 'game' ? '수업 게임 · 진행은 이 기기 브라우저에만 저장됩니다. 화면이 좁으면 전체 화면이나 새 창으로 여세요.' : `판 ${w.version} · 소리가 나오지 않으면 영상 안의 재생 단추를 한 번 누르세요.`)].filter(Boolean));
+  if (fromFestival) for (const tag of $('#info').querySelectorAll('a.tag')) tag.removeAttribute('href');
 }
 
 loadCatalog().then(c => { footer(c); document.body.dataset.page === 'watch' ? watchPage(c) : listPage(c); })
