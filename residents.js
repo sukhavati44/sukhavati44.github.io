@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=568451ab7bc3'
-import {portraitRig} from './portrait.js?v=568451ab7bc3'
+import {cue} from './sound.js?v=26564515c395'
+import {portraitRig} from './portrait.js?v=26564515c395'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=568451ab7bc3'
-import {guides} from './guides.js?v=568451ab7bc3'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=26564515c395'
+import {guides} from './guides.js?v=26564515c395'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,style){
@@ -182,7 +182,7 @@ function swing(c){
 // Upper left arm of the village guide, still while he cradles his book.
 const bookHold=[-.35,0,0]
 // Off-centre towards the holding arm, turned with the chest and tilted along the forearm.
-const bookAt=[-.075,.44,.43],bookTurn=[-.08,-.24,-.36]
+const bookAt=[-.075,.455,.405],bookTurn=[-.14,-.24,-.36]
 function painterSkirt(skirt){
  const stops=[[-.582,.514],[-.52,.52],[-.27,.465],[.091,.353]]
  const at=(a,y,lift=.012)=>{
@@ -258,7 +258,7 @@ function person(i){
  if(female){
  cloth(skirt,[[0,-.589],[.514,-.582],[.52,-.52],[.465,-.27],[.353,.091],i===6?[.29,.31]:[0,.096]],pants,.9)
  if(i!==6){
- drum(skirt,0,.051,0,.368,.38,.126,trim,32)
+ drum(skirt,0,.051,0,.372,.396,.126,trim,32).scale.z=.92
  if(i===2)painterSkirt(skirt)
  batch(skirt,true)
  }
@@ -518,7 +518,7 @@ export function villagers(scene,player,houses,blocked,enter){
  return p
  })
  a.root.name=guides[i].name;scene.add(a.root);a.root.position.copy(route[i===6?0:i%2?2:0])
- return {...a,i,route,index:1,trail:[],dir:i%2?-1:1,phase:0,rest:i*.31,inside:false,bowStart:-Infinity,until:-1,last:-20,click:0}
+ return {...a,i,route,room:i%2||i>4?1:1.3,work:0,index:1,trail:[],dir:i%2?-1:1,phase:0,rest:i*.31,inside:false,bowStart:-Infinity,until:-1,last:-20,click:0}
  })
  const strike=new T.Vector3(-.92,1.058+sites[3][2],1.88).applyAxisAngle(new T.Vector3(0,1,0),-.37).add(houses[3].position)
  const sparks=Array.from({length:6},()=>{const m=new T.Mesh(new T.SphereGeometry(.033,5,4),new T.MeshBasicMaterial({color:0xffbb39}));m.visible=false;scene.add(m);return m})
@@ -548,12 +548,22 @@ export function villagers(scene,player,houses,blocked,enter){
  return Math.hypot(p.x-player.x,p.z-player.z)
  }
  // Villagers step out of the visitor's path, whoever the visitor is. The smith stays at his anvil.
- const room=1,seen=player.clone(),pace=new T.Vector3()
+ // Those holding a book, lens or brush out in front keep a longer distance (room).
+ const seen=player.clone(),pace=new T.Vector3()
+ // Things standing in front of the houses that nobody may be pushed into: house, x, z, radius.
+ const keep=[[1,1.58,2.26,.32],[1,2.08,2.05,.24],[1,-1.8,2.18,.24],[3,-2.84,1.97,.5],[3,-.92,1.88,.5],...[-.8,-.2,.35,.9,1.5].map(x=>[2,x,2.2,.45])].map(([i,x,z,r])=>{
+ houses[i].updateWorldMatrix(true,false)
+ const p=houses[i].localToWorld(new T.Vector3(x,0,z));return {p,r:r*houses[i].scale.x+.3}
+ })
+ const crowds=(a,x,z)=>{
+ const p=a.root.position,closer=(q,r)=>{const d=Math.hypot(x-q.x,z-q.z);return d<r&&d<Math.hypot(p.x-q.x,p.z-q.z)}
+ return keep.some(({p,r})=>closer(p,r))||people.some(b=>b!==a&&closer(b.root.position,.8))
+ }
  function makeWay(a,dt){
  a.aside=0
  if(a.i===6||!dt)return
- const p=a.root.position,step=(x,z)=>{
- if(blocked(p.x+x,p.z+z))return false
+ const p=a.root.position,room=a.room,step=(x,z)=>{
+ if(blocked(p.x+x,p.z+z)||crowds(a,p.x+x,p.z+z))return false
  // Footprints lead back around corners afterwards.
  if(!a.trail.length||a.trail.at(-1).distanceTo(p)>.05)a.trail.push(p.clone())
  p.x+=x;p.z+=z;a.aside+=Math.hypot(x,z);return true
@@ -569,7 +579,7 @@ export function villagers(scene,player,houses,blocked,enter){
  const x=p.x-player.x,z=p.z-player.z,d=Math.hypot(x,z)
  if(d<room){
  const n=Math.min(room-d,dt*6),facing=Math.atan2(z,x)
- for(const turn of [0,.8,-.8,1.5,-1.5])if(step(Math.cos(facing+turn)*n,Math.sin(facing+turn)*n))break
+ for(const turn of [0,.8,-.8,1.5,-1.5,2.1,-2.1])if(step(Math.cos(facing+turn)*n,Math.sin(facing+turn)*n))break
  }
  a.phase+=a.aside*5.3
  }
@@ -593,7 +603,7 @@ export function villagers(scene,player,houses,blocked,enter){
  else if(d<.045||!back&&blocked(nx,nz)){
  if(a.index===0||a.index===2||blocked(nx,nz)){a.dir*=-1;a.rest=1.2+a.i*.31}
  a.index=T.MathUtils.clamp(a.index+a.dir,0,2)
- }else if(!a.aside&&Math.hypot(nx-player.x,nz-player.z)>Math.min(room,near(a))){
+ }else if(!a.aside&&Math.hypot(nx-player.x,nz-player.z)>Math.min(a.room,near(a))){
  p.x=nx;p.z=nz;a.phase+=step*5.3;walk=Math.sin(a.phase)
  }
  }
@@ -604,7 +614,8 @@ export function villagers(scene,player,houses,blocked,enter){
  const recovering=time>=a.bowStart+bowTime&&time<a.bowStart+bowTime+.65
  a.root.rotation.y+=recovering?T.MathUtils.clamp(turn,-dt*5,dt*5):turn
  }
- const bow=locked?Math.sin(Math.PI*(time-a.bowStart)/bowTime)*.64:0
+ // A visitor standing close gets a smaller bow, so heads never meet.
+ const bow=locked?Math.sin(Math.PI*(time-a.bowStart)/bowTime)*.64*T.MathUtils.clamp((near(a)-a.room+.1)/.7,.1,1):0
  a.body.rotation.x=bow;a.body.position.y=.74+Math.abs(walk)*((a.i===0||a.i===2) ? .029 : .064)
  for(let j=0;j<2;j++){
  a.legs[j].rotation.x=walk*(j?.52:-.52)
@@ -625,7 +636,9 @@ export function villagers(scene,player,houses,blocked,enter){
  const cycle=(time%hammer.beat)/hammer.beat
  const working=!chatting&&Math.abs(Math.sin(diff/2))<.08
  a.arms[1].rotation.x=hammer.upper
- a.forearm.rotation.x=working?hammer.down+swing(cycle)*hammer.lift:-.55
+ a.work+=((working?1:0)-a.work)*(1-Math.exp(-dt*12))
+ if(working&&a.work>.99)a.work=1
+ a.forearm.rotation.x=T.MathUtils.lerp(-.55,hammer.down+swing(cycle)*hammer.lift,a.work)
  const t=(cycle-hammer.hit)*hammer.beat
  sparks.forEach((m,i)=>{
  m.visible=working&&!paused&&t>=0&&t<.22

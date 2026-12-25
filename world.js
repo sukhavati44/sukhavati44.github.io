@@ -1,7 +1,7 @@
-import {portraitRig} from './portrait.js?v=568451ab7bc3'
+import {portraitRig} from './portrait.js?v=26564515c395'
 import * as T from 'three'
 import {mergeGeometries} from './vendor/geometry-utils.js'
-import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=568451ab7bc3'
+import {random,tree,ground,seasons,routes,roadPoint,bridgeAngle,bridgeHeight} from './painting.js?v=26564515c395'
 export const sx=1.39,sz=1.32
 // Use the same curves as the painted paving. Include the winter border and a small margin.
 const paving=routes.flatMap(path=>Array.from({length:(path.length-1)/3},(_,j)=>j).flatMap(j=>Array.from({length:241},(_,k)=>roadPoint(path,j,k/240))))
@@ -465,9 +465,9 @@ export function scholar(){
  drum(robe,0,.433,0,.436,.44,.04,'#203d54',24).scale.z=.91
  drum(coat,0,.97,0,.324,.34,.11,ink,20)
  for(const s of [-1,1]){
- rod(portrait,[s*.36,1.84,0],[s*.244,1.334,.18],.012,ink)
- rod(portrait,[s*.244,1.334,.18],[s*.111,1.271,.171],.009,'#44362b')
- for(let j=0;j<4;j++)oval(portrait,s*(.244+j*.021),1.35+j*.085,.18-j*.03,.029,.039,.029,j%2?'#683c27':'#b77d48')
+ rod(portrait,[s*.36,1.84,0],[s*.282,1.334,.18],.012,ink)
+ rod(portrait,[s*.282,1.334,.18],[s*.111,1.271,.171],.009,'#44362b')
+ for(let j=0;j<4;j++)oval(portrait,s*(.282+j*.021),1.35+j*.085,.18-j*.03,.029,.039,.029,j%2?'#683c27':'#b77d48')
  }
  const animateFace=portraitRig(head,'lord')
  drum(coat,0,1.355,0,.137,.152,.165,'#e7b384')
@@ -498,7 +498,7 @@ export function scholar(){
  drum(portrait,0,1.994,0,.284,.286,.013,'#d2a356',32)
  for(const side of [-1,1]){
  oval(portrait,.294*side,1.645,.064,.036,.099,.055,'#241e20')
- for(let j=0;j<5;j++)oval(portrait,side*(.255+j*.018),1.375+j*.091,.186-j*.03,.022,.022,.022,j%2?'#c19356':'#76ae9b')
+ for(let j=0;j<5;j++)oval(portrait,side*(.293+j*.018),1.375+j*.091,.186-j*.03,.022,.022,.022,j%2?'#c19356':'#76ae9b')
  }
  batch(robe);batch(coat);batch(portrait);batch(pendant)
  const rig=guestRig(root,body,head,hem,ornament,false)
