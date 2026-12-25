@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=13c229e81980'
-import {portraitRig} from './portrait.js?v=13c229e81980'
+import {cue} from './sound.js?v=2c6fe10768e2'
+import {portraitRig} from './portrait.js?v=2c6fe10768e2'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=13c229e81980'
-import {guides} from './guides.js?v=13c229e81980'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=2c6fe10768e2'
+import {guides} from './guides.js?v=2c6fe10768e2'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,resident=false){
@@ -182,7 +182,7 @@ function swing(c){
 // Upper left arm of the village guide, still while he cradles his book.
 const bookHold=[-.35,0,0]
 // Off-centre towards the holding arm, turned with the chest and tilted along the forearm.
-const bookAt=[-.075,.475,.4],bookTurn=[-.08,-.24,-.2]
+const bookAt=[-.075,.44,.43],bookTurn=[-.08,-.24,-.36]
 function painterSkirt(skirt){
  const stops=[[-.582,.514],[-.52,.52],[-.27,.465],[.091,.353]]
  const at=(a,y,lift=.012)=>{
@@ -339,9 +339,8 @@ function person(i){
  book.rotation.set(...bookTurn)
  box(book,0,0,0,.32,.37,.085,'#cfab72')
  box(book,.012,0,0,.315,.345,.06,'#fff1d0')
- box(book,-.1,.05,.044,.06,.2,.006,'#fff1d0')
+ box(book,.1,.05,.044,.06,.2,.006,'#fff1d0')
  for(const y of [-.14,-.07,0,.07,.14])box(book,-.145,y,.044,.028,.009,.006,'#a5432f')
- oval(book,-.01,-.19,.035,.075,.055,.05,skin)
  arms[0].attach(book)
  }
  if(smith){
