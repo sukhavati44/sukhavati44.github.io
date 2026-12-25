@@ -1,10 +1,10 @@
-import {footstep} from './sound.js?v=b2f5826add7d'
+import {footstep} from './sound.js?v=576ba99672b1'
 import * as T from 'three'
-import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=b2f5826add7d'
-import {roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=b2f5826add7d'
-import {atmosphere} from './weather.js?v=b2f5826add7d'
-import {lady,title,switchGuest} from './guides.js?v=b2f5826add7d'
-import {youngLady,villagers} from './residents.js?v=b2f5826add7d'
+import {build,sites,angles,hutScale,scholar,stones,sx,sz} from './world.js?v=576ba99672b1'
+import {routes,roadPoint,roadEdge,roadZ,bridgeAngle,bridgeHeight} from './painting.js?v=576ba99672b1'
+import {atmosphere} from './weather.js?v=576ba99672b1'
+import {lady,title,switchGuest} from './guides.js?v=576ba99672b1'
+import {youngLady,villagers} from './residents.js?v=576ba99672b1'
 // Test the line of sight to the feet, torso and head, in either camera mode.
 function sightLines(scene,houses){
  scene.updateMatrixWorld(true)
@@ -264,6 +264,41 @@ export function start(canvas,labels,open,fail){
  if(t>=crossingDuration)crossing=null
  dirty=true
  }
+ // After a quiet spell the character strolls along the paved roads until the visitor does anything.
+ const idleDelay=20000,strollSpeed=.45
+ let lastInput=0,stroll=null
+ const awake=()=>{lastInput=performance.now();stroll=null}
+ for(const type of ['pointerdown','pointermove','wheel','keydown'])window.addEventListener(type,awake,{capture:true,passive:true})
+ // Every road meets at the centre. Lanes run outwards and stay inside the first view.
+ const lanes=routes.map(path=>{
+ const line=Array.from({length:(path.length-1)/3*12+1},(_,k)=>{const j=Math.min((path.length-1)/3-1,k/12|0);return roadPoint(path,j,k/12-j)})
+ if(path[0][0]||path[0][1])line.reverse()
+ const end=line.findIndex(([x,z])=>Math.abs(x)>14||blocked(x*sx,z*sz))
+ return line.slice(0,end<0?line.length:end).map(([x,z])=>[x*sx,z*sz])
+ })
+ const clear=(x,z)=>{
+ const n=Math.ceil(Math.hypot(x-pos.x,z-pos.z)/.2)
+ for(let k=1;k<=n;k++)if(blocked(pos.x+(x-pos.x)*k/n,pos.z+(z-pos.z)*k/n))return false
+ return true
+ }
+ // Direction of the stroll in world space, or standing still.
+ function wander(t){
+ if(t-lastInput<idleDelay||reduce.matches||weather.paused||crossing||document.querySelector('dialog[open]'))return [0,0]
+ if(!stroll){
+ const start=lanes.flatMap((lane,i)=>lane.map(([x,z],k)=>({i,k,d:Math.hypot(x-pos.x,z-pos.z)+Math.random()*.01}))).sort((a,b)=>a.d-b.d).find(({i,k})=>clear(...lanes[i][k]))
+ if(!start){lastInput=t;return [0,0]}
+ stroll={i:start.i,k:start.k,way:1,rest:0}
+ }
+ if(t<stroll.rest)return [0,0]
+ const [x,z]=lanes[stroll.i][stroll.k],d=Math.hypot(x-pos.x,z-pos.z)
+ if(d<.3){
+ stroll.k+=stroll.way
+ if(stroll.k<0)Object.assign(stroll,{i:(stroll.i+1+Math.floor(Math.random()*(lanes.length-1)))%lanes.length,k:0,way:1})
+ else if(stroll.k===lanes[stroll.i].length)Object.assign(stroll,{k:stroll.k-1,way:-1,rest:t+3500})
+ return [vx,vz]
+ }
+ return [(x-pos.x)/d*strollSpeed,(z-pos.z)/d*strollSpeed]
+ }
  let walked=0,vx=0,vz=0,stride=0,turn=0,breath=0
  function tick(t){
  if(stopped)return
@@ -274,8 +309,10 @@ export function start(canvas,labels,open,fail){
  const angle=view.az*Math.PI/180,step=dt*4.65/Math.max(1,Math.hypot(u,v))
  const scale=1/Math.max(1,Math.hypot(u,v))
  const acceleration=reduce.matches?1:1-Math.exp(-dt*(u||v?15:23))
- vx+=((u*Math.cos(angle)+v*Math.sin(angle))*scale-vx)*acceleration
- vz+=((v*Math.cos(angle)-u*Math.sin(angle))*scale-vz)*acceleration
+ if(u||v||points.size)awake()
+ const [wx,wz]=u||v?[(u*Math.cos(angle)+v*Math.sin(angle))*scale,(v*Math.cos(angle)-u*Math.sin(angle))*scale]:wander(t)
+ vx+=(wx-vx)*acceleration
+ vz+=(wz-vz)*acceleration
  if(Math.hypot(vx,vz)<.015)vx=vz=0
  const travel=crossing?0:step
  const dx=vx*travel,dz=vz*travel
