@@ -1,6 +1,6 @@
-import {sx,sz} from './world.js?v=adafdd131713'
+import {sx,sz} from './world.js?v=295fc7ccfaf0'
 import {Vector3} from 'three'
-import {random,stream,calendarSeason} from './painting.js?v=adafdd131713'
+import {random,stream,calendarSeason} from './painting.js?v=295fc7ccfaf0'
 export function atmosphere(paintSeason){
  const canvas=document.querySelector('#weather'),c=canvas.getContext('2d'),r=random(297)
  const pause=document.querySelector('#pause'),motion=matchMedia('(prefers-reduced-motion: reduce)')
