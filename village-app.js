@@ -1,6 +1,6 @@
-import {cue} from './sound.js?v=7744f1b5f1c3'
-import {mapStudio} from './guides.js?v=7744f1b5f1c3'
-import {paper,landscape,calendarSeason} from './painting.js?v=7744f1b5f1c3'
+import {cue} from './sound.js?v=adafdd131713'
+import {mapStudio} from './guides.js?v=adafdd131713'
+import {paper,landscape,calendarSeason} from './painting.js?v=adafdd131713'
 if(document.createElement("canvas").getContext("2d")){
 paper()
 const skyBox=document.querySelector('#sky')
@@ -10,7 +10,7 @@ function paintSky(){skyBox.style.backgroundImage=landscape(season);document.body
 paintSky()
 }
 const $=id=>document.getElementById(id)
-const data=await fetch('village-catalog.json?v=7744f1b5f1c3').then(r=>r.json())
+const data=await fetch('village-catalog.json?v=adafdd131713').then(r=>r.json())
 const edition=await fetch('yogoe/edition.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 const book=data.find(d=>d.zone===1)
 if(edition){
@@ -100,7 +100,7 @@ async function enter(i){
  entering=true
  if(i===1&&book.intro)return playIntro()
  cue('wooden')
- const destination=i===2?mapStudio:i===1?book.url:'rooms/?v=7744f1b5f1c3&zone='+['theatre',null,'map','forge'][i]
+ const destination=i===2?mapStudio:i===1?book.url:'rooms/?v=adafdd131713&zone='+['theatre',null,'map','forge'][i]
  const b=labels[i],r=b.getBoundingClientRect()
  if(!failed&&!map.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const copy=b.cloneNode(true);copy.querySelector('small').remove();copy.className='flying'
@@ -175,4 +175,4 @@ if(narrow.matches)guide.open=false
 narrow.onchange=()=>guide.open=!narrow.matches
 if(matchMedia('(pointer:coarse)').matches)$('guide').textContent='왼쪽 패드로 이동 · 드래그로 시야각 조절 · 두 손가락으로 이동과 확대·축소'
 mode(true)
-try{walk=(await import('./village.js?v=7744f1b5f1c3')).start($('scene'),labels,enter,fallback)}catch(e){console.warn(e);fallback()}
+try{walk=(await import('./village.js?v=adafdd131713')).start($('scene'),labels,enter,fallback)}catch(e){console.warn(e);fallback()}
