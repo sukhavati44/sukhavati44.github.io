@@ -167,7 +167,7 @@ function watchPage(c) {
   });
   $('#info').replaceChildren(...[
     w.review?.length ? h('p', { class: 'review' }, `검수 메모: ${w.review.join(' / ')}`) : null,
-    h('p', { class: 'tags' }, ...w.eras.map(i => h('a', { class: 'tag', href: `/rooms/?zone=theatre&era=${i}` }, c.eraById[i]?.name)), ...w.cultures.map(i => h('a', { class: 'tag cul', style: `--c:${c.cultureById[i]?.color}`, href: `/rooms/?zone=theatre&culture=${i}` }, c.cultureById[i]?.name)),
+    h('p', { class: 'tags' }, ...w.eras.map(i => h('a', { class: 'tag', href: w.kind === 'game' ? '/rooms/?zone=forge' : `/rooms/?zone=theatre&era=${i}` }, c.eraById[i]?.name)), ...w.cultures.map(i => h('a', { class: 'tag cul', style: `--c:${c.cultureById[i]?.color}`, href: w.kind === 'game' ? '/rooms/?zone=forge' : `/rooms/?zone=theatre&culture=${i}` }, c.cultureById[i]?.name)),
       span(w) ? h('span', { class: 'meta' }, ` · ${span(w)}`) : null, w.durationSec ? h('span', { class: 'meta' }, ` · ${dur(w.durationSec)}`) : null),
     w.subtitle ? h('p', {}, h('b', {}, w.subtitle)) : null,
     w.description ? h('p', { class: 'desc' }, w.description) : null,
