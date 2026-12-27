@@ -347,6 +347,38 @@
    "thumbnail": "/v/gwiju/thumb.jpg"
   },
   {
+   "id": "family-place",
+   "title": "가족의 자리",
+   "subtitle": "고려에서 조선 후기까지, 재산과 제사는 누가 이어받았을까",
+   "description": "1333년 준호구와 처가살이, 균분상속과 윤회봉사, 『안동 권씨 성화보』에서 조선 후기의 시집살이·장자의 책임·곳간 열쇠·『흥부전』까지, 가족의 자리가 바뀐 까닭을 종이 무대로 보여 줍니다. 교과서와 당시 문서를 바탕으로 했습니다.",
+   "eras": [
+    "medieval",
+    "early-modern"
+   ],
+   "cultures": [
+    "korea"
+   ],
+   "topics": [
+    "가족 제도",
+    "혼인",
+    "상속",
+    "제사",
+    "성리학",
+    "족보",
+    "『흥부전』"
+   ],
+   "years": {
+    "from": 1333,
+    "to": 1799
+   },
+   "durationSec": 241,
+   "kind": null,
+   "version": "v1.3",
+   "player": "/v/family-place/v1.3/",
+   "watch": "/w/family-place/",
+   "thumbnail": "/v/family-place/thumb.jpg"
+  },
+  {
    "id": "joseon-military-service",
    "title": "몸으로 지던 군역, 천으로 내는 세금이 되다",
    "subtitle": "조선시대 군역제도의 변화",
