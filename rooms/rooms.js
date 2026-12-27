@@ -1,5 +1,5 @@
-import {guides,title,mapStudio} from '../guides.js?v=295fc7ccfaf0'
-import {paper,landscape} from '../painting.js?v=295fc7ccfaf0'
+import {guides,title,mapStudio} from '../guides.js?v=2a11194094fc'
+import {paper,landscape} from '../painting.js?v=2a11194094fc'
 const $=s=>document.querySelector(s)
 if(document.createElement('canvas').getContext('2d')){
  paper();document.body.style.setProperty('--sky',landscape())
@@ -14,7 +14,7 @@ $('#heading').textContent=room
 $('#speaker').textContent=guide.name
 $('#line').textContent='“'+title+', '+guide.intro.replace(/^(나으리|아씨),\s*/,'')+'”'
 if(i===0)setupTheatre()
-const [all,tax]=await Promise.all(['../village-catalog.json?v=295fc7ccfaf0','taxonomy.json?v=295fc7ccfaf0'].map(url=>fetch(url).then(r=>r.json())))
+const [all,tax]=await Promise.all(['../village-catalog.json?v=2a11194094fc','taxonomy.json?v=2a11194094fc'].map(url=>fetch(url).then(r=>r.json())))
 const data=all.filter(d=>d.zone===i)
 function node(tag,cls,text){
  const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a
