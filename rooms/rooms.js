@@ -1,5 +1,5 @@
-import {guides,title,mapStudio} from '../guides.js?v=c1b874c6dd1a'
-import {paper,landscape} from '../painting.js?v=c1b874c6dd1a'
+import {guides,title,mapStudio} from '../guides.js?v=7744f1b5f1c3'
+import {paper,landscape} from '../painting.js?v=7744f1b5f1c3'
 const $=s=>document.querySelector(s)
 if(document.createElement('canvas').getContext('2d')){
  paper();document.body.style.setProperty('--sky',landscape())
@@ -14,7 +14,7 @@ $('#heading').textContent=room
 $('#speaker').textContent=guide.name
 $('#line').textContent='“'+title+', '+guide.intro.replace(/^(나으리|아씨),\s*/,'')+'”'
 if(i===0)setupTheatre()
-const [all,tax]=await Promise.all(['../village-catalog.json?v=c1b874c6dd1a','taxonomy.json?v=c1b874c6dd1a'].map(url=>fetch(url).then(r=>r.json())))
+const [all,tax]=await Promise.all(['../village-catalog.json?v=7744f1b5f1c3','taxonomy.json?v=7744f1b5f1c3'].map(url=>fetch(url).then(r=>r.json())))
 const data=all.filter(d=>d.zone===i)
 function node(tag,cls,text){
  const a=document.createElement(tag);if(cls)a.className=cls;if(text)a.textContent=text;return a
