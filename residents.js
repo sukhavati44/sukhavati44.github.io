@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=6370f9ccda1d'
-import {portraitRig} from './portrait.js?v=6370f9ccda1d'
+import {cue} from './sound.js?v=2c20be260aa2'
+import {portraitRig} from './portrait.js?v=2c20be260aa2'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=6370f9ccda1d'
-import {guides} from './guides.js?v=6370f9ccda1d'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=2c20be260aa2'
+import {guides} from './guides.js?v=2c20be260aa2'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,style){
@@ -256,7 +256,7 @@ function person(i){
  const hem=i===6?group(body,0,.16,0):null,skirt=hem?group(hem,0,-.16,0):female?group(root,0,.74,0):torso
  const ornament=i===6?group(head,0,.37,-.37):null,braid=ornament?group(ornament,0,-1.065,.37):portrait
  if(female){
- cloth(skirt,[[0,-.589],[.514,-.582],[.52,-.52],[.465,-.27],...i===6?[[.345,-.045],[.29,.06],[.26,.31]]:[[.353,.091],[0,.096]]],pants,.9)
+ cloth(skirt,[[0,-.589],[.514,-.582],[.52,-.52],[.465,-.27],[.353,.091],...i===6?[[.3,.13],[.26,.31]]:[[0,.096]]],pants,.9)
  if(i!==6){
  drum(skirt,0,.051,0,.372,.396,.126,trim,32).scale.z=.92
  if(i===2)painterSkirt(skirt)
@@ -264,8 +264,10 @@ function person(i){
  }
  if(i===6)drum(skirt,0,-.54,0,.516,.521,.037,trim,22).scale.z=.9
 }
- cloth(torso,[[0,-.04],[.369,-.04],[.347,.1],[.32,.22],[.339,.48],[.314,.6],[.207,.695],[.1,.7]],shirt,.95)
- drum(torso,0,.12,0,.36,.366,.109,trim)
+ cloth(torso,[[0,-.04],...i===6?[[.3,-.04],[.32,.06]]:[[.369,-.04]],[.347,.1],[.32,.22],[.339,.48],[.314,.6],[.207,.695],[.1,.7]],shirt,.95)
+ // The lady's sash flares over the skirt top, so the swaying skirt never shows above it.
+ if(i===6)drum(torso,0,.12,0,.36,.392,.109,trim,40).scale.z=.95
+ else drum(torso,0,.12,0,.36,.366,.109,trim)
  const animateFace=female?ladyFace(head,style):null
  if(!female){
  portraitRig(head,style,true)
