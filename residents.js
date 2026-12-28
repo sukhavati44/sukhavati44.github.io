@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=2a11194094fc'
-import {portraitRig} from './portrait.js?v=2a11194094fc'
+import {cue} from './sound.js?v=6370f9ccda1d'
+import {portraitRig} from './portrait.js?v=6370f9ccda1d'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=2a11194094fc'
-import {guides} from './guides.js?v=2a11194094fc'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=6370f9ccda1d'
+import {guides} from './guides.js?v=6370f9ccda1d'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,style){
@@ -256,7 +256,7 @@ function person(i){
  const hem=i===6?group(body,0,.16,0):null,skirt=hem?group(hem,0,-.16,0):female?group(root,0,.74,0):torso
  const ornament=i===6?group(head,0,.37,-.37):null,braid=ornament?group(ornament,0,-1.065,.37):portrait
  if(female){
- cloth(skirt,[[0,-.589],[.514,-.582],[.52,-.52],[.465,-.27],[.353,.091],i===6?[.29,.31]:[0,.096]],pants,.9)
+ cloth(skirt,[[0,-.589],[.514,-.582],[.52,-.52],[.465,-.27],...i===6?[[.345,-.045],[.29,.06],[.26,.31]]:[[.353,.091],[0,.096]]],pants,.9)
  if(i!==6){
  drum(skirt,0,.051,0,.372,.396,.126,trim,32).scale.z=.92
  if(i===2)painterSkirt(skirt)
@@ -394,7 +394,7 @@ function person(i){
  // Fine gold edging, pleats and a flower-shaped norigae.
  for(let j=0;j<20;j++){
  const a=j*Math.PI/10
- rod(skirt,[.34*Math.sin(a),.08,.305*Math.cos(a)],[.51*Math.sin(a),-.484,.459*Math.cos(a)],.012,j%2?'#4a6da6':'#27426f')
+ rod(skirt,[.46*Math.sin(a),-.32,.414*Math.cos(a)],[.51*Math.sin(a),-.484,.459*Math.cos(a)],.012,j%2?'#4a6da6':'#27426f')
  }
  for(const y of [-.56,-.518])drum(skirt,0,y,0,.524,.523,.016,'#e8bc76',32).scale.z=.9
  rod(skirt,[.18,.19,.33],[.22,-.207,.412],.016,'#c08b36')
