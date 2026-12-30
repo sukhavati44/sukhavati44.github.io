@@ -78,8 +78,9 @@ async function game(s){
   const found=new Set(),hud=el('div','hud'),time=el('b'),left=el('b'),count=el('b'),say=el('p','','다른 곳을 찾아 눌러 보세요.')
   say.id='say';say.setAttribute('role','status')
   for(const [name,b] of [['남은 시간 ',time],['찾은 곳 ',count],['남은 기회 ',left]]){const x=el('span','',name);x.append(b);hud.append(x)}
+  const quit=el('a','','그림 목록');quit.href='./';hud.append(say,quit)
   const views=[picture([s.origImage],'원래 그림'),picture([s.diffImage],'달라진 그림')],pair=el('div','pair play')
-  pair.append(figure(views[0],'원래 그림'),figure(views[1],'달라진 그림'));app.replaceChildren(hud,say,pair);document.body.classList.add('playing')
+  pair.append(figure(views[0],'원래 그림'),figure(views[1],'달라진 그림'));app.replaceChildren(hud,pair);document.body.classList.add('playing')
   let chances=CHANCES,over=false
   const end=performance.now()+s.timeLimitSec*1000
   const show=()=>{
@@ -102,9 +103,8 @@ async function game(s){
  }
 
  function result(found,why){
-  document.body.classList.remove('playing')
   const head=el('h2','',{all:'모두 찾았어요!',time:'시간이 다 됐어요.',chances:'기회를 다 썼어요.'}[why]);head.tabIndex=-1
-  const total=el('p','',s.differences.length+'군데 가운데 '+found.size+'군데를 찾았어요. 이게 정답입니다. 아래 항목을 누르면 그곳을 크게 볼 수 있어요.')
+  const total=el('p','',s.differences.length+'군데 가운데 '+found.size+'군데를 찾았어요. 이게 정답입니다. 항목을 누르면 크게 보여요.')
   const pair=el('div','pair'),tools=el('div','tools'),items=el('ul','answers');let views=[],over=false,zoom=-1
   const fade=el('input');fade.type='range';fade.min=0;fade.max=100;fade.value=50
   const slide=el('label');slide.append('원래 그림',fade,'달라진 그림');fade.setAttribute('aria-label','달라진 그림이 보이는 정도')
@@ -140,9 +140,9 @@ async function game(s){
    b.append(el('small','',i+1+'번 · '+(ok?'찾았어요':'놓쳤어요')+' · '+kinds[d.kind]),el('strong','',d.title),el('span','',d.explanation));li.append(b);items.append(li)
   })
   const again=el('div','tools'),other=el('a','act soft','다른 그림 고르기');other.href='./';again.append(button('다시 하기','act',play),other)
-  app.replaceChildren(head,total,tools,pair,items)
+  const board=el('div','board'),show=el('div'),side=el('div');show.append(head,total,tools,pair);side.append(items,again);board.append(show,side);app.replaceChildren(board)
   if(s.wrapUpQuestion){const t=el('div','think');t.append(el('strong','','생각해 보기'),el('p','',s.wrapUpQuestion));app.append(t)}
-  app.append(again);draw();head.focus({preventScroll:true});scrollTo(0,0)
+  draw();head.focus({preventScroll:true});scrollTo(0,0)
  }
 }
 
