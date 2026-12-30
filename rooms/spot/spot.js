@@ -148,7 +148,7 @@ async function game(s,tax){
    })
   }
   function aim(){
-   const d=s.differences[zoom],k=d?Math.min(5,Math.max(1.6,.28/d.r)):1,shift=v=>Math.min(0,Math.max(1-k,.5-v*k))*100
+   const d=s.differences[zoom],k=d?Math.min(7,Math.max(1.6,.28/d.r)):1,shift=v=>Math.min(0,Math.max(1-k,.5-v*k))*100
    for(const v of views){v.inner.style.setProperty('--s',k);v.inner.style.transform=d?`translate(${shift(d.x)}%,${shift(d.y)}%) scale(${k})`:''}
    whole.disabled=!d;[...items.children].forEach((li,i)=>li.firstChild.setAttribute('aria-pressed',i===zoom))
   }
