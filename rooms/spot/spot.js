@@ -1,4 +1,5 @@
 import {problems,hit,kinds,pick,count} from './check-stage.js'
+import {play as sound,toggle} from './sfx.js?v=f08f38f7bf62'
 import {paper,landscape} from '../../painting.js'
 paper();document.body.style.setProperty('--sky',landscape())
 const CHANCES=5
@@ -89,46 +90,48 @@ async function game(s,tax){
  const box=el('div','box'),side=el('div'),tags=el('div','tags'),rules=el('ul'),cover=el('img'),start=button('시작하기','act',play)
  for(const t of ['두 그림에서 다른 곳 '+s.differences.length+'군데를 찾으세요. 어느 쪽 그림을 눌러도 돼요.','제한 시간은 '+(s.timeLimitSec%60?s.timeLimitSec+'초':s.timeLimitSec/60+'분')+'이에요.','잘못 누르면 기회가 하나 줄어요. 기회는 '+CHANCES+'번이에요.'])rules.append(el('li','',t))
  cover.src=s.origImage;cover.alt='';for(const n of names(s,tax))tags.append(el('span','tag',n))
- side.append(el('h2','','놀이 방법'),tags,rules,start);box.append(cover,side);app.replaceChildren(box);start.focus({preventScroll:true})
+ side.append(el('h2','','놀이 방법'),tags,rules,start,toggle);box.append(cover,side);app.replaceChildren(box);start.focus({preventScroll:true})
 
  function play(){
+  sound('start')
   const found=new Set(),hud=el('div','hud'),time=el('b'),left=el('b'),count=el('b'),say=el('p','','다른 곳을 찾아 눌러 보세요.')
   say.id='say';say.setAttribute('role','status')
   for(const [name,b] of [['남은 시간 ',time],['찾은 곳 ',count],['남은 기회 ',left]]){const x=el('span','',name);x.append(b);hud.append(x)}
-  const quit=el('a','','그림 목록');quit.href='./';hud.append(say,quit)
+  const quit=el('a','','그림 목록');quit.href='./';hud.append(say,toggle,quit)
   const views=[picture([s.origImage],'원래 그림'),picture([s.diffImage],'달라진 그림')],pair=el('div','pair play')
   pair.append(figure(views[0],'원래 그림'),figure(views[1],'달라진 그림'));app.replaceChildren(hud,pair);document.body.classList.add('playing')
-  let chances=CHANCES,over=false
+  let chances=CHANCES,over=false,last=0
   const end=performance.now()+s.timeLimitSec*1000
   const show=()=>{
    const sec=Math.max(0,Math.ceil((end-performance.now())/1000));time.textContent=clock(sec);time.classList.toggle('late',sec<=10)
    count.textContent=found.size+' / '+s.differences.length;left.textContent='●'.repeat(chances)+'○'.repeat(CHANCES-chances);left.setAttribute('aria-label',chances+'번');return sec
   }
   const finish=why=>{if(over)return;over=true;clearInterval(timer);setTimeout(()=>result(found,why),why==='all'?900:500)}
-  const timer=setInterval(()=>{if(!show())finish('time')},200);show()
+  const timer=setInterval(()=>{const sec=show();if(!sec)finish('time');else if(sec<=10&&sec!==last){last=sec;sound('tick')}},200);show()
   for(const view of views)onPick(view,(x,y,q)=>{
    if(over)return
    const i=hit(s.differences,x,y,q.width,q.height)
    if(i>=0){
-    if(found.has(i)){say.textContent='이미 찾은 곳이에요.';return}
-    found.add(i);say.textContent='찾았어요! '+s.differences[i].title;for(const v of views)v.inner.append(ring(s.differences[i],'✓'))
+    if(found.has(i)){say.textContent='이미 찾은 곳이에요.';sound('again');return}
+    found.add(i);sound('found',found.size);say.textContent='찾았어요! '+s.differences[i].title;for(const v of views)v.inner.append(ring(s.differences[i],'✓'))
     show();if(found.size===s.differences.length)finish('all');return
    }
-   chances--;say.textContent='여기는 똑같아요.';const m=el('div','miss','×');m.style.left=pct(x);m.style.top=pct(y);view.inner.append(m);setTimeout(()=>m.remove(),900)
+   chances--;sound('miss');say.textContent='여기는 똑같아요.';const m=el('div','miss','×');m.style.left=pct(x);m.style.top=pct(y);view.inner.append(m);setTimeout(()=>m.remove(),900)
    show();if(!chances)finish('chances')
   })
  }
 
  function result(found,why){
+  sound(why==='all'?'all':'over')
   const head=el('h2','',{all:'모두 찾았어요!',time:'시간이 다 됐어요.',chances:'기회를 다 썼어요.'}[why]);head.tabIndex=-1
   const total=el('p','',s.differences.length+'군데 가운데 '+found.size+'군데를 찾았어요. 이게 정답입니다. 항목을 누르면 크게 보여요.')
   const pair=el('div','pair'),tools=el('div','tools'),items=el('ul','answers');let views=[],over=false,zoom=-1
   const fade=el('input');fade.type='range';fade.min=0;fade.max=100;fade.value=50
   const slide=el('label');slide.append('원래 그림',fade,'달라진 그림');fade.setAttribute('aria-label','달라진 그림이 보이는 정도')
   fade.oninput=()=>{if(over)views[0].top.style.opacity=fade.value/100}
-  const both=button('겹쳐보기','act soft',()=>{const old=views.map(v=>v.pic),from=old.map(p=>p.getBoundingClientRect());over=!over;draw();glide(old,from)}),whole=button('전체 보기','act soft',()=>{zoom=-1;aim()})
+  const both=button('겹쳐보기','act soft',()=>{const old=views.map(v=>v.pic),from=old.map(p=>p.getBoundingClientRect());over=!over;draw();sound('slide');glide(old,from)}),whole=button('전체 보기','act soft',()=>{zoom=-1;aim()})
   const marks=button('정답 표시 끄기','act soft',()=>{pair.classList.toggle('plain');const off=pair.classList.contains('plain');marks.textContent='정답 표시 '+(off?'켜기':'끄기');rings()})
-  tools.append(both,slide,marks,whole)
+  tools.append(both,slide,marks,whole,toggle)
   const rings=()=>{for(const r of pair.querySelectorAll('.ring'))r.hidden=pair.classList.contains('plain')}
   function draw(){
    both.textContent=over?'나란히 보기':'겹쳐보기';slide.hidden=!over;pair.classList.toggle('one',over)
