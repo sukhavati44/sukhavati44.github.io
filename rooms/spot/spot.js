@@ -1,5 +1,5 @@
 import {problems,hit,kinds,pick,count} from './check-stage.js'
-import {play as sound,toggle} from './sfx.js?v=95ad909eaf7d'
+import {play as sound,toggle} from './sfx.js?v=3fb0d0ae586e'
 import {paper,landscape} from '../../painting.js'
 paper();document.body.style.setProperty('--sky',landscape())
 const CHANCES=5
