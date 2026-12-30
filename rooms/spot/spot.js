@@ -1,4 +1,6 @@
-import {problems,hit,kinds} from './check-stage.js'
+import {problems,hit,kinds,pick,count} from './check-stage.js'
+import {paper,landscape} from '../../painting.js'
+paper();document.body.style.setProperty('--sky',landscape())
 const CHANCES=5
 const params=new URLSearchParams(location.search),coord=params.has('coord'),app=document.querySelector('#app')
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a}
@@ -35,6 +37,7 @@ function onPick(view,fn){
 async function ready(...srcs){
  const [a,b]=await Promise.all(srcs.map(async src=>{const i=new Image();i.src=src;await i.decode();return i}))
  if(Math.abs(a.naturalWidth/a.naturalHeight-b.naturalWidth/b.naturalHeight)>.01)throw Error('두 그림의 가로세로 비율이 다릅니다.')
+ return [a,b]
 }
 const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 const names=(s,tax)=>['eras','cultures'].flatMap(k=>s[k].map(id=>tax[k].find(t=>t.id===id)?.name||id))
@@ -42,8 +45,8 @@ const names=(s,tax)=>['eras','cultures'].flatMap(k=>s[k].map(id=>tax[k].find(t=>
 function list(stages,tax){
  const picked={}
  for(const k of ['eras','cultures']){const id=params.get(k.slice(0,-1));if(tax[k].some(t=>t.id===id))picked[k]=id}
- const filters=el('div'),grid=el('div','grid'),status=el('p','status');status.setAttribute('role','status')
- app.replaceChildren(filters,status,grid)
+ const bar=document.querySelector('#bar'),filters=bar.firstChild,group=el('section','group'),grid=el('div','grid'),status=el('h2');status.setAttribute('role','status')
+ group.append(status,grid);app.replaceChildren(group)
  const match=(s,skip)=>['eras','cultures'].every(k=>k===skip||!picked[k]||s[k].includes(picked[k]))
  function draw(){
   filters.replaceChildren(...['eras','cultures'].map(k=>{
@@ -53,26 +56,40 @@ function list(stages,tax){
     const b=button(t.name+' '+n,'chip',()=>{picked[k]=t.id;draw();filters.querySelector('[data-k='+k+'][aria-pressed=true]').focus()})
     b.dataset.k=k;b.setAttribute('aria-pressed',t.id===(picked[k]||''));chips.append(b)
    }
-   return row
-  }))
-  const hits=stages.filter(s=>match(s));status.textContent=hits.length?hits.length+'가지 그림이 있어요.':'조건에 맞는 그림이 없어요.'
+   return chips.children.length>2||picked[k]?row:''
+  }));bar.hidden=!filters.children.length
+  const hits=stages.filter(s=>match(s));status.textContent=hits.length?'그림 고르기 · '+hits.length:'조건에 맞는 그림이 없어요.'
   grid.replaceChildren(...hits.map(s=>{
    const a=el('a','card'),thumb=el('div','thumb'),img=el('img'),body=el('div','body'),tags=el('div','tags')
    a.href='?stage='+s.id+(coord?'&coord=1':'');img.src=s.origImage;img.alt='';img.loading='lazy';thumb.append(img,el('span','dur',clock(s.timeLimitSec)))
    for(const n of names(s,tax))tags.append(el('span','tag',n))
-   body.append(el('h3','',s.title),el('div','meta','다른 곳 '+s.differences.length+'군데'+(s.enabled?'':' · 비공개')),tags,el('div','open',coord?'좌표 찾기':'시작하기'));a.append(thumb,body);return a
+   body.append(el('h3','',s.title),el('div','meta','다른 곳 '+[...new Set([5,7].map(k=>count(s.differences,k)))].join('~')+'군데'+(s.enabled?'':' · 비공개')),tags,el('div','open',coord?'좌표 찾기':'시작하기'));a.append(thumb,body);return a
   }))
  }
  draw()
 }
 
-async function game(s){
+async function game(s,tax){
  document.querySelector('#heading').textContent=s.title;document.title=s.title+' · 역사 다른 그림 찾기'
  const back=document.querySelector('#back');back.href='./';back.textContent='← 그림 목록으로'
- await ready(s.origImage,s.diffImage)
- const box=el('div','box'),rules=el('ul'),start=button('시작하기','act',play)
- for(const t of ['두 그림에서 다른 곳 '+s.differences.length+'군데를 찾으세요. 어느 쪽 그림을 눌러도 돼요.','제한 시간은 '+clock(s.timeLimitSec)+'이에요.','잘못 누르면 기회가 하나 줄어요. 기회는 '+CHANCES+'번이에요.'])rules.append(el('li','',t))
- box.append(rules,start);app.replaceChildren(box);start.focus({preventScroll:true})
+ const pool=s.differences,[orig,diff]=await ready(s.origImage,s.diffImage)
+ // The registered picture holds every candidate; each round pastes only the drawn ones onto the original.
+ async function deal(){
+  const c=el('canvas'),g=c.getContext('2d'),w=c.width=orig.naturalWidth,h=c.height=orig.naturalHeight,differences=pick(pool)
+  g.drawImage(orig,0,0,w,h)
+  for(const area of differences.flatMap(d=>d.area||[[d.x-d.r,d.y-d.r*w/h,d.x+d.r,d.y+d.r*w/h]])){
+   const [x0,y0,x1,y1]=area.map((v,i)=>Math.round(v*(i%2?h:w)))
+   g.save();g.beginPath();g.rect(x0,y0,x1-x0,y1-y0);g.clip();g.drawImage(diff,0,0,w,h);g.restore()
+  }
+  const blob=await new Promise(done=>c.toBlob(done));if(!blob)throw Error('그림을 만들지 못했습니다.')
+  if(s.diffImage.startsWith('blob:'))URL.revokeObjectURL(s.diffImage)
+  s={...s,differences,diffImage:URL.createObjectURL(blob)}
+ }
+ await deal()
+ const box=el('div','box'),side=el('div'),tags=el('div','tags'),rules=el('ul'),cover=el('img'),start=button('시작하기','act',play)
+ for(const t of ['두 그림에서 다른 곳 '+s.differences.length+'군데를 찾으세요. 어느 쪽 그림을 눌러도 돼요.','제한 시간은 '+(s.timeLimitSec%60?s.timeLimitSec+'초':s.timeLimitSec/60+'분')+'이에요.','잘못 누르면 기회가 하나 줄어요. 기회는 '+CHANCES+'번이에요.'])rules.append(el('li','',t))
+ cover.src=s.origImage;cover.alt='';for(const n of names(s,tax))tags.append(el('span','tag',n))
+ side.append(el('h2','','놀이 방법'),tags,rules,start);box.append(cover,side);app.replaceChildren(box);start.focus({preventScroll:true})
 
  function play(){
   const found=new Set(),hud=el('div','hud'),time=el('b'),left=el('b'),count=el('b'),say=el('p','','다른 곳을 찾아 눌러 보세요.')
@@ -139,7 +156,7 @@ async function game(s){
    const li=el('li'),ok=found.has(i),b=button('',ok?'':'missed',()=>{zoom=zoom===i?-1:i;aim();pair.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})
    b.append(el('small','',i+1+'번 · '+(ok?'찾았어요':'놓쳤어요')+' · '+kinds[d.kind]),el('strong','',d.title),el('span','',d.explanation));li.append(b);items.append(li)
   })
-  const again=el('div','tools'),other=el('a','act soft','다른 그림 고르기');other.href='./';again.append(button('다시 하기','act',play),other)
+  const again=el('div','tools'),other=el('a','act soft','다른 그림 고르기');other.href='./';again.append(button('다시 하기','act',async()=>{await deal();play()}),other)
   const board=el('div','board'),show=el('div'),side=el('div');show.append(head,total,tools,pair);side.append(items,again);board.append(show,side);app.replaceChildren(board)
   if(s.wrapUpQuestion){const t=el('div','think');t.append(el('strong','','생각해 보기'),el('p','',s.wrapUpQuestion));app.append(t)}
   draw();head.focus({preventScroll:true});scrollTo(0,0)
@@ -148,7 +165,7 @@ async function game(s){
 
 // Helper for whoever registers new pictures: tap a spot to copy its JSON.
 function finder(s){
- document.querySelector('#heading').textContent='좌표 찾기';document.querySelector('#lead').textContent='다른 곳의 한가운데를 누르면 좌표가 복사됩니다. 그림 파일은 이 기기에서만 열립니다.'
+ document.querySelector('#heading').textContent='좌표 찾기';document.querySelector('#speaker').hidden=true;document.querySelector('#line').textContent='다른 곳의 한가운데를 누르면 좌표가 복사됩니다. 그림 파일은 이 기기에서만 열립니다.'
  app.classList.add('coord')
  const file=el('input'),size=el('input'),out=el('textarea'),say=el('p'),wrap=el('div'),tools=el('div','tools'),points=[];let view
  file.type='file';file.accept='image/*';size.type='range';size.min=.02;size.max=.2;size.step=.005;size.value=.05;out.readOnly=true;out.setAttribute('aria-label','좌표 JSON');say.id='say';say.setAttribute('role','status')
@@ -180,7 +197,7 @@ try{
  if(coord){
   if(stage)finder(stage)
   else{list(stages,tax);const own=el('div');app.append(own);own.append(button('등록 전 그림으로 좌표 찾기','act',()=>finder()));if(faults.length)app.prepend(el('p','empty','고칠 항목 — '+faults.join(' / ')))}
- }else if(stage)await game(stage)
+ }else if(stage)await game(stage,tax)
  else list(stages,tax)
 }catch(e){
  console.error(e);const box=el('div','empty','그림을 열지 못했어요. '),a=el('a','','목록으로 돌아가기');a.href='./';box.append(a);app.replaceChildren(box)

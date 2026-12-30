@@ -1,10 +1,7 @@
-/* Village fonts hold only 468 syllables, so data-driven text uses device fonts. */
-:root{--sans:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif KR","AppleMyungjo",Batang,serif}
 [hidden]{display:none!important}
 main.wrap{padding-block:1rem 3rem}main p{word-break:keep-all}
 .act{min-height:44px;padding:8px 22px;border:1px solid #20483c;background:#20483c;color:#fff9ed;font-weight:bold;text-decoration:none;display:inline-block}
 .act.soft{background:var(--card);color:#20483c}.act:disabled{opacity:.5;cursor:default}
-.card .thumb{aspect-ratio:4/3}
 .hud{position:sticky;top:0;z-index:4;display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;align-items:center;background:#fbf3e4f5;border-bottom:1px solid var(--line);padding:.5rem 0;margin-bottom:.6rem}
 .hud b{font:1.35rem var(--serif);font-variant-numeric:tabular-nums}.hud .late{color:#a8361f}
 #say{min-height:1.6em;margin:.2rem 0 .5rem;font-weight:bold}.hud #say{flex:1 1 14rem;margin:0}
@@ -24,9 +21,11 @@ main.wrap{padding-block:1rem 3rem}main p{word-break:keep-all}
 .answers button{width:100%;height:100%;text-align:left;padding:.8rem 1rem;background:var(--card);border:1px solid var(--line);border-left:6px solid #1d7a4f}.answers .missed{border-left-color:#c43a1d}.answers button[aria-pressed=true]{outline:3px solid #20483c}
 .answers strong{display:block;font:1.2rem var(--serif);margin:.15rem 0}.answers small{font-weight:bold;color:#1d6a45}.answers .missed small{color:#a8361f}
 .think{border:1px solid var(--line);background:var(--card);padding:1rem;margin:1rem 0}
-.box{max-width:44rem}.box ul{padding-left:1.2rem;line-height:1.8}
+.group h2{margin-top:.6rem}
+.box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));max-width:64rem;background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow);overflow:hidden}
+.box img{display:block;width:100%;height:100%;max-height:60dvh;object-fit:cover}.box>div{padding:1.2rem 1.4rem;align-self:center}.box h2{font:1.6rem var(--serif);margin:0 0 .5rem}.box ul{padding-left:1.2rem;line-height:1.7;word-break:keep-all}
 .coord textarea{width:100%;min-height:13rem;font:14px/1.5 Consolas,monospace;padding:.7rem}
-.playing .masthead{display:none}.playing main.wrap{padding-block:.5rem 1rem}
+.playing .masthead,.playing:after{display:none}.playing{background:var(--paper)}.playing main.wrap{padding-block:.5rem 1rem}
 /* Laptops: a whole round, and then the whole result, fit one screen. Widths follow the free height; pictures are 4:3. */
 @media(min-width:701px){.play{width:min(100%,max(24rem,(100dvh - 8rem)*8/3));margin-inline:auto}.hud{margin-bottom:.3rem}}
 @media(min-width:900px){
