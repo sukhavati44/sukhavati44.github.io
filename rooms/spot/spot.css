@@ -1,7 +1,7 @@
 /* Village fonts hold only 468 syllables, so data-driven text uses device fonts. */
 :root{--sans:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif KR","AppleMyungjo",Batang,serif}
 [hidden]{display:none!important}
-main{padding-block:1rem 3rem}main p{word-break:keep-all}
+main.wrap{padding-block:1rem 3rem}main p{word-break:keep-all}
 .act{min-height:44px;padding:8px 22px;border:1px solid #20483c;background:#20483c;color:#fff9ed;font-weight:bold;text-decoration:none;display:inline-block}
 .act.soft{background:var(--card);color:#20483c}.act:disabled{opacity:.5;cursor:default}
 .card .thumb{aspect-ratio:4/3}

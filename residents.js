@@ -1,8 +1,8 @@
-import {cue} from './sound.js?v=32b9d4098ff1'
-import {portraitRig} from './portrait.js?v=32b9d4098ff1'
+import {cue} from './sound.js?v=b385024214a7'
+import {portraitRig} from './portrait.js?v=b385024214a7'
 import * as T from 'three'
-import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=32b9d4098ff1'
-import {guides} from './guides.js?v=32b9d4098ff1'
+import {guestRig,box,group,drum,batch,sites,oval,cloth,rod} from './world.js?v=b385024214a7'
+import {guides} from './guides.js?v=b385024214a7'
 const ink='#302722',ivory='#ffe7b9'
 export function youngLady(){return person(6)}
 function ladyFace(head,style){
