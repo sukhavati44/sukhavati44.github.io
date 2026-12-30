@@ -10,6 +10,7 @@ main.wrap{padding-block:1rem 3rem}main p{word-break:keep-all}
 #say{min-height:1.6em;margin:.2rem 0 .5rem;font-weight:bold}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair.one{grid-template-columns:minmax(0,60rem)}
 .pair figure{margin:0;padding:0;width:auto;background:none;text-align:left}.pair figcaption{font-size:.9rem;color:var(--muted);margin-bottom:.2rem}
+.pair .pic{transform-origin:0 0}.pic.glide{position:absolute;box-sizing:border-box;transform-origin:0 0;pointer-events:none;z-index:3}
 .pic{position:relative;overflow:hidden;border:1px solid var(--line);background:#e6deca;touch-action:manipulation;user-select:none}
 .play .pic,.coord .pic{cursor:crosshair}
 .inner{position:relative;transform-origin:0 0;transition:transform .45s}.inner img{display:block;width:100%;height:auto;-webkit-user-drag:none}

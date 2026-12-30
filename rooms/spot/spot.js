@@ -9,7 +9,7 @@ const pct=v=>v*100+'%'
 // One framed picture. `srcs` holds one image, or two stacked for the overlay.
 function picture(srcs,alt){
  const pic=el('div','pic'),inner=el('div','inner')
- for(const [i,src] of srcs.entries()){const img=el('img');img.src=src;img.alt=i?'':alt;img.draggable=false;inner.append(img)}
+ for(const [i,src] of srcs.entries()){const img=el('img');img.decoding='sync';img.src=src;img.alt=i?'':alt;img.draggable=false;inner.append(img)}
  pic.append(inner);return {pic,inner,top:inner.lastChild}
 }
 function ring(d,label,missed){
@@ -109,7 +109,7 @@ async function game(s){
   const fade=el('input');fade.type='range';fade.min=0;fade.max=100;fade.value=50
   const slide=el('label');slide.append('원래 그림',fade,'달라진 그림');fade.setAttribute('aria-label','달라진 그림이 보이는 정도')
   fade.oninput=()=>{if(over)views[0].top.style.opacity=fade.value/100}
-  const both=button('겹쳐보기','act soft',()=>{over=!over;draw()}),whole=button('전체 보기','act soft',()=>{zoom=-1;aim()})
+  const both=button('겹쳐보기','act soft',()=>{const old=views.map(v=>v.pic),from=old.map(p=>p.getBoundingClientRect());over=!over;draw();glide(old,from)}),whole=button('전체 보기','act soft',()=>{zoom=-1;aim()})
   const marks=button('정답 표시 끄기','act soft',()=>{pair.classList.toggle('plain');const off=pair.classList.contains('plain');marks.textContent='정답 표시 '+(off?'켜기':'끄기');rings()})
   tools.append(both,slide,marks,whole)
   const rings=()=>{for(const r of pair.querySelectorAll('.ring'))r.hidden=pair.classList.contains('plain')}
@@ -118,6 +118,17 @@ async function game(s){
    views=over?[picture([s.origImage,s.diffImage],'겹친 그림')]:[picture([s.origImage],'원래 그림'),picture([s.diffImage],'달라진 그림')]
    for(const v of views)s.differences.forEach((d,i)=>v.inner.append(ring(d,String(i+1),!found.has(i))))
    pair.replaceChildren(...views.map((v,i)=>figure(v,over?'겹친 그림':['원래 그림','달라진 그림'][i])));fade.oninput();rings();aim()
+  }
+  // Slides the two pictures onto each other, or apart again, instead of swapping them at once.
+  function glide(old,from){
+   document.querySelectorAll('.glide').forEach(p=>p.remove());if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
+   const see=fade.value/100,time={duration:1100,easing:'ease-in-out'},move=(a,b)=>`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`
+   if(!over){views.forEach((v,i)=>v.pic.animate([{transform:move(v.pic.getBoundingClientRect(),from[0]),opacity:i?see:1},{transform:'none',opacity:1}],time));return}
+   const pic=views[0].pic,to=pic.getBoundingClientRect();pic.style.visibility='hidden'
+   old.forEach((p,i)=>{
+    const a=from[i];p.classList.add('glide');Object.assign(p.style,{left:a.left+scrollX+'px',top:a.top+scrollY+'px',width:a.width+'px',height:a.height+'px'});document.body.append(p)
+    p.animate([{transform:'none',opacity:1},{transform:move(a,to),opacity:i?see:1}],{...time,fill:'forwards'}).onfinish=()=>{pic.style.visibility='';p.remove()}
+   })
   }
   function aim(){
    const d=s.differences[zoom],k=d?Math.min(5,Math.max(1.6,.28/d.r)):1,shift=v=>Math.min(0,Math.max(1-k,.5-v*k))*100
