@@ -1,0 +1,73 @@
+{
+ "note": "그림을 추가하려면 stages에 항목을 하나 넣고 assets/stages/<id>/에 그림 두 장을 둔다. eras·cultures는 ../taxonomy.json의 id를 쓴다. x·r은 그림 너비, y는 그림 높이를 1로 본 값이다. kind는 humor(재미)·era(시대·문화)·detail(눈썰미) 가운데 하나다. enabled가 false면 목록에 나오지 않는다.",
+ "stages": [
+  {
+   "id": "neolithic-village",
+   "title": "신석기 시대 마을",
+   "enabled": false,
+   "eras": [
+    "prehistoric"
+   ],
+   "cultures": [
+    "korea"
+   ],
+   "timeLimitSec": 90,
+   "origImage": "assets/stages/neolithic-village/orig.svg",
+   "diffImage": "assets/stages/neolithic-village/diff.svg",
+   "differences": [
+    {"x": 0.158, "y": 0.512, "r": 0.12, "title": "움집과 기와집", "explanation": "신석기 시대 사람들은 땅을 파고 기둥을 세운 뒤 풀을 덮은 움집에서 살았어요. 기와지붕은 훨씬 뒤에 나타났어요.", "kind": "era"},
+    {"x": 0.468, "y": 0.341, "r": 0.075, "title": "고인돌", "explanation": "고인돌은 청동기 시대에 많이 만든 무덤이에요. 신석기 시대 마을에는 어울리지 않아요.", "kind": "era"},
+    {"x": 0.367, "y": 0.802, "r": 0.065, "title": "갈돌·갈판과 맷돌", "explanation": "신석기 시대에는 넓적한 갈판 위에서 갈돌을 밀어 곡식이나 열매를 갈았어요. 돌려서 가는 맷돌은 뒷날의 도구예요.", "kind": "era"},
+    {"x": 0.125, "y": 0.822, "r": 0.065, "title": "빗살무늬 토기와 쇠솥", "explanation": "빗살무늬 토기는 신석기 시대를 대표하는 그릇이에요. 쇠솥은 철을 다루게 된 뒤에야 만들 수 있었어요.", "kind": "era"},
+    {"x": 0.557, "y": 0.717, "r": 0.065, "title": "돌도끼와 비파형 동검", "explanation": "신석기 시대에는 돌을 갈아 도구를 만들었어요. 비파형 동검은 청동기 시대의 칼이에요.", "kind": "era"}
+   ],
+   "wrapUpQuestion": "신석기 시대 사람들이 한곳에 머물러 살게 되면서 생활은 어떻게 달라졌을까요?"
+  },
+  {
+   "id": "joseon-market",
+   "title": "조선 후기 장터와 씨름판",
+   "enabled": true,
+   "eras": [
+    "early-modern"
+   ],
+   "cultures": [
+    "korea"
+   ],
+   "timeLimitSec": 120,
+   "origImage": "assets/stages/joseon-market/orig.webp",
+   "diffImage": "assets/stages/joseon-market/diff.webp",
+   "differences": [
+    {"x": 0.5017, "y": 0.5324, "r": 0.1024, "kind": "humor", "title": "씨름과 하트 자세", "explanation": "두 씨름꾼이 겨루기를 멈추고 활짝 웃으며 팔로 큰 하트를 만들었어요. 원래 그림에서는 서로 허리춤을 붙잡고 힘을 겨루고 있어요. 씨름은 조선 후기 풍속화에도 나오는 인기 있는 놀이였어요."},
+    {"x": 0.2344, "y": 0.8391, "r": 0.1111, "kind": "humor", "title": "얌전한 강아지와 엿 도둑 강아지", "explanation": "얌전히 앉아 있던 강아지가 엿가락을 물고 달아나고, 놀란 엿장수가 쫓아가요. 엿장수는 엿판을 메고 사람이 모이는 곳을 다니며 엿을 팔았어요."},
+    {"x": 0.5599, "y": 0.7546, "r": 0.0651, "kind": "era", "title": "접부채와 스마트폰", "explanation": "갓 쓴 양반이 접부채 대신 스마트폰을 들고 사진을 찍고 있어요. 접었다 펴는 부채는 더위를 식히고 멋을 내는 데 쓰였고, 스마트폰은 21세기에 널리 퍼진 물건이에요."},
+    {"x": 0.7066, "y": 0.2488, "r": 0.0365, "kind": "era", "title": "옹기와 음료 캔", "explanation": "옹기 사이에 빨간 음료 캔이 섞여 있어요. 옹기는 흙으로 빚어 구운 그릇으로 장이나 김치, 곡식을 담았어요. 금속 캔에 담은 음료는 20세기에 나왔어요."},
+    {"x": 0.8681, "y": 0.772, "r": 0.0365, "kind": "era", "title": "엽전 꾸러미와 지폐 다발", "explanation": "옷감 장수가 든 엽전 꾸러미가 초록색 지폐 다발로 바뀌었어요. 조선 후기 장터에서는 구리로 만든 상평통보를 줄에 꿰어 들고 다녔어요."},
+    {"x": 0.3611, "y": 0.8692, "r": 0.0347, "kind": "detail", "title": "사라진 짚신", "explanation": "땅바닥에 벗어 둔 짚신 한 켤레가 사라졌어요. 짚신은 볏짚을 꼬아 삼은 신으로, 값이 싸서 많은 사람이 신었어요."}
+   ],
+   "wrapUpQuestion": "장터에서 상평통보가 널리 쓰이자 물건을 사고파는 모습은 어떻게 달라졌을까요?"
+  },
+  {
+   "id": "goryeo-byeoknando",
+   "title": "고려의 국제 무역항 벽란도",
+   "enabled": true,
+   "eras": [
+    "medieval"
+   ],
+   "cultures": [
+    "korea"
+   ],
+   "timeLimitSec": 120,
+   "origImage": "assets/stages/goryeo-byeoknando/orig.webp",
+   "diffImage": "assets/stages/goryeo-byeoknando/diff.webp",
+   "differences": [
+    {"x": 0.1403, "y": 0.9037, "r": 0.1146, "kind": "humor", "title": "수레에서 낮잠 자는 당나귀", "explanation": "원래는 당나귀가 무거운 짐을 지고 서 있고 수레에는 자루가 실려 있었어요. 바뀐 그림에서는 당나귀가 짐을 내려놓고 수레에 올라 편안히 낮잠을 자요."},
+    {"x": 0.15, "y": 0.3204, "r": 0.025, "kind": "era", "title": "문서와 노트북", "explanation": "고려의 관리들은 붓과 먹으로 종이에 기록했어요. 책상 위에 놓인 노트북은 고려 시대에는 없던 현대 물건이에요."},
+    {"x": 0.6233, "y": 0.5347, "r": 0.034, "kind": "era", "title": "짐 꾸러미와 여행용 가방", "explanation": "부두에서는 물건을 나무 궤짝에 담거나 끈으로 묶은 꾸러미로 날랐어요. 바퀴와 손잡이가 달린 파란 여행용 가방은 오늘날의 물건이에요."},
+    {"x": 0.7198, "y": 0.6931, "r": 0.025, "kind": "era", "title": "청자와 보온병", "explanation": "고려청자는 맑은 푸른빛으로 이름난 도자기예요. 청자 사이에 놓인 빨간 보온병은 현대의 생활용품이에요."},
+    {"x": 0.3899, "y": 0.8329, "r": 0.025, "kind": "detail", "title": "사라진 갈매기", "explanation": "돌담과 나무 말뚝 위에 갈매기가 한 마리씩 있었어요. 바뀐 그림에서는 말뚝 위의 갈매기가 사라졌어요."},
+    {"x": 0.7372, "y": 0.2403, "r": 0.025, "kind": "detail", "title": "사라진 나무 궤짝", "explanation": "위쪽 선착장 바닥에 작은 나무 궤짝이 하나 놓여 있었어요. 바뀐 그림에서는 궤짝이 없어지고 나무 바닥만 남았어요."}
+   ],
+   "wrapUpQuestion": "벽란도에는 송나라와 아라비아 상인까지 찾아왔어요. 이들은 무엇을 사고팔았을까요?"
+  }
+ ]
+}
